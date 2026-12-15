@@ -131,9 +131,20 @@ def _print(page, slug):
         expect(sheet.locator("rect")).to_have_count(8)
     else:
         number = page.locator(".controls input")
-        before = sheet.inner_html()
-        number.fill(str(int(number.input_value()) + 1))
-        assert before != sheet.inner_html()
+        value = int(number.input_value()) + 1
+        number.fill(str(value))
+        if slug == "sheet-music":
+            expect(sheet.locator("path")).to_have_count(value * 5)
+        elif slug == "sheet-dots":
+            expect(sheet.locator("pattern")).to_have_attribute("width", str(4 * value))
+        elif slug == "sheet-fractions":
+            expect(sheet.locator("rect")).to_have_count(value * (value + 1) // 2)
+        elif slug == "sheet-cube":
+            expect(sheet.locator("g")).to_have_attribute(
+                "transform", re.compile(r"scale\(" + str(4 * value) + r"\)")
+            )
+        else:
+            raise AssertionError(slug)
     page.evaluate("window.print = () => { window.didPrint = true }")
     page.locator(".controls button.go").click()
     assert page.evaluate("window.didPrint")
