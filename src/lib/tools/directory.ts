@@ -1,3 +1,4 @@
+import { creative } from '../global/creative';
 import { developers, images, pdfTools, finance, printable, daily } from './catalog';
 import { utilities } from '../global/index';
 import { calculators } from './business';
@@ -126,7 +127,18 @@ for (const [id, name, description] of extra)
 		description,
 		groups: id === 'finance' ? [group('Planning', finance)] : []
 	});
-for (const u of utilities) {
+const creativeCategories = { photos: 'images', documents: 'pdf', learn: 'print', puzzles: 'play' };
+const additions = [
+	...utilities.map(({ category, title, group, id, description }) => ({
+		category,
+		title,
+		group,
+		description,
+		href: '/tools/' + id
+	})),
+	...creative.map((t) => ({ ...t, category: creativeCategories[t.category] }))
+];
+for (const u of additions) {
 	const category = categories.find((c) => c.id === u.category)!;
 	let section = category.groups.find((g) => g.name === u.group);
 	if (!section) {
@@ -136,7 +148,7 @@ for (const u of utilities) {
 	section.tools.push({
 		title: u.title,
 		description: u.description,
-		href: '/tools/' + u.id,
+		href: u.href,
 		key: undefined
 	});
 }
