@@ -1,6 +1,7 @@
 main.directory {
 	.intro {
 		text-align: center;
+		overflow-wrap: anywhere;
 		padding: 1rem 0 1.6rem;
 	}
 	.intro span,
@@ -45,14 +46,17 @@ main.directory {
 		margin: 0;
 	}
 	.row strong {
+		overflow-wrap: anywhere;
+		min-width: 0;
 		font-size: 1.16rem;
 		letter-spacing: -0.02em;
 	}
 	.row small {
-		margin-right: auto;
+		margin-inline-end: auto;
 		color: var(--fg-2);
 	}
 	.row span {
+		flex: none;
 		background: #dff5ee;
 		color: #096b54;
 		display: grid;

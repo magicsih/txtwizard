@@ -1,5 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { active, preference } from '$lib/i18n/ui';
+	import { browser } from '$app/environment';
+	onMount(() => active.set(preference()));
+	$: if (browser) {
+		document.documentElement.lang = $active;
+		document.documentElement.dir = $active === 'ar' ? 'rtl' : 'ltr';
+	}
 	import Navigation from '$lib/components/directory/Navigation.svelte';
 	import './directory.css';
 	import { initTrafficQuality } from '$lib/utils/analytics';

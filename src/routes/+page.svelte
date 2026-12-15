@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { ui, active, total, categoryName } from '$lib/i18n/ui';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import AdUnit from '$lib/components/AdUnit.svelte';
 
@@ -49,39 +50,46 @@
 
 <main class="directory">
 	<div class="intro">
-		<h1>Free tools for <span>everyday tasks</span></h1>
-		<p>Run {tools.length} tools in your browser. No uploads or sign-up.</p>
+		<h1>{$ui.intro} <span>{$ui.accent}</span></h1>
+		<p>{total($ui.summary, tools.length, $active)}</p>
 	</div>
 	<Search bind:query />
 	{#if !query.trim()}
 		{#if $recent.length}
 			<div class="heading">
-				<h2>Recently opened</h2>
-				<button on:click={() => recent.change(() => [])}>Clear history</button>
+				<h2>{$ui.recent}</h2>
+				<button on:click={() => recent.change(() => [])}>{$ui.clearHistory}</button>
 			</div>
 			<ToolList items={fromPaths($recent)} source="recent" />
 		{/if}
-		<h2>Explore categories</h2>
+		<h2>{$ui.explore}</h2>
 		<div class="tiles">
 			{#each categories as c (c.id)}
 				<a class="tile" href={resolve('/[category]', { category: c.id })}>
 					<div class="row">
-						<span><Icon name={c.id} size={25} /></span><strong>{c.name}</strong><small
-							>{c.groups.flatMap((g) => g.tools).length}</small
-						><Icon name="arrow" size={18} />
+						<span><Icon name={c.id} size={25} /></span><strong>{categoryName($ui, c.id)}</strong
+						><small>{c.groups.flatMap((g) => g.tools).length}</small><Icon name="arrow" size={18} />
 					</div>
-					<p>{c.description}</p></a
+					<p lang="en" dir="auto">
+						{$active === 'en'
+							? c.description
+							: c.groups
+									.flatMap((g) => g.tools)
+									.slice(0, 3)
+									.map((t) => t.title)
+									.join(' · ')}
+					</p></a
 				>
 			{/each}
 		</div>
 	{/if}
 	<AdUnit placement="homeInline" />
-	<h2>Popular tools</h2>
+	<h2>{$ui.popular}</h2>
 	<ToolList items={popular} source="popular" detail />
 	<details>
-		<summary>Browse all {tools.length} tools</summary>
+		<summary>{total($ui.all, tools.length, $active)}</summary>
 		{#each categories as c (c.id)}
-			<h2>{c.name}</h2>
+			<h2>{categoryName($ui, c.id)}</h2>
 			<ToolList items={c.groups.flatMap((g) => g.tools)} source="all" />
 		{/each}
 	</details>

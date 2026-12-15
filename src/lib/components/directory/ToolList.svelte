@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { ui } from '$lib/i18n/ui';
 	import { t } from 'svelte-i18n';
 	import { page } from '$app/stores';
 	import { resolve } from '$app/paths';
@@ -30,7 +31,7 @@
 			<button
 				type="button"
 				aria-pressed={saved}
-				aria-label={saved ? 'Remove ' + name + ' from favorites' : 'Add ' + name + ' to favorites'}
+				aria-label={(saved ? $ui.remove : $ui.add) + ' · ' + name}
 				on:click={() =>
 					favorites.change((paths) =>
 						saved ? paths.filter((p) => p !== tool.href) : [tool.href, ...paths]

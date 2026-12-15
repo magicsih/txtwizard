@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { ui, active, languages, choose, categoryName, total } from '$lib/i18n/ui';
+	import { locale } from 'svelte-i18n';
+	import { page } from '$app/stores';
 	import { onMount, tick } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -47,19 +50,37 @@
 <nav class="directory" aria-label="Main">
 	<a class="brand" href={resolve('/', {})}><span><Icon name="wand" size={23} /></span>TxtWizard</a>
 	<div class="wide">
-		{#each categories as c (c.id)}
+		{#each categories.slice(0, 3) as c (c.id)}
 			<button on:click={() => open('Category', c)} aria-haspopup="dialog"
-				>{c.name}<Icon name="down" size={13} /></button
+				>{categoryName($ui, c.id)}<Icon name="down" size={13} /></button
 			>
 		{/each}
+		<button on:click={() => open('Menu')} aria-haspopup="dialog"
+			>{$ui.explore}<Icon name="down" size={13} /></button
+		>
 	</div>
-	<button aria-label="Search tools" title="Search tools" on:click={() => open('Search')}
+	<label class="locale"
+		><Icon name="globe" size={18} /><bdi>{$active.toUpperCase()}</bdi>
+		<select
+			aria-label={$ui.language}
+			value={$active}
+			on:change={(e) => {
+				choose(e.currentTarget.value);
+				if (!$page.url.pathname.endsWith('/compression')) locale.set($active);
+			}}
+		>
+			{#each Object.entries(languages) as [code, name] (code)}<option value={code} lang={code}
+					>{name}</option
+				>{/each}
+		</select></label
+	>
+	<button aria-label={$ui.search} title={$ui.search} on:click={() => open('Search')}
 		><Icon name="search" /></button
 	>
-	<button aria-label="Favorites" title="Favorites" on:click={() => open('Favorites')}
+	<button aria-label={$ui.favorites} title={$ui.favorites} on:click={() => open('Favorites')}
 		><Icon name="star" filled={$favorites.length > 0} /></button
 	>
-	<button class="mobile" aria-label="Menu" on:click={() => open('Menu')}
+	<button class="mobile" aria-label={$ui.menu} on:click={() => open('Menu')}
 		><Icon name="menu" /></button
 	>
 </nav>
@@ -81,8 +102,16 @@
 >
 	{#if mode}<div class="panel">
 			<div class="bar">
-				<h2 id="directory-title">{mode === 'Menu' ? 'Menu' : (selected?.name ?? mode)}</h2>
-				<button aria-label="Close" on:click={close}><Icon name="close" /></button>
+				<h2 id="directory-title">
+					{mode === 'Menu'
+						? $ui.menu
+						: selected
+							? categoryName($ui, selected.id)
+							: mode === 'Search'
+								? $ui.search
+								: $ui.favorites}
+				</h2>
+				<button aria-label={$ui.close} on:click={close}><Icon name="close" /></button>
 			</div>
 			{#if mode === 'Search' || mode === 'Menu'}
 				<Search bind:this={search} bind:query dismiss={close} />
@@ -90,15 +119,15 @@
 			{#if !query.trim()}
 				{#if mode === 'Favorites'}
 					{#if current && !$favorites.includes(current)}
-						<h3>Current tool</h3>
+						<h3>{$ui.current}</h3>
 						<ToolList items={fromPaths([current])} source="current" dismiss={close} />
 					{/if}
 					{#if $favorites.length}
-						<h3>Saved tools</h3>
+						<h3>{$ui.saved}</h3>
 						<ToolList items={fromPaths($favorites)} source="favorites" dismiss={close} />
-					{:else}<p>Select the star beside a tool to save it here on this browser.</p>{/if}
+					{:else}<p>{$ui.empty}</p>{/if}
 				{:else if mode === 'Search'}
-					<h3>Popular tools</h3>
+					<h3>{$ui.popular}</h3>
 					<ToolList items={popular} source="suggestions" dismiss={close} />
 				{:else}
 					{#each categories as c (c.id)}
@@ -107,15 +136,13 @@
 								class="section"
 								aria-expanded={selected === c}
 								on:click={() => (selected = selected === c ? undefined : c)}
-								><Icon name={c.id} />{c.name}<Icon name="down" size={15} /></button
+								><Icon name={c.id} />{categoryName($ui, c.id)}<Icon name="down" size={15} /></button
 							>
 						{/if}
 						{#if selected === c}
 							<a class="all" href={resolve('/[category]', { category: c.id })} on:click={close}
-								>View all {c.groups.flatMap((g) => g.tools).length} tools <Icon
-									name="arrow"
-									size={16}
-								/></a
+								>{total($ui.all, c.groups.flatMap((g) => g.tools).length, $active)}
+								<Icon name="arrow" size={16} /></a
 							>
 							<div class="groups">
 								{#each c.groups as group (group.name)}
@@ -156,7 +183,7 @@
 		letter-spacing: -0.04em;
 		font-weight: 750;
 		color: inherit;
-		margin-right: auto;
+		margin-inline-end: auto;
 	}
 	.brand span {
 		color: white;
@@ -165,7 +192,7 @@
 		border-radius: 11px;
 	}
 	.wide {
-		margin-right: auto;
+		margin-inline-end: auto;
 		gap: 0;
 	}
 	.wide button {
@@ -228,7 +255,7 @@
 	.all:hover {
 		text-decoration: underline;
 	}
-	@media (max-width: 1050px) {
+	@media (max-width: 1150px) {
 		.wide {
 			display: none;
 		}
@@ -256,7 +283,7 @@
 	.expanded .groups {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
-	@media (max-width: 1050px) {
+	@media (max-width: 1150px) {
 		.expanded .groups {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -264,6 +291,45 @@
 	@media (max-width: 600px) {
 		.expanded .groups {
 			grid-template-columns: 1fr;
+		}
+	}
+	.locale {
+		margin: 0;
+		position: relative;
+		display: flex;
+		gap: 4px;
+		align-items: center;
+		justify-content: center;
+		min-height: 42px;
+		min-width: 44px;
+		font-size: 0.82rem;
+		font-weight: 650;
+	}
+	.locale select {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		opacity: 0;
+		cursor: pointer;
+	}
+	.locale:focus-within {
+		outline: 2px solid var(--accent);
+		border-radius: 8px;
+	}
+	@media (max-width: 480px) {
+		.brand {
+			font-size: 1rem;
+		}
+		.brand span {
+			padding: 4px;
+		}
+		.locale :global(svg) {
+			display: none;
+		}
+	}
+	@media (max-width: 338px) {
+		.brand span {
+			display: none;
 		}
 	}
 </style>
