@@ -81,3 +81,11 @@
 	padding: 1rem;
 	border-radius: 0.6rem;
 }
+.workspace .bar > label {
+	min-width: 0;
+	max-width: 100%;
+}
+.workspace select {
+	display: block;
+	width: 100%;
+}
