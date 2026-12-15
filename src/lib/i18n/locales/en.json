@@ -23,7 +23,7 @@
 	"decryption-intro": "Decrypt AES-encrypted data back to its original form. Supports AES-GCM and AES-CBC.",
 	"jwt-intro": "Decode JSON Web Tokens, inspect claims, and verify signatures in your browser.",
 	"hashing-intro": "Create cryptographic hashes like MD5, SHA1, SHA256, and more. Generate secure hashes for data integrity verification.",
-	"compression-intro": "Compress text using Gzip, Bzip2, and Deflate. Measure compression ratio and easily obtain compressed results.",
+	"compression-intro": "Compress text using GZIP, ZIP, and Deflate. Measure compression ratio and easily obtain compressed results.",
 	"keygen-intro": "Generate Bitcoin and Ethereum public and private key pairs with a secure local process, right in your browser.",
 	"encoding-intro": "Convert plain text between Base64, Hex, URL, and HTML encoding formats.",
 	"bitcoin": "Bitcoin",

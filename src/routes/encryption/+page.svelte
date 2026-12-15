@@ -269,6 +269,18 @@
 <RelatedTools tool="encryption" heading="Next steps with your ciphertext" />
 
 <div class="description">
+	<h3>Check an AES-GCM result with a test vector</h3>
+	<p>
+		Select Hex and AES/GCM. For this public example only, enter 32 zeroes as the key, 24 zeroes as
+		the IV and <code>Hello</code> as the text. The five encrypted bytes are <code>4bedb6a20f</code>.
+		The following 16 bytes are the authentication tag <code>a5df9741b005610d175dafb327bfe78c</code>.
+		Paste both parts together when decrypting here.
+	</p>
+	<p>
+		Never use this example key for private data. Use a fresh IV for every encryption under the same
+		key.
+	</p>
+
 	<h3>What is Encryption?</h3>
 	<p>
 		Encryption is a process of converting plain text into a coded format that can only be deciphered
