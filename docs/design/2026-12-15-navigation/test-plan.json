@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"level": "L3",
+	"baseline": "680e911b71f0dcea285ccea4fdd389fd5fe6f4b0",
+	"changedFeatures": [
+		"navigation",
+		"search",
+		"library",
+		"categories",
+		"home"
+	],
+	"environments": [
+		"dev"
+	],
+	"redesign": true,
+	"foundationRerun": true,
+	"floorOverrides": [],
+	"release": {
+		"markets": [
+			"web"
+		],
+		"until": "public",
+		"rollout": 1
+	}
+}
