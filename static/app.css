@@ -258,7 +258,7 @@ body.dark {
 	color-scheme: dark;
 }
 
-nav {
+nav.related {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -267,46 +267,6 @@ nav {
 	z-index: 2;
 	margin: 0 0 1em 0;
 	border-radius: var(--border-radius);
-}
-
-.menu-toggle {
-	color: var(--fg-1);
-	display: none;
-	cursor: pointer;
-	background: transparent;
-	border: none;
-	font-size: 1.5em;
-}
-
-.nav-links {
-	display: flex;
-	flex-direction: row;
-	gap: 1em;
-}
-
-nav a {
-	text-decoration: none;
-}
-
-nav a[aria-current='true'] {
-	border-bottom: 2px solid;
-}
-
-/* Small screens: hide menu and show toggle button */
-@media (max-width: 768px) {
-	.nav-links {
-		display: none;
-		flex-direction: column;
-		width: 100%;
-	}
-
-	.menu-toggle {
-		display: block;
-	}
-
-	nav.open .nav-links {
-		display: flex;
-	}
 }
 
 .sticky-footer {
