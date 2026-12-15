@@ -16,3 +16,9 @@ it('moves just one existing slot for the second 28 days', () => {
 	expect(position(start + 28 * 86400000)).toBe('below-guide');
 	expect(position(start + 56 * 86400000)).toBe('after');
 });
+it('keeps explicit language paths independent of the browser locale', async () => {
+	const { pageLanguage } = await import('./language');
+	expect(pageLanguage('/compression', 'ko-KR')).toBe('en');
+	expect(pageLanguage('/es/compression', 'ko-KR')).toBe('es');
+	expect(pageLanguage('/', 'ko-KR')).toBe('ko-KR');
+});

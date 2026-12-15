@@ -1,4 +1,4 @@
-// place files you want to import through the `$lib` alias in this folder.
+import { pageLanguage } from '$lib/tools/language';
 import { browser } from '$app/environment';
 import { init, register } from 'svelte-i18n';
 
@@ -12,7 +12,9 @@ register('pt', () => import('./locales/pt.json'));
 register('ru', () => import('./locales/ru.json'));
 register('zh', () => import('./locales/zh.json'));
 
-init({
+export const initialized = init({
 	fallbackLocale: defaultLocale,
-	initialLocale: browser ? window.navigator.language : defaultLocale
+	initialLocale: browser
+		? pageLanguage(window.location.pathname, window.navigator.language)
+		: defaultLocale
 });

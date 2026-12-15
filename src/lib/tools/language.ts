@@ -105,3 +105,9 @@ export const copy = {
 		'输入内容不能超过 1 MiB。'
 	]
 } as const;
+
+export function pageLanguage(path: string, preferred: string) {
+	if (path === '/compression') return 'en';
+	const match = /^\/([^/]+)\/compression$/.exec(path);
+	return match ? localized(match[1]) : preferred;
+}
