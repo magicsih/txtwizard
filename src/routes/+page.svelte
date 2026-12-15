@@ -59,6 +59,12 @@
 			title: 'Text',
 			tools: [
 				{
+					href: '/smart-decoder',
+					titleKey: 'smart-decoder',
+					descriptionKey: 'decoder-intro',
+					titleSuffix: ''
+				},
+				{
 					href: '/encoding-decoding',
 					titleKey: 'encoding',
 					descriptionKey: 'encoding-intro',

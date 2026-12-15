@@ -1,11 +1,11 @@
 {
-  "schemaVersion": 1,
-  "level": "L3",
-  "baseline": "aa6eb2ac3b03911757d5b5366b0adbe07d8729a7",
-  "changedFeatures": ["smart-decoder", "compression-events", "tool-discovery"],
-  "environments": ["dev"],
-  "redesign": true,
-  "foundationRerun": true,
-  "floorOverrides": [],
-  "release": {"markets": ["web"], "until": "public", "rollout": 1}
+	"schemaVersion": 1,
+	"level": "L3",
+	"baseline": "aa6eb2ac3b03911757d5b5366b0adbe07d8729a7",
+	"changedFeatures": ["smart-decoder", "compression-events", "tool-discovery"],
+	"environments": ["dev"],
+	"redesign": true,
+	"foundationRerun": true,
+	"floorOverrides": [],
+	"release": { "markets": ["web"], "until": "public", "rollout": 1 }
 }
