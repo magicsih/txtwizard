@@ -84,3 +84,24 @@ export const developers = [
 	guide,
 	href: '/dev/' + id
 }));
+export const images = [
+	['heic-jpg', 'HEIC to JPG', 'Convert the primary photo from a HEIC file into a JPEG.'],
+	['webp-png', 'WebP to PNG', 'Save a still WebP image as a transparent PNG.'],
+	['png-jpg', 'PNG to JPG', 'Flatten a PNG onto white and export a JPEG.'],
+	['svg-png', 'SVG to PNG', 'Rasterize a self-contained SVG with explicit width and height.'],
+	['compress', 'Compress to size', 'Save a JPEG under a target number of kilobytes.'],
+	['resize', 'Batch resize', 'Limit the longest side of each picture without stretching it.'],
+	[
+		'remove-exif',
+		'Remove EXIF',
+		'Rebuild an image from its visible pixels without the original metadata.'
+	],
+	[
+		'image-base64',
+		'Image to Base64',
+		'Copy a raster image as a data URL, including its original metadata.'
+	],
+	['base64-image', 'Base64 to image', 'Preview PNG, JPG or WebP data and save a PNG.'],
+	['favicon', 'Favicon generator', 'Download a ZIP of 16, 32, 48 and 180 px PNG icons.'],
+	['app-icons', 'App icon generator', 'Export a ZIP of square icons from 48 to 1024 px.']
+].map(([id, title, description]) => ({ id, title, description, href: '/images/' + id }));
