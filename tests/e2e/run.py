@@ -89,7 +89,12 @@ def exercise_navigation(page, mobile):
         fits(page)
     picker.select_option('de')
     if not mobile:
+        assert page.evaluate("localStorage.getItem('txtwizard.language')") == 'de'
         page.reload()
+        assert page.evaluate("localStorage.getItem('txtwizard.language')") == 'de'
+        # Static HTML is English. Wait for the client to initialize before checking the picker.
+        page.wait_for_selector('html[dir]')
+        expect(page.locator('html')).to_have_attribute('lang', 'de')
         expect(picker).to_have_value('de')
     search.fill('length converter')
     page.locator('main [aria-live]+.tool-list a[href="/tools/length"]').click()
