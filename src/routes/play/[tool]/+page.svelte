@@ -197,6 +197,9 @@
 </main>
 
 <style>
+	.workspace ~ :global(.sticky-footer) {
+		position: static;
+	}
 	.workspace {
 		max-width: 34rem;
 	}
