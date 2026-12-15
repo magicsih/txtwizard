@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"level": "L3",
+	"baseline": "f76ca05eee0767870294a26b23a22f79d09ad6d8",
+	"changedFeatures": ["finance"],
+	"environments": ["dev"],
+	"redesign": true,
+	"foundationRerun": true,
+	"floorOverrides": [],
+	"release": {
+		"markets": ["web"],
+		"until": "public",
+		"rollout": 1
+	}
+}
