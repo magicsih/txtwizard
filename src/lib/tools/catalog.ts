@@ -116,3 +116,16 @@ export const pdfTools = [
 	['rotate', 'Rotate PDF', 'Turn individual pages clockwise in 90 degree steps.'],
 	['images', 'Images to PDF', 'Place one JPEG or PNG per page on a new PDF.']
 ].map(([id, title, description]) => ({ id, title, description, href: '/pdf/' + id }));
+export const finance = [
+	[
+		'loan',
+		'Fixed-rate loan calculator',
+		'Estimate equal monthly payments and see how the outstanding balance falls.'
+	],
+	[
+		'compound',
+		'Compound interest calculator',
+		'Project a balance with monthly compounding and regular deposits.'
+	],
+	['goal', 'Savings goal calculator', 'Find the monthly deposit needed to reach a target balance.']
+].map(([id, title, description]) => ({ id, title, description, href: '/finance/' + id }));
