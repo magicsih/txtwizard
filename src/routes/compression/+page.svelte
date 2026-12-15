@@ -31,16 +31,22 @@
 			outHashText = result.base64;
 			outHexText = result.hex;
 			metrics = result.metrics;
-		} catch (error) {
-			console.error('Error during compression:', error);
-		} finally {
+
 			trackToolsUsageEvent('compression', 'compress', {
+				outcome: 'success',
 				algorithm: selectedAlgorithm,
 				original_size: metrics.originalSize,
 				output_size: metrics.outputSize,
 				compression_ratio: metrics.compressionRatio,
 				input_text_length: targetPlainText.length,
 				non_empty: targetPlainText.length > 0 ? 1 : 0
+			});
+		} catch {
+			outHashText = outHexText = '';
+			metrics = { compressionRatio: 0, originalSize: 0, outputSize: 0 };
+			trackToolsUsageEvent('compression', 'compress', {
+				algorithm: selectedAlgorithm,
+				outcome: 'failure'
 			});
 		}
 	}

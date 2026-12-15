@@ -26,6 +26,7 @@
 		{ href: '/hashing', label: 'hashing' },
 		{ href: '/password-generator', label: 'password-generator' },
 		{ href: '/compression', label: 'compression' },
+		{ href: '/smart-decoder', label: 'smart-decoder' },
 		{ href: '/key-generation', label: 'keygen' },
 		{ href: '/qrcode', label: 'qr-code-gen' },
 		{ href: '/comparison', label: 'comparison' },

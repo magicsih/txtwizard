@@ -1,4 +1,6 @@
 {
+	"smart-decoder": "Smart Decoder",
+	"decoder-intro": "Decode Base64 or Hex GZIP data and inspect JSON.",
 	"page_title": "Page title",
 	"sign_in": "Sign in",
 	"sign_up": "Sign up",

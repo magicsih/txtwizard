@@ -17,6 +17,11 @@ export type RelatedTool = {
 };
 
 const TOOL: Record<string, RelatedTool> = {
+	decoder: {
+		href: '/smart-decoder',
+		labelKey: 'smart-decoder',
+		blurb: 'unpack GZIP from Base64 or Hex'
+	},
 	analyzer: {
 		href: '/analyzer',
 		labelKey: 'analyzer',
@@ -78,7 +83,8 @@ const TOOL: Record<string, RelatedTool> = {
 const RELATED: Record<string, RelatedTool[]> = {
 	analyzer: [TOOL.comparison, TOOL.minifier, TOOL.encoding],
 	comparison: [TOOL.analyzer, TOOL.json, TOOL.minifier],
-	compression: [TOOL.encoding, TOOL.hashing, TOOL.analyzer],
+	compression: [TOOL.decoder, TOOL.encoding, TOOL.hashing],
+	'smart-decoder': [TOOL.compression, TOOL.json, TOOL.encoding],
 	'date-calculator': [TOOL.timestamp, TOOL.analyzer, TOOL.comparison],
 	decryption: [TOOL.encryption, TOOL.encoding, TOOL.hashing],
 	'encoding-decoding': [TOOL.compression, TOOL.hashing, TOOL.jwt],
