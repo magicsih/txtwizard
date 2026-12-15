@@ -1,11 +1,9 @@
-// hooks.server.ts
 import type { Handle } from '@sveltejs/kit';
-import { locale } from 'svelte-i18n';
+import { localized } from '$lib/tools/language';
 
-export const handle: Handle = async ({ event, resolve }) => {
-	const lang = event.request.headers.get('accept-language')?.split(',')[0];
-	if (lang) {
-		locale.set(lang);
-	}
-	return resolve(event);
+export const handle: Handle = ({ event, resolve }) => {
+	const lang = localized(event.params.lang ?? 'en');
+	return resolve(event, {
+		transformPageChunk: ({ html }) => html.replace('<html lang="en">', '<html lang="' + lang + '">')
+	});
 };
