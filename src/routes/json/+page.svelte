@@ -189,6 +189,14 @@
 	</section>
 	<AdUnit placement="toolResult" />
 
+	<h3>Why does my JSON contain backslashes?</h3>
+	<p>
+		A quoted JSON document inside another string escapes its inner quotes. Parse the outer string
+		first and inspect the result before parsing again. Removing every backslash can change file
+		paths or line breaks. For missing quotes or trailing commas, use the <a href="/dev/json-repair"
+			>repair preview</a
+		> and check each changed value.
+	</p>
 	<RelatedTools tool="json" />
 </main>
 

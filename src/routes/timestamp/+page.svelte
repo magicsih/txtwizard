@@ -171,6 +171,12 @@
 	</section>
 	<AdUnit placement="toolResult" />
 
+	<h3>Convert Unix time to local time</h3>
+	<p>
+		Unix time counts from 1 January 1970 at midnight UTC. For example, 1,700,000,000 seconds and
+		1,700,000,000,000 milliseconds both mean 14 November 2023 at 22:13:20 UTC. Check the unit first,
+		then compare the local date with UTC. A positive offset can move the date into the next day.
+	</p>
 	<RelatedTools tool="timestamp" />
 </main>
 

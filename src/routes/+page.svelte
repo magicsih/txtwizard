@@ -5,6 +5,9 @@
 	import AffiliateBox from '$lib/components/AffiliateBox.svelte';
 	import { amazonSearch } from '$lib/affiliate';
 	import './+page.css';
+	import { developers } from '$lib/tools/catalog';
+	let query = '';
+	$: search = query.trim().toLowerCase();
 
 	type ToolItem = {
 		href: string;
@@ -165,24 +168,53 @@
 	<section class="tool-groups">
 		<h2>{$t('our-tools')}</h2>
 
-		{#each toolGroups as group}
-			<div class="group">
-				<div class="group-header">
-					<h3>{group.title}</h3>
-				</div>
-				<div class="tool-grid">
-					{#each group.tools as tool}
-						<a class="tool-card" href={tool.href}>
-							<div class="tool-card-top">
-								<strong>
-									{$t(tool.titleKey)}{tool.titleSuffix ?? ` ${$t('tool')}`}
-								</strong>
-							</div>
-							<p>{$t(tool.descriptionKey)}</p>
-						</a>
-					{/each}
-				</div>
+		<label for="find">Find a tool</label>
+		<input
+			id="find"
+			type="search"
+			bind:value={query}
+			placeholder="Search by name or task"
+			style="display:block;width:100%;box-sizing:border-box;padding:1rem;margin:0.5rem 0 1rem;border-radius:0.6rem;border:1px solid var(--bg-3);font:inherit"
+		/>
+		<div class="group">
+			<div class="group-header"><h3>Developer tools</h3></div>
+			<div class="tool-grid">
+				{#each developers.filter((d) => (d.title + ' ' + d.description)
+						.toLowerCase()
+						.includes(search)) as item}
+					<a class="tool-card" href={item.href}
+						><strong>{item.title}</strong>
+						<p>{item.description}</p></a
+					>
+				{:else}<p>No developer tools match this search.</p>{/each}
 			</div>
+		</div>
+		{#each toolGroups as group}
+			{@const matches = group.tools.filter((tool) =>
+				[tool.href, $t(tool.titleKey), $t(tool.descriptionKey)]
+					.join(' ')
+					.toLowerCase()
+					.includes(search)
+			)}
+			{#if matches.length}
+				<div class="group">
+					<div class="group-header">
+						<h3>{group.title}</h3>
+					</div>
+					<div class="tool-grid">
+						{#each matches as tool}
+							<a class="tool-card" href={tool.href}>
+								<div class="tool-card-top">
+									<strong>
+										{$t(tool.titleKey)}{tool.titleSuffix ?? ` ${$t('tool')}`}
+									</strong>
+								</div>
+								<p>{$t(tool.descriptionKey)}</p>
+							</a>
+						{/each}
+					</div>
+				</div>
+			{/if}
 		{/each}
 	</section>
 

@@ -151,6 +151,18 @@
 <RelatedTools tool="compression" heading="Next steps with your compressed output" />
 
 <div class="description">
+	<h3>GZIP, Brotli or Deflate?</h3>
+	<p>
+		Try compressing the same short sentence twice, first as GZIP and then as Deflate. GZIP wraps a
+		Deflate stream with a header and a trailer. That overhead can make a tiny message larger. Select
+		GZIP for the <a href="/smart-decoder">Smart Decoder</a> round trip.
+	</p>
+	<p>
+		Brotli is a separate compression format often used for web assets. It is not a GZIP stream. For
+		an HTTP response, check the Content-Encoding header for <code>br</code> or <code>gzip</code> before
+		choosing a decoder.
+	</p>
+
 	<h3>About the Compression Tool</h3>
 	<p>
 		Welcome to our free online compression tool, designed to compress plain text using GZIP,

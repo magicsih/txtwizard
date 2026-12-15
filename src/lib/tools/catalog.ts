@@ -1,0 +1,86 @@
+export const developers = [
+	[
+		'json-repair',
+		'JSON Repair',
+		'Preview missing quotes, commas and brackets before copying the repaired document.',
+		"{city: 'Oslo', days: [1, 2,],}",
+		'Compare the original and repaired keys. A parser cannot tell whether a missing value meant zero or null. Check the preview before using it.'
+	],
+	[
+		'json-csv',
+		'JSON to CSV',
+		'Turn an array of flat records into spreadsheet rows.',
+		'[{"city":"Lima","days":3},{"city":"Paris","days":5}]',
+		'Each key becomes a column. Missing fields produce empty cells. Formula-like values are prefixed with an apostrophe for spreadsheet safety. Flatten nested records first.'
+	],
+	[
+		'csv-json',
+		'CSV to JSON',
+		'Use the first row as headers and keep values as strings.',
+		'name,code\n"Lee, Sam",001\nAna,007',
+		'Quote fields containing commas or line breaks. Keeping cells as text preserves leading zeroes in codes like 007. Use unique column names.'
+	],
+	[
+		'json-yaml',
+		'JSON to YAML',
+		'Convert a JSON object or list to indented YAML.',
+		'{"service":"api","ports":[80,443]}',
+		'Arrays become lists beginning with a dash. Check that quoted text such as "true" stays distinct from a boolean. Use strings for long numeric IDs.'
+	],
+	[
+		'yaml-json',
+		'YAML to JSON',
+		'Convert one YAML document to formatted JSON.',
+		'service: api\nports:\n  - 80\n  - 443',
+		'Indent list items with spaces. Comments are not represented in JSON. Expand aliases and replace custom types with plain values first.'
+	],
+	[
+		'typescript',
+		'JSON to TypeScript',
+		'Infer a TypeScript type from sample JSON.',
+		'{"id":42,"tags":["blue",null],"active":true}',
+		'An array of mixed values becomes a union. Fields present in one sample are required in this output. Review optional fields against the full data contract.'
+	],
+	[
+		'sql',
+		'SQL Formatter',
+		'Indent a SQL statement without executing it.',
+		'select city, count(*) from orders where paid = true group by city order by city;',
+		'Look for the WHERE condition before checking the grouped rows. Formatting only changes presentation. Use generic SQL syntax and remove confidential values.'
+	],
+	[
+		'logs',
+		'Log Level Counter',
+		'Count each line by its first severity label.',
+		'10:15 INFO started\n10:16 WARN busy\n10:17 ERROR timeout\n10:18 WARN retry',
+		'WARN and WARNING have separate counts. Unlabelled lines appear under OTHER, including stack trace lines. Counts represent lines, not incidents.'
+	],
+	[
+		'cron',
+		'Cron Generator & Explainer',
+		'Generate a schedule or read the next five runs in a chosen time zone.',
+		'0 9 * * 1-5',
+		'The five fields are minute, hour, day of month, month and weekday. The sample runs at 09:00 Monday through Friday. Check the zone used by your scheduler.'
+	],
+	[
+		'regex',
+		'Regex Explainer',
+		'Break a JavaScript pattern into tokens without matching a target string.',
+		'^\\d+$',
+		'Enter a pattern without enclosing slashes. A caret starts the match, a digit class accepts one digit, and the plus repeats it. A dollar sign marks the end.'
+	],
+	[
+		'uuid',
+		'Bulk UUID Generator',
+		'Generate 1 to 10,000 random version 4 identifiers.',
+		'5',
+		'Each line is one UUID. Run the example twice to get two independent batches. These identifiers are for labelling records, not authentication.'
+	]
+].map(([id, title, description, sample, guide]) => ({
+	id,
+	title,
+	description,
+	sample,
+	guide,
+	href: '/dev/' + id
+}));

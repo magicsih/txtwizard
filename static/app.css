@@ -270,6 +270,7 @@ nav {
 }
 
 .menu-toggle {
+	color: var(--fg-1);
 	display: none;
 	cursor: pointer;
 	background: transparent;

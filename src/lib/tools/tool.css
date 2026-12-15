@@ -1,0 +1,83 @@
+.workspace {
+	max-width: 60rem;
+	margin: 2rem auto;
+	overflow-wrap: anywhere;
+}
+.workspace h1 {
+	font-size: clamp(1.75rem, 4vw, 2.7rem);
+	letter-spacing: -0.035em;
+	margin: 0.3em 0;
+}
+.workspace h2 {
+	font-size: 1.25rem;
+	margin: 1.75rem 0 0.5rem;
+}
+.workspace .paper {
+	background: var(--surface-card);
+	border: 1px solid var(--bg-3);
+	border-radius: 1rem;
+	padding: clamp(0.8rem, 3vw, 1.6rem);
+	margin: 1rem 0;
+}
+.workspace .bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0.7rem 0;
+}
+.workspace .push {
+	margin-left: auto;
+}
+.workspace label {
+	font-weight: 600;
+}
+.workspace :is(select, textarea, input, button) {
+	color: var(--fg-1);
+	background: var(--bg-1);
+	border: 1px solid var(--bg-3);
+	border-radius: 0.55rem;
+	padding: 0.65rem 0.85rem;
+	font: inherit;
+	max-width: 100%;
+	box-sizing: border-box;
+	min-height: 44px;
+}
+.workspace button {
+	cursor: pointer;
+	font-weight: 600;
+}
+.workspace button:hover {
+	border-color: var(--link);
+}
+.workspace button:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+.workspace .go {
+	background: var(--link);
+	color: var(--button-text);
+}
+.workspace textarea {
+	font-family: var(--font-mono);
+	width: 100%;
+	resize: vertical;
+}
+.workspace .kicker {
+	color: var(--link);
+	font-weight: 650;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	font-size: 0.8rem;
+}
+.workspace [role='status'] {
+	color: var(--link);
+	font-weight: 600;
+}
+.workspace pre {
+	white-space: pre-wrap;
+	background: var(--surface-muted);
+	color: var(--surface-muted-text);
+	padding: 1rem;
+	border-radius: 0.6rem;
+}
