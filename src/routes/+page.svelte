@@ -6,7 +6,7 @@
 	import { amazonSearch } from '$lib/affiliate';
 	import './+page.css';
 	import { calculators } from '$lib/tools/business';
-	import { developers, images } from '$lib/tools/catalog';
+	import { developers, images, pdfTools } from '$lib/tools/catalog';
 	let query = '';
 	$: search = query.trim().toLowerCase();
 
@@ -177,7 +177,7 @@
 			placeholder="Search by name or task"
 			style="display:block;width:100%;box-sizing:border-box;padding:1rem;margin:0.5rem 0 1rem;border-radius:0.6rem;border:1px solid var(--bg-3);font:inherit"
 		/>
-		{#each [{ name: 'Developer tools', tools: developers }, { name: 'Image tools', tools: images }, { name: 'Business calculators', tools: calculators }] as category (category.name)}
+		{#each [{ name: 'Developer tools', tools: developers }, { name: 'Image tools', tools: images }, { name: 'Business calculators', tools: calculators }, { name: 'PDF tools', tools: pdfTools }] as category (category.name)}
 			{@const found = category.tools.filter((d) =>
 				(d.title + ' ' + d.description).toLowerCase().includes(search)
 			)}

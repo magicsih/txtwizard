@@ -59,6 +59,8 @@
 		"heic-to": "^1.6.7",
 		"jsonrepair": "^3.15.0",
 		"papaparse": "^5.7.2",
+		"pdf-lib": "^1.17.1",
+		"pdfjs-dist": "^6.5.438",
 		"qrcode": "^1.5.4",
 		"regexp-tree": "^0.1.27",
 		"sql-formatter": "^15.10.1",
