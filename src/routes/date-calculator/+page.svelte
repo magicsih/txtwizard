@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { weekdays } from '$lib/tools/business';
+	let businessDays: number | null = null;
+
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import AdUnit from '$lib/components/AdUnit.svelte';
 	import RelatedTools from '$lib/components/RelatedTools.svelte';
@@ -30,6 +33,7 @@
 		}
 
 		dayDifference = result;
+		businessDays = weekdays(startDate, endDate);
 	}
 
 	function addOrSubtractDays() {
@@ -65,13 +69,33 @@
 			<h2>{$t('date_difference')}</h2>
 			<div class="form-group">
 				<label for="startDate">{$t('start_date')}</label>
-				<input type="date" id="startDate" bind:value={startDate} />
+				<input
+					type="date"
+					id="startDate"
+					bind:value={startDate}
+					on:input={() => {
+						businessDays = null;
+						dayDifference = 0;
+					}}
+				/>
 			</div>
 			<div class="form-group">
 				<label for="endDate">{$t('end_date')}</label>
-				<input type="date" id="endDate" bind:value={endDate} />
+				<input
+					type="date"
+					id="endDate"
+					bind:value={endDate}
+					on:input={() => {
+						businessDays = null;
+						dayDifference = 0;
+					}}
+				/>
 			</div>
 			<button on:click={calculateDateDifference}>{$t('calculate_difference')}</button>
+			{#if businessDays !== null}<p>
+					{businessDays} weekdays · Includes the earlier date and excludes the later date. Public holidays
+					are counted.
+				</p>{/if}
 			{#if dayDifference}
 				<div class="result">
 					{$t('difference_is')}
