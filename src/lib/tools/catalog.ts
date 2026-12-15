@@ -105,3 +105,14 @@ export const images = [
 	['favicon', 'Favicon generator', 'Download a ZIP of 16, 32, 48 and 180 px PNG icons.'],
 	['app-icons', 'App icon generator', 'Export a ZIP of square icons from 48 to 1024 px.']
 ].map(([id, title, description]) => ({ id, title, description, href: '/images/' + id }));
+export const pdfTools = [
+	['merge', 'Merge PDF', 'Combine pages from several PDF files in a chosen order.'],
+	[
+		'split',
+		'Split PDF',
+		'Extract a page range, or save selected pages as individual PDFs in a ZIP.'
+	],
+	['reorder', 'Reorder PDF', 'Move pages and save a new document in preview order.'],
+	['rotate', 'Rotate PDF', 'Turn individual pages clockwise in 90 degree steps.'],
+	['images', 'Images to PDF', 'Place one JPEG or PNG per page on a new PDF.']
+].map(([id, title, description]) => ({ id, title, description, href: '/pdf/' + id }));
