@@ -1,6 +1,8 @@
 import { createServer } from 'vite';
 const server = await createServer({
 	configFile: false,
+	cacheDir: 'node_modules/.vite-e2e',
+	optimizeDeps: { noDiscovery: true },
 	logLevel: 'error',
 	server: { middlewareMode: true, hmr: false, watch: null }
 });

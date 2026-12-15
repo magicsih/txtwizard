@@ -391,4 +391,3 @@ def exercise(page, path):
         'pdf': pdf, 'print': printable, 'play': daily,
     }[category]
     handler(page, tool)
-
