@@ -129,3 +129,15 @@ export const finance = [
 	],
 	['goal', 'Savings goal calculator', 'Find the monthly deposit needed to reach a target balance.']
 ].map(([id, title, description]) => ({ id, title, description, href: '/finance/' + id }));
+export const printable = [
+	['calendar', 'Monthly calendar', 'Choose a month and print a Sunday-first calendar.'],
+	['graph', 'Graph paper', 'Print a grid with 5 mm spacing at actual size.'],
+	['lined', 'Lined paper', 'Make a lined sheet for notes or study.'],
+	['checklist', 'Checklist', 'Turn a list of tasks into a printable checklist.'],
+	['sudoku', 'Printable Sudoku', 'Generate a unique-solution puzzle and a separate answer sheet.'],
+	['words', 'Word search worksheet', 'Find eight words in a 10 by 10 grid.'],
+	['math', 'Math worksheet', 'Practice addition with two numbers up to 49.'],
+	['handwriting', 'Handwriting practice', 'Trace a word and repeat it on ruled lines.'],
+	['bingo', 'Number bingo', 'Make a new bingo card with a free center square.'],
+	['planner', 'Weekly planner', 'Plan seven days with room for notes.']
+].map(([id, title, description]) => ({ id, title, description, href: '/print/' + id }));
