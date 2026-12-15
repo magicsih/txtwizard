@@ -85,8 +85,7 @@ export const categories = [
 			group('Work & media', [
 				legacy('date-calculator', 'date-calculator', 'Count days between dates.'),
 				...subset(calculators, 'hourly quote video-revenue video-size work-hours app-revenue')
-			]),
-			group('Finance', finance)
+			])
 		]
 	},
 	{
@@ -109,9 +108,21 @@ export const categories = [
 const extra = [
 	['units', 'Unit converters', 'Convert measurements from length and temperature to data rates.'],
 	['everyday', 'Everyday math', 'Plan a trip, split a bill or estimate materials.'],
-	['random', 'Random picks', 'Draw names, roll dice and divide teams.']
+	['random', 'Random picks', 'Draw names, roll dice and divide teams.'],
+	['finance', 'Finance', 'Compare savings, loans and household budgeting scenarios.'],
+	[
+		'marketing',
+		'Marketing & SEO',
+		'Analyze campaigns, measure conversions and prepare search snippets.'
+	]
 ];
-for (const [id, name, description] of extra) categories.push({ id, name, description, groups: [] });
+for (const [id, name, description] of extra)
+	categories.push({
+		id,
+		name,
+		description,
+		groups: id === 'finance' ? [group('Planning', finance)] : []
+	});
 for (const u of utilities) {
 	const category = categories.find((c) => c.id === u.category)!;
 	let section = category.groups.find((g) => g.name === u.group);

@@ -136,7 +136,7 @@ if __name__ == '__main__':
     parser.add_argument('suite',choices=['desktop','mobile','full'],nargs='?',default='full')
     parser.add_argument('--port',type=int,default=5191)
     opts=parser.parse_args()
-    TOTAL=138
+    TOTAL=190
     origin='http://127.0.0.1:'+str(opts.port)
     mobile=opts.suite=='mobile'
     errors=[]

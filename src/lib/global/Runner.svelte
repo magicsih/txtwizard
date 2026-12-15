@@ -18,7 +18,7 @@
 	const initial = tool.fields.map((f) => f[1]);
 	let values = initial.slice(),
 		output = '',
-		invalid = false,
+		invalid = '',
 		busy = false,
 		copied = false,
 		serial = 0;
@@ -27,7 +27,7 @@
 		serial++;
 		output = '';
 		copied = false;
-		invalid = false;
+		invalid = '';
 		busy = false;
 	}
 	function reset() {
@@ -54,8 +54,9 @@
 			if (token !== serial) return;
 			output = next || '∅';
 			trackToolsUsageEvent(tool.id, 'run', { outcome: 'success' });
-		} catch {
-			if (token === serial) invalid = true;
+		} catch (error) {
+			if (token === serial)
+				invalid = error instanceof Error && error.message ? error.message : $ui.error;
 		} finally {
 			if (token === serial) busy = false;
 		}
@@ -81,6 +82,10 @@
 	>
 	<h1 dir="auto">{tool.title}</h1>
 	<p lang="en" dir="auto">{tool.description}</p>
+	{#if tool.category === 'finance'}<small lang="en"
+			>Illustrative estimates in USD. Rates and fees stay fixed unless specified. Taxes and
+			inflation are excluded unless entered.</small
+		>{/if}
 	<form class="paper" on:submit|preventDefault={run} on:input={clear} novalidate>
 		<div class="inputs">
 			{#each tool.fields as [label, , kind], i (i)}
@@ -114,7 +119,7 @@
 			{#if tool.category === 'units'}<button type="button" on:click={swap}>{$ui.swap}</button>{/if}
 			<button type="button" on:click={reset}>{$ui.reset}</button>
 		</div>
-		{#if invalid}<p role="alert">{$ui.error}</p>{/if}
+		{#if invalid}<p role="alert">{invalid}</p>{/if}
 		{#if output}
 			<div class="bar">
 				<strong role="status">{$ui.result}</strong><button
