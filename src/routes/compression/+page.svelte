@@ -1,4 +1,13 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import CompressionLanguages from '$lib/components/CompressionLanguages.svelte';
+	import { position } from '$lib/tools/placement';
+	let phase: ReturnType<typeof position> | undefined;
+	onMount(() => {
+		phase = position(Date.now());
+		trackToolsUsageEvent('compression', 'placement_view', { experiment: phase });
+	});
+
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import AdUnit from '$lib/components/AdUnit.svelte';
 	import RelatedTools from '$lib/components/RelatedTools.svelte';
@@ -34,6 +43,7 @@
 
 			trackToolsUsageEvent('compression', 'compress', {
 				outcome: 'success',
+				experiment: phase,
 				algorithm: selectedAlgorithm,
 				original_size: metrics.originalSize,
 				output_size: metrics.outputSize,
@@ -46,7 +56,8 @@
 			metrics = { compressionRatio: 0, originalSize: 0, outputSize: 0 };
 			trackToolsUsageEvent('compression', 'compress', {
 				algorithm: selectedAlgorithm,
-				outcome: 'failure'
+				outcome: 'failure',
+				experiment: phase
 			});
 		}
 	}
@@ -92,6 +103,7 @@
 	path="/compression"
 	structuredData={faqStructuredData}
 />
+<CompressionLanguages code="en" />
 <h1>Online GZIP Text Compression Tool - Deflate, ZIP</h1>
 
 <div class="container">
@@ -129,7 +141,7 @@
 	</div>
 </div>
 
-<AdUnit placement="toolResult" />
+{#if phase && phase !== 'below-guide'}<AdUnit placement="toolResult" />{/if}
 
 <AffiliateBox
 	heading="Working with large files or backups?"
@@ -179,7 +191,7 @@
 	</p>
 </div>
 
-<AdUnit placement="articleInline" />
+{#if phase === 'below-guide'}<AdUnit placement="toolResult" />{/if}
 
 <div class="description">
 	<h3>Compression Algorithms Supported</h3>
