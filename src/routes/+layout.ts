@@ -1,3 +1,4 @@
+import { preference } from '$lib/i18n/ui';
 import { initialized } from '$lib/i18n';
 import { locale, waitLocale } from 'svelte-i18n';
 import type { LayoutLoad } from './$types';
@@ -7,7 +8,7 @@ import { browser } from '$app/environment';
 
 export const load: LayoutLoad = async ({ url }) => {
 	await initialized;
-	const lang = pageLanguage(url.pathname, browser ? window.navigator.language : 'en');
+	const lang = pageLanguage(url.pathname, browser ? preference() : 'en');
 	await locale.set(lang);
 	await waitLocale();
 	return {

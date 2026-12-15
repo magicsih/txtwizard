@@ -3,6 +3,11 @@
 	export let size = 20;
 	export let filled = false;
 	const paths: Record<string, string> = {
+		globe: 'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+		units: 'M2 16 16 2l6 6-14 14zM6 12l3 3M10 8l2 2M14 4l3 3',
+		everyday: 'M4 3h16v18H4zM4 9h16M8 1v4M16 1v4M9 15l2 2 4-4',
+		random:
+			'M4 3h16q1 0 1 1v16q0 1-1 1H4q-1 0-1-1V4q0-1 1-1M7 7h.5M16 7h.5M12 12h.5M7 17h.5M16 17h.5',
 		dev: 'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',
 		images:
 			'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l5-5 4 4 4-5 5 5M16 7a1 1 0 1 0 0 .1',

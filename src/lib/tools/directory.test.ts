@@ -2,9 +2,9 @@ import { it, expect } from 'vitest';
 import { categories, tools, search, historyPaths, readPaths, canonical } from './directory';
 it('groups every tool once', () => {
 	expect(categories.map((c) => c.groups.flatMap((g) => g.tools).length)).toEqual([
-		27, 11, 5, 24, 10, 2
+		27, 11, 5, 24, 10, 2, 25, 24, 10
 	]);
-	expect(new Set(tools.map((t) => t.href)).size).toBe(79);
+	expect(new Set(tools.map((t) => t.href)).size).toBe(138);
 });
 it('matches aliases and localized titles', () => {
 	expect(search('GZip text').map((t) => t.href)).toContain('/compression');

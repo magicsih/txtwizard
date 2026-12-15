@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { ui, categoryName } from '$lib/i18n/ui';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import ToolList from '$lib/components/directory/ToolList.svelte';
 	import Icon from '$lib/components/directory/Icon.svelte';
@@ -13,7 +14,7 @@
 	path={'/' + category.id}
 />
 <main class="directory">
-	<h1><Icon name={category.id} size={32} /> {category.name}</h1>
+	<h1><Icon name={category.id} size={32} /> {categoryName($ui, category.id)}</h1>
 	<p>{category.description}</p>
 	{#each category.groups as group (group.name)}
 		<h2>{group.name}</h2>

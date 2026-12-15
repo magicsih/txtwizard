@@ -1,4 +1,5 @@
 import { developers, images, pdfTools, finance, printable, daily } from './catalog';
+import { utilities } from '../global/index';
 import { calculators } from './business';
 import en from '../i18n/locales/en.json';
 import { editions, localePath } from './language';
@@ -104,6 +105,27 @@ export const categories = [
 		groups: [group('Daily challenges', daily)]
 	}
 ];
+
+const extra = [
+	['units', 'Unit converters', 'Convert measurements from length and temperature to data rates.'],
+	['everyday', 'Everyday math', 'Plan a trip, split a bill or estimate materials.'],
+	['random', 'Random picks', 'Draw names, roll dice and divide teams.']
+];
+for (const [id, name, description] of extra) categories.push({ id, name, description, groups: [] });
+for (const u of utilities) {
+	const category = categories.find((c) => c.id === u.category)!;
+	let section = category.groups.find((g) => g.name === u.group);
+	if (!section) {
+		section = group(u.group, []);
+		category.groups.push(section);
+	}
+	section.tools.push({
+		title: u.title,
+		description: u.description,
+		href: '/tools/' + u.id,
+		key: undefined
+	});
+}
 export type Category = (typeof categories)[number];
 export const tools: Tool[] = categories.flatMap((c) => c.groups.flatMap((g) => g.tools));
 const byPath = new Map(tools.map((t) => [t.href, t]));
@@ -123,15 +145,30 @@ export function canonical(path: string) {
 	if (editions.some(([code]) => localePath(code) === path)) return '/compression';
 	return byPath.get(path)?.href;
 }
-export function search(query: string, label: (k: string) => string = () => '') {
+export function search(
+	query: string,
+	label: (k: string) => string = () => '',
+	categoryLabel: (id: string) => string = () => ''
+) {
 	const terms = query.trim().toLowerCase().replaceAll('jpeg', 'jpg').split(/\s+/);
-	return tools.filter((t) => {
-		const text = [t.title, t.description, t.href, t.key && label(t.key)]
-			.join(' ')
-			.toLowerCase()
-			.replaceAll('jpeg', 'jpg');
-		return terms.every((term) => text.includes(term));
-	});
+	return categories.flatMap((c) =>
+		c.groups
+			.flatMap((g) => g.tools)
+			.filter((t) => {
+				const text = [
+					c.name,
+					categoryLabel(c.id),
+					t.title,
+					t.description,
+					t.href,
+					t.key && label(t.key)
+				]
+					.join(' ')
+					.toLowerCase()
+					.replaceAll('jpeg', 'jpg');
+				return terms.every((term) => text.includes(term));
+			})
+	);
 }
 export function historyPaths(path: string, previous: string[]) {
 	return [path, ...previous.filter((p) => p !== path)].slice(0, 5);

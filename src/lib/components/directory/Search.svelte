@@ -1,6 +1,7 @@
 <script lang="ts">
+	import { ui, categoryName } from '$lib/i18n/ui';
 	import { t } from 'svelte-i18n';
-	import { search, tools } from '$lib/tools/directory';
+	import { search } from '$lib/tools/directory';
 	import Icon from './Icon.svelte';
 	import ToolList from './ToolList.svelte';
 	export let query = '';
@@ -9,15 +10,15 @@
 	export function focus() {
 		input.focus();
 	}
-	$: matches = query.trim() ? search(query, $t) : [];
+	$: matches = query.trim() ? search(query, $t, (id) => categoryName($ui, id)) : [];
 </script>
 
 <div class="field">
 	<Icon name="search" size={23} />
 	<input
 		type="search"
-		aria-label="Search tools"
-		placeholder={'Search ' + tools.length + ' tools…'}
+		aria-label={$ui.search}
+		placeholder={$ui.search + '…'}
 		bind:this={input}
 		bind:value={query}
 		autocomplete="off"
@@ -30,7 +31,7 @@
 		}}
 	/>
 	{#if query}<button
-			aria-label="Clear search"
+			aria-label={$ui.clear}
 			on:click={() => {
 				query = '';
 				focus();
@@ -39,9 +40,7 @@
 </div>
 {#if query.trim()}
 	<h2 aria-live="polite">
-		{matches.length
-			? matches.length + ' ' + (matches.length === 1 ? 'result' : 'results')
-			: 'No tools found. Try another keyword.'}
+		{matches.length ? $ui.results + ' · ' + matches.length : $ui.none}
 	</h2>
 	<ToolList items={matches} source="search" {dismiss} />
 {/if}
