@@ -141,3 +141,7 @@ export const printable = [
 	['bingo', 'Number bingo', 'Make a new bingo card with a free center square.'],
 	['planner', 'Weekly planner', 'Plan seven days with room for notes.']
 ].map(([id, title, description]) => ({ id, title, description, href: '/print/' + id }));
+export const daily = [
+	['sudoku', 'Daily Sudoku', 'Solve a new, uniquely solvable number puzzle each day.'],
+	['words', 'Daily word search', 'Find eight hidden words in a fresh grid every day.']
+].map(([id, title, description]) => ({ id, title, description, href: '/play/' + id }));
