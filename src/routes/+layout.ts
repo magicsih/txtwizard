@@ -5,10 +5,16 @@ import buildInfo from '../build-info.json';
 import { localized } from '$lib/tools/language';
 import { browser } from '$app/environment';
 
-export const load: LayoutLoad = async ({ params }) => {
+export const load: LayoutLoad = async ({ params, url }) => {
 	const lang = localized(params.lang ?? 'en');
 	if (browser) document.documentElement.lang = lang;
-	locale.set(params.lang ? lang : browser ? window.navigator.language : 'en');
+	locale.set(
+		params.lang || url.pathname === '/compression'
+			? lang
+			: browser
+				? window.navigator.language
+				: 'en'
+	);
 	await waitLocale();
 	return {
 		buildInfo
