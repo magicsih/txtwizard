@@ -263,7 +263,16 @@
 	}
 	@media screen {
 		.controls label {
+			display: block;
 			min-width: min(100%, 8rem);
+			word-break: normal;
+			overflow-wrap: normal;
+		}
+		.controls select,
+		.controls input,
+		.controls textarea {
+			display: block;
+			margin-top: 0.35rem;
 		}
 		.task {
 			min-height: 12mm;
