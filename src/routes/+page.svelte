@@ -5,7 +5,7 @@
 	import AffiliateBox from '$lib/components/AffiliateBox.svelte';
 	import { amazonSearch } from '$lib/affiliate';
 	import './+page.css';
-	import { developers } from '$lib/tools/catalog';
+	import { developers, images } from '$lib/tools/catalog';
 	let query = '';
 	$: search = query.trim().toLowerCase();
 
@@ -176,19 +176,23 @@
 			placeholder="Search by name or task"
 			style="display:block;width:100%;box-sizing:border-box;padding:1rem;margin:0.5rem 0 1rem;border-radius:0.6rem;border:1px solid var(--bg-3);font:inherit"
 		/>
-		<div class="group">
-			<div class="group-header"><h3>Developer tools</h3></div>
-			<div class="tool-grid">
-				{#each developers.filter((d) => (d.title + ' ' + d.description)
-						.toLowerCase()
-						.includes(search)) as item}
-					<a class="tool-card" href={item.href}
-						><strong>{item.title}</strong>
-						<p>{item.description}</p></a
-					>
-				{:else}<p>No developer tools match this search.</p>{/each}
-			</div>
-		</div>
+		{#each [{ name: 'Developer tools', tools: developers }, { name: 'Image tools', tools: images }] as category (category.name)}
+			{@const found = category.tools.filter((d) =>
+				(d.title + ' ' + d.description).toLowerCase().includes(search)
+			)}
+			{#if found.length}
+				<div class="group">
+					<div class="group-header"><h3>{category.name}</h3></div>
+					<div class="tool-grid">
+						{#each found as item (item.href)}
+							<a class="tool-card" href={item.href}
+								><strong>{item.title}</strong>
+								<p>{item.description}</p></a
+							>
+						{/each}
+					</div>
+				</div>
+			{/if}{/each}
 		{#each toolGroups as group}
 			{@const matches = group.tools.filter((tool) =>
 				[tool.href, $t(tool.titleKey), $t(tool.descriptionKey)]
