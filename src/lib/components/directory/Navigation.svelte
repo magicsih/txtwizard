@@ -68,6 +68,8 @@
 	bind:this={dialog}
 	class:expanded={mode === 'Category' && (selected?.groups.length ?? 0) > 2}
 	on:close={() => {
+		// A queued close event may arrive after the next shortcut reopened the dialog.
+		if (dialog.open) return;
 		mode = undefined;
 		query = '';
 		selected = undefined;
