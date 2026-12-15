@@ -78,3 +78,18 @@
 	<p><a href={resolve('/smart-decoder', {})}>{labels[10]}</a></p>
 	<AdUnit placement="toolResult" label={labels[11]} />
 </main>
+
+<style>
+	.paper label,
+	.paper select,
+	.paper textarea {
+		display: block;
+	}
+	.paper textarea,
+	.paper select {
+		margin-top: 0.4rem;
+	}
+	.paper label {
+		margin-bottom: 0.7rem;
+	}
+</style>
