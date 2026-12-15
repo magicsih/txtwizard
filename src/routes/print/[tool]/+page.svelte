@@ -261,6 +261,18 @@
 		max-width: 100%;
 		height: auto;
 	}
+	@media screen {
+		.controls label {
+			min-width: min(100%, 8rem);
+		}
+		.task {
+			min-height: 12mm;
+			height: auto;
+			line-height: 1.5;
+			padding: 0.45rem 0;
+			word-break: break-all;
+		}
+	}
 	@media print {
 		:global(body:has(.sheet)) {
 			margin: 0 !important;
