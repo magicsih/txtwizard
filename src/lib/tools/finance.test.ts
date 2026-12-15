@@ -16,3 +16,9 @@ it('checks a fixed rate loan and inverts savings', () => {
 it('rejects invalid terms', () => {
 	for (const n of [0, 0.5, 601, NaN]) expect(() => schedule('loan', 100, 1, n, 0)).toThrow();
 });
+it('values long loans from their remaining payments', () => {
+	const plan = schedule('loan', 300000, 80, 600, 0);
+	expect(plan.total).toBeCloseTo(11700000, 2);
+	expect(plan.rows[598].balance).toBeCloseTo(18750, 2);
+	expect(plan.rows[599].interest).toBeCloseTo(1250, 2);
+});

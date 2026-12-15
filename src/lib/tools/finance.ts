@@ -25,7 +25,11 @@ export function schedule(
 	const rows = Array.from({ length: months }, (_, i) => {
 		const interest = balance * monthly;
 		const flow = loan ? payment : contribution;
-		balance = loan && i === months - 1 ? 0 : balance + interest + (loan ? -flow : flow);
+		// Use the present value of remaining payments to avoid compounding roundoff.
+		const remaining = months - i - 1;
+		balance = loan
+			? payment * (monthly ? -Math.expm1(-remaining * Math.log1p(monthly)) / monthly : remaining)
+			: balance + interest + flow;
 		total += interest;
 		if (balance > Number.MAX_SAFE_INTEGER / 100) throw Error();
 		return { month: i + 1, interest, flow, balance };
