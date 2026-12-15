@@ -114,7 +114,10 @@ const extra = [
 		'marketing',
 		'Marketing & SEO',
 		'Analyze campaigns, measure conversions and prepare search snippets.'
-	]
+	],
+	['text', 'Text & documents', 'Clean up paragraphs, format lists and edit Markdown.'],
+	['design', 'Design', 'Check contrast, build palettes and size a layout.'],
+	['productivity', 'Productivity', 'Plan a meeting, organize work and set priorities.']
 ];
 for (const [id, name, description] of extra)
 	categories.push({

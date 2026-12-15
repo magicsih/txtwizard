@@ -11,7 +11,7 @@ it('has complete, nonempty language packs with regional fallback', () => {
 	expect(language('zz')).toBe('en');
 });
 it('executes every tool on its example', async () => {
-	expect(utilities.length).toBe(111);
+	expect(utilities.length).toBe(179);
 	for (const tool of utilities) {
 		expect(tool.expected.trim(), tool.id).toBeTruthy();
 		expect(

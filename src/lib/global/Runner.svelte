@@ -101,6 +101,20 @@
 							bind:value={values[i]}
 							dir="auto"
 						></textarea>
+					{:else if kind === 'color'}
+						<span class="color-field"
+							><input
+								type="color"
+								value={values[i]}
+								on:input={(e) => (values[i] = e.currentTarget.value)}
+							/><input
+								type="text"
+								aria-label={label + ' HEX'}
+								maxlength="7"
+								bind:value={values[i]}
+								dir="ltr"
+							/></span
+						>
 					{:else}<input
 							type={kind ?? 'number'}
 							value={values[i]}
@@ -151,6 +165,19 @@
 </main>
 
 <style>
+	.inputs input[type='color'] {
+		padding: 4px;
+	}
+	.color-field {
+		display: flex;
+		gap: 0.4rem;
+		align-items: center;
+	}
+	.color-field input[type='color'] {
+		width: 60px;
+		flex-shrink: 0;
+	}
+
 	form.paper {
 		display: block;
 	}
