@@ -3,6 +3,8 @@
 	export let size = 20;
 	export let filled = false;
 	const paths: Record<string, string> = {
+		finance: 'M3 9l9-6 9 6H3M3 20h18M6 12v5m6-5v5m6-5v5',
+		marketing: 'M3 20h18M6 16v-4m6 4V8m6 8V4',
 		globe: 'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
 		units: 'M2 16 16 2l6 6-14 14zM6 12l3 3M10 8l2 2M14 4l3 3',
 		everyday: 'M4 3h16v18H4zM4 9h16M8 1v4M16 1v4M9 15l2 2 4-4',

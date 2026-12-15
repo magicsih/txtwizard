@@ -106,9 +106,16 @@ def exercise_navigation(page, mobile):
 def regression(page, paths):
     examples = json.loads(subprocess.check_output(['node','tests/e2e/examples.mjs'],cwd=ROOT))
     assert set(examples) == {path for path in paths if path.startswith('/tools/')}
-    for path in paths:
+    for index, path in enumerate(paths):
+        if index % 20 == 0:
+            print('Checking', index + 1, 'of', len(paths), path, flush=True)
         if path in examples:
-            open_page(page, path)
+            # Exercise SPA navigation and ensure the previous tool's form is discarded.
+            page.keyboard.press('Control+k')
+            page.locator('dialog input').fill(path)
+            page.locator('dialog a[href="'+path+'"]').click()
+            page.wait_for_url(origin + path)
+            expect(page.locator('form textarea[readonly]')).to_have_count(0)
             page.locator('form .go').click()
             output = page.locator('form textarea[readonly]')
             output.wait_for()
@@ -136,7 +143,7 @@ if __name__ == '__main__':
     parser.add_argument('suite',choices=['desktop','mobile','full'],nargs='?',default='full')
     parser.add_argument('--port',type=int,default=5191)
     opts=parser.parse_args()
-    TOTAL=138
+    TOTAL=190
     origin='http://127.0.0.1:'+str(opts.port)
     mobile=opts.suite=='mobile'
     errors=[]
