@@ -1,0 +1,59 @@
+.directory {
+	--accent: #067360;
+	--line: #dde6e4;
+	--wash: #f2f9f7;
+	color: #152e38;
+}
+.dark .directory {
+	--accent: #77e1c7;
+	--line: #536464;
+	--wash: #324541;
+	color: var(--fg-1);
+}
+.directory a {
+	text-decoration: none;
+}
+.directory button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	color: inherit;
+	min-height: 42px;
+	min-width: 42px;
+	background: transparent;
+	padding: 0 10px;
+	border-radius: 10px;
+	cursor: pointer;
+	font-weight: 550;
+}
+.directory button:hover {
+	background: var(--wash);
+	color: var(--accent);
+}
+.directory :is(a, button, summary):focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+main.directory {
+	max-width: 1090px;
+	margin: 0 auto 4rem;
+}
+.directory h1 {
+	font-size: clamp(2rem, 4vw, 3.2rem);
+	font-weight: 750;
+	letter-spacing: -0.045em;
+	margin: 1em 0 0.35em;
+}
+.directory h2 {
+	font-size: 1.32rem;
+	letter-spacing: -0.025em;
+	font-weight: 680;
+	margin: 2rem 0 1rem;
+}
+main.directory ~ .sticky-footer {
+	position: static;
+}
+body:has(dialog.directory[open]) {
+	overflow: hidden;
+}

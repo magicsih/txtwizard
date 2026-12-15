@@ -1,109 +1,20 @@
 <script lang="ts">
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import AdUnit from '$lib/components/AdUnit.svelte';
-	import { t } from 'svelte-i18n';
+
 	import AffiliateBox from '$lib/components/AffiliateBox.svelte';
 	import { amazonSearch } from '$lib/affiliate';
 	import './+page.css';
-	import { calculators } from '$lib/tools/business';
-	import { developers, images, pdfTools, finance, printable, daily } from '$lib/tools/catalog';
+
+	import { resolve } from '$app/paths';
+	import { categories, fromPaths, popular, tools } from '$lib/tools/directory';
+	import { recent } from '$lib/tools/library';
+	import Search from '$lib/components/directory/Search.svelte';
+	import Icon from '$lib/components/directory/Icon.svelte';
+	import ToolList from '$lib/components/directory/ToolList.svelte';
 	let query = '';
-	$: search = query.trim().toLowerCase();
-
-	type ToolItem = {
-		href: string;
-		titleKey: string;
-		descriptionKey: string;
-		titleSuffix?: string;
-	};
-
-	type ToolGroup = {
-		title: string;
-		tools: ToolItem[];
-	};
-
-	const featuredTools = [
-		{
-			href: '/compression',
-			titleKey: 'compression',
-			descriptionKey: 'compression-intro',
-			kicker: 'Top Traffic'
-		},
-		{
-			href: '/key-generation',
-			titleKey: 'keygen',
-			descriptionKey: 'keygen-intro',
-			kicker: 'High Intent'
-		},
-		{
-			href: '/decryption',
-			titleKey: 'decryption',
-			descriptionKey: 'decryption-intro',
-			kicker: 'Security'
-		}
-	] as const;
-
-	const toolGroups: ToolGroup[] = [
-		{
-			title: 'Security',
-			tools: [
-				{ href: '/jwt', titleKey: 'jwt', descriptionKey: 'jwt-intro' },
-				{ href: '/encryption', titleKey: 'encryption', descriptionKey: 'encryption-intro' },
-				{ href: '/decryption', titleKey: 'decryption', descriptionKey: 'decryption-intro' },
-				{ href: '/hashing', titleKey: 'hashing', descriptionKey: 'hashing-intro' },
-				{ href: '/key-generation', titleKey: 'keygen', descriptionKey: 'keygen-intro' },
-				{
-					href: '/password-generator',
-					titleKey: 'password-generator',
-					descriptionKey: 'generate-password'
-				}
-			]
-		},
-		{
-			title: 'Text',
-			tools: [
-				{
-					href: '/smart-decoder',
-					titleKey: 'smart-decoder',
-					descriptionKey: 'decoder-intro',
-					titleSuffix: ''
-				},
-				{
-					href: '/encoding-decoding',
-					titleKey: 'encoding',
-					descriptionKey: 'encoding-intro',
-					titleSuffix: ' & Decoding'
-				},
-				{ href: '/comparison', titleKey: 'comparison', descriptionKey: 'text-comparison' },
-				{ href: '/analyzer', titleKey: 'analyzer', descriptionKey: 'input-text' },
-				{
-					href: '/date-calculator',
-					titleKey: 'date-calculator',
-					descriptionKey: 'date_difference'
-				},
-				{ href: '/timestamp', titleKey: 'timestamp-tool', descriptionKey: 'timestamp-intro' }
-			]
-		},
-		{
-			title: 'Developer',
-			tools: [
-				{ href: '/json', titleKey: 'json-tool', descriptionKey: 'json-intro' },
-				{ href: '/regex', titleKey: 'regex-tool', descriptionKey: 'regex-intro' },
-				{ href: '/minifier', titleKey: 'code-minifier', descriptionKey: 'code-minifier-intro' }
-			]
-		},
-		{
-			title: 'Utilities',
-			tools: [
-				{ href: '/compression', titleKey: 'compression', descriptionKey: 'compression-intro' },
-				{ href: '/qrcode', titleKey: 'qr-code-gen', descriptionKey: 'qr-code-intro' }
-			]
-		}
-	];
-
 	const homeDescription =
-		'Browser-based tools for encryption, decryption, compression, hashing, QR code generation, and text utilities.';
-
+		'Free browser tools for developers, images, PDF files, calculations, printables and daily puzzles.';
 	const homeStructuredData = [
 		{
 			'@context': 'https://schema.org',
@@ -131,98 +42,49 @@
 </script>
 
 <SeoHead
-	title="TxtWizard | Browser-Based Text and Security Tools"
+	title="TxtWizard | Free Online Tools, Calculators and Puzzles"
 	description={homeDescription}
 	structuredData={homeStructuredData}
 />
 
-<main>
-	<section class="hero">
-		<div class="hero-copy">
-			<p class="eyebrow">Browser-Only Utilities</p>
-			<h1>{$t('welcome-to-txtwizard')}</h1>
-			<p class="hero-text">
-				{$t('txtwizard-intro')}
-			</p>
-			<div class="hero-actions">
-				<a class="primary-action" href="/compression">{$t('compression')} {$t('tool')}</a>
-				<a class="secondary-action" href="/key-generation">{$t('keygen')} {$t('tool')}</a>
+<main class="directory">
+	<div class="intro">
+		<h1>Free tools for <span>everyday tasks</span></h1>
+		<p>Run {tools.length} tools in your browser. No uploads or sign-up.</p>
+	</div>
+	<Search bind:query />
+	{#if !query.trim()}
+		{#if $recent.length}
+			<div class="heading">
+				<h2>Recently opened</h2>
+				<button on:click={() => recent.change(() => [])}>Clear history</button>
 			</div>
+			<ToolList items={fromPaths($recent)} source="recent" />
+		{/if}
+		<h2>Explore categories</h2>
+		<div class="tiles">
+			{#each categories as c (c.id)}
+				<a class="tile" href={resolve('/[category]', { category: c.id })}>
+					<div class="row">
+						<span><Icon name={c.id} size={25} /></span><strong>{c.name}</strong><small
+							>{c.groups.flatMap((g) => g.tools).length}</small
+						><Icon name="arrow" size={18} />
+					</div>
+					<p>{c.description}</p></a
+				>
+			{/each}
 		</div>
-
-		<div class="hero-panel">
-			<p class="panel-label">Most Used</p>
-			<div class="hero-stack">
-				{#each featuredTools as tool}
-					<a class="hero-card" href={tool.href}>
-						<span class="kicker">{tool.kicker}</span>
-						<strong>{$t(tool.titleKey)} {$t('tool')}</strong>
-						<span>{$t(tool.descriptionKey)}</span>
-					</a>
-				{/each}
-			</div>
-		</div>
-	</section>
-
+	{/if}
 	<AdUnit placement="homeInline" />
-
-	<section class="tool-groups">
-		<h2>{$t('our-tools')}</h2>
-
-		<label for="find">Find a tool</label>
-		<input
-			id="find"
-			type="search"
-			bind:value={query}
-			placeholder="Search by name or task"
-			style="display:block;width:100%;box-sizing:border-box;padding:1rem;margin:0.5rem 0 1rem;border-radius:0.6rem;border:1px solid var(--bg-3);font:inherit"
-		/>
-		{#each [{ name: 'Developer tools', tools: developers }, { name: 'Image tools', tools: images }, { name: 'Business calculators', tools: calculators }, { name: 'PDF tools', tools: pdfTools }, { name: 'Finance', tools: finance }, { name: 'Printables', tools: printable }, { name: 'Daily puzzles', tools: daily }] as category (category.name)}
-			{@const found = category.tools.filter((d) =>
-				(d.title + ' ' + d.description).toLowerCase().includes(search)
-			)}
-			{#if found.length}
-				<div class="group">
-					<div class="group-header"><h3>{category.name}</h3></div>
-					<div class="tool-grid">
-						{#each found as item (item.href)}
-							<a class="tool-card" href={item.href}
-								><strong>{item.title}</strong>
-								<p>{item.description}</p></a
-							>
-						{/each}
-					</div>
-				</div>
-			{/if}{/each}
-		{#each toolGroups as group}
-			{@const matches = group.tools.filter((tool) =>
-				[tool.href, $t(tool.titleKey), $t(tool.descriptionKey)]
-					.join(' ')
-					.toLowerCase()
-					.includes(search)
-			)}
-			{#if matches.length}
-				<div class="group">
-					<div class="group-header">
-						<h3>{group.title}</h3>
-					</div>
-					<div class="tool-grid">
-						{#each matches as tool}
-							<a class="tool-card" href={tool.href}>
-								<div class="tool-card-top">
-									<strong>
-										{$t(tool.titleKey)}{tool.titleSuffix ?? ` ${$t('tool')}`}
-									</strong>
-								</div>
-								<p>{$t(tool.descriptionKey)}</p>
-							</a>
-						{/each}
-					</div>
-				</div>
-			{/if}
+	<h2>Popular tools</h2>
+	<ToolList items={popular} source="popular" detail />
+	<details>
+		<summary>Browse all {tools.length} tools</summary>
+		{#each categories as c (c.id)}
+			<h2>{c.name}</h2>
+			<ToolList items={c.groups.flatMap((g) => g.tools)} source="all" />
 		{/each}
-	</section>
-
+	</details>
 	<AdUnit placement="homeFooter" />
 
 	<AffiliateBox
