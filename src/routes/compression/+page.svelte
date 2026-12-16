@@ -1,6 +1,7 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
-	import CompressionLanguages from '$lib/components/CompressionLanguages.svelte';
+
 	import { position } from '$lib/tools/placement';
 	let phase: ReturnType<typeof position> | undefined;
 	onMount(() => {
@@ -62,9 +63,9 @@
 		}
 	}
 
-	const pageTitle = 'Online GZIP Text Compression Tool - Deflate, ZIP | TxtWizard';
+	const pageTitle = 'Compress Text Online with GZIP, Deflate or ZIP | TxtWizard';
 	const pageDescription =
-		'Compress plain text with GZIP, Deflate, and ZIP in the browser and get Base64, Hex, and compression ratio details.';
+		'Compress text with GZIP, Deflate or ZIP in your browser. Compare byte counts and compression ratios, then copy the compressed data as Base64 or hex.';
 	const faqStructuredData = {
 		'@context': 'https://schema.org',
 		'@type': 'FAQPage',
@@ -103,8 +104,8 @@
 	path="/compression"
 	structuredData={faqStructuredData}
 />
-<CompressionLanguages code="en" />
-<h1>Online GZIP Text Compression Tool - Deflate, ZIP</h1>
+
+<h1>Compress Text Online with GZIP, Deflate or ZIP</h1>
 
 <div class="container">
 	<div class="form-group">
@@ -167,7 +168,7 @@
 	<p>
 		Try compressing the same short sentence twice, first as GZIP and then as Deflate. GZIP wraps a
 		Deflate stream with a header and a trailer. That overhead can make a tiny message larger. Select
-		GZIP for the <a href="/smart-decoder">Smart Decoder</a> round trip.
+		GZIP for the <a href={resolve('/smart-decoder', {})}>Smart Decoder</a> round trip.
 	</p>
 	<p>
 		Brotli is a separate compression format often used for web assets. It is not a GZIP stream. For

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { ui } from '$lib/i18n/ui';
+	import { ui, active } from '$lib/i18n/ui';
 	import { t } from 'svelte-i18n';
 	import { page } from '$app/stores';
 	import { resolve } from '$app/paths';
-	import type { Tool } from '$lib/tools/directory';
+	import { localizedTool, type Tool } from '$lib/tools/directory';
 	import { favorites } from '$lib/tools/library';
 	import { trackAnalyticsEvent } from '$lib/utils/analytics';
 	import Icon from './Icon.svelte';
@@ -16,17 +16,19 @@
 <div class="tool-list" class:detail>
 	{#each items as tool (tool.href)}
 		{@const saved = $favorites.includes(tool.href)}
-		{@const name = tool.key ? $t(tool.key) : tool.title}
+		{@const translated = localizedTool(tool.href, $active)}
+		{@const name = translated?.title ?? (tool.key ? $t(tool.key) : tool.title)}
+		{@const href = translated?.href ?? tool.href}
 		<div class="entry">
 			<a
-				href={resolve(tool.href as import('$app/types').Pathname, {})}
-				aria-current={$page.url.pathname === tool.href ? 'page' : undefined}
+				href={resolve(href as import('$app/types').Pathname, {})}
+				aria-current={$page.url.pathname === href ? 'page' : undefined}
 				on:click={() => {
 					dismiss();
 					trackAnalyticsEvent('tool_open', { tool_name: tool.href, source });
 				}}
-				>{name}
-				{#if detail}<small>{tool.description}</small>{/if}</a
+				><bdi>{name}</bdi>
+				{#if detail}<small dir="auto">{translated?.description ?? tool.description}</small>{/if}</a
 			>
 			<button
 				type="button"

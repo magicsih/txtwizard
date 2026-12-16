@@ -9,7 +9,8 @@ import { browser } from '$app/environment';
 export const load: LayoutLoad = async ({ url }) => {
 	await initialized;
 	const lang = pageLanguage(url.pathname, browser ? preference() : 'en');
-	await locale.set(lang);
+	// The older tools have seven message bundles. Detailed tool pages have independent packs.
+	await locale.set(['en', 'ko', 'fr', 'pt', 'es', 'zh', 'ru'].includes(lang) ? lang : 'en');
 	await waitLocale();
 	return {
 		buildInfo

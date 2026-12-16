@@ -27,7 +27,7 @@
 	margin: 0.7rem 0;
 }
 .workspace .push {
-	margin-left: auto;
+	margin-inline-start: auto;
 }
 .workspace label {
 	font-weight: 600;

@@ -20,10 +20,7 @@ export const AD_SLOTS = {
 	// Shown directly below a tool's result area (highest viewability: users
 	// look here right after clicking generate/convert). Reused across tools.
 	toolResult: '8839886302',
-	// Inline unit on the home page, between the hero and the tool grid.
-	// GA4 (30d) shows only ~16% fill rate here because most home visitors
-	// scroll past quickly on their way to a tool. Kept for the impressions
-	// it does earn; see `homeFooter` for a higher-viewability alternative.
+	// Home page, between popular tools and category navigation.
 	homeInline: '7526804635',
 	// Footer unit on the home page, placed below the full tool grid and
 	// above the affiliate box. Users who reach this slot have scrolled past

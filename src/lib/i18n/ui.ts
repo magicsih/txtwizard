@@ -19,7 +19,7 @@ export const languages = {
 	pl: 'Polski',
 	ar: 'العربية'
 };
-type Language = keyof typeof languages;
+export type Language = keyof typeof languages;
 const files = import.meta.glob<Pack>('./ui/*.json', { eager: true, import: 'default' });
 export const packs = Object.fromEntries(
 	Object.keys(languages).map((code) => [code, files['./ui/' + code + '.json']])

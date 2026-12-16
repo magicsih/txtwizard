@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import AdUnit from '$lib/components/AdUnit.svelte';
-	import CompressionLanguages from '$lib/components/CompressionLanguages.svelte';
+
 	import { trackToolsUsageEvent } from '$lib/utils/analytics';
 	import {
 		compressText,
@@ -36,47 +36,50 @@
 			algorithm: format,
 			outcome: large ? 'limit' : 'success',
 			language: data.lang,
-			sample: Number(input === labels[9])
+			sample: Number(input === labels.example)
 		});
 	}
 </script>
 
-<SeoHead title={labels[0] + ' | TxtWizard'} description={labels[1]} path={localePath(data.lang)} />
+<SeoHead
+	title={labels.title + ' | TxtWizard'}
+	description={labels.description}
+	path={localePath(data.lang)}
+/>
 <main class="workspace" lang={data.lang}>
-	<CompressionLanguages code={data.lang} />
-	<h1>{labels[0]}</h1>
-	<p>{labels[1]}</p>
+	<h1>{labels.title}</h1>
+	<p>{labels.description}</p>
 	<div class="paper">
 		<div class="bar">
 			<label
-				>{labels[2]}<select bind:value={format} on:change={reset}
+				>{labels.format}<select bind:value={format} on:change={reset}
 					>{#each COMPRESSION_ALGORITHMS as id (id)}<option value={id}
-							>{getCompressionLabel(id)}</option
+							>{id === 'zip-max' ? labels.maxZip : getCompressionLabel(id)}</option
 						>{/each}</select
 				></label
 			>
-			<button class="push" disabled={!!input} on:click={() => (input = labels[9])}
-				>{labels[4]}</button
+			<button class="push" disabled={!!input} on:click={() => (input = labels.example)}
+				>{labels.sample}</button
 			>
 		</div>
-		<label for="plainText">{labels[3]} (UTF-8)</label>
-		<textarea id="plainText" rows="5" bind:value={input} on:input={reset}></textarea>
-		<button class="go" disabled={!input} on:click={run}>{labels[5]}</button>
-		{#if large}<p role="alert">{labels[12]}</p>{/if}
+		<label for="plainText">{labels.input} (UTF-8)</label>
+		<textarea dir="auto" id="plainText" rows="5" bind:value={input} on:input={reset}></textarea>
+		<button class="go" disabled={!input} on:click={run}>{labels.run}</button>
+		{#if large}<p role="alert">{labels.limit}</p>{/if}
 		{#if result}
 			<p role="status">
-				{result.metrics.originalSize} B → {result.metrics.outputSize} B · {labels[6]}
+				<bdi dir="ltr">{result.metrics.originalSize} B → {result.metrics.outputSize} B</bdi> · {labels.savings}
 				{result.metrics.compressionRatio}%
 			</p>
-			<label>Base64<textarea readonly value={result.base64}></textarea></label>
-			<label>Hex<textarea readonly value={result.hex}></textarea></label>
+			<label>Base64<textarea dir="ltr" readonly value={result.base64}></textarea></label>
+			<label>Hex<textarea dir="ltr" readonly value={result.hex}></textarea></label>
 		{/if}
 	</div>
-	<h2>{labels[7]}</h2>
-	<p>{labels[8]}</p>
-	<pre>{labels[9]}</pre>
-	<p><a href={resolve('/smart-decoder', {})}>{labels[10]}</a></p>
-	<AdUnit placement="toolResult" label={labels[11]} />
+	<h2>{labels.question}</h2>
+	<p>{labels.answer}</p>
+	<pre>{labels.example}</pre>
+	<p><a href={resolve('/smart-decoder', {})}>{labels.recover}</a></p>
+	<AdUnit placement="toolResult" label={labels.ad} />
 </main>
 
 <style>

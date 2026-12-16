@@ -1,15 +1,18 @@
 <script lang="ts">
-	import { ui, active, languages, choose, categoryName, total } from '$lib/i18n/ui';
+	import { packs, active, languages, choose, categoryName, total } from '$lib/i18n/ui';
 	import { locale } from 'svelte-i18n';
 	import { page } from '$app/stores';
 	import { onMount, tick } from 'svelte';
-	import { afterNavigate } from '$app/navigation';
+	import { edition, localePath } from '$lib/tools/language';
+	import { goto, afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { categories, fromPaths, canonical, popular, type Category } from '$lib/tools/directory';
 	import { favorites, recent, visit } from '$lib/tools/library';
 	import Search from './Search.svelte';
 	import ToolList from './ToolList.svelte';
 	import Icon from './Icon.svelte';
+	$: selectedLanguage = edition($page.url.pathname)?.code ?? $active;
+	$: messages = packs[selectedLanguage];
 	let dialog: HTMLDialogElement;
 	let search: Search;
 	let mode: 'Search' | 'Menu' | 'Favorites' | 'Category' | undefined;
@@ -38,7 +41,11 @@
 		favorites.load();
 		recent.load();
 	}
-	onMount(load);
+	let ready = false;
+	onMount(() => {
+		load();
+		ready = true;
+	});
 	afterNavigate(({ to }) => {
 		close();
 		current = canonical(to?.url.pathname ?? '') ?? '';
@@ -52,21 +59,27 @@
 	<div class="wide">
 		{#each categories.slice(0, 3) as c (c.id)}
 			<button on:click={() => open('Category', c)} aria-haspopup="dialog"
-				>{categoryName($ui, c.id)}<Icon name="down" size={13} /></button
+				>{categoryName(messages, c.id)}<Icon name="down" size={13} /></button
 			>
 		{/each}
 		<button on:click={() => open('Menu')} aria-haspopup="dialog"
-			>{$ui.explore}<Icon name="down" size={13} /></button
+			>{messages.explore}<Icon name="down" size={13} /></button
 		>
 	</div>
 	<label class="locale"
-		><Icon name="globe" size={18} /><bdi>{$active.toUpperCase()}</bdi>
+		><Icon name="globe" size={18} /><bdi>{selectedLanguage.toUpperCase()}</bdi>
 		<select
-			aria-label={$ui.language}
-			value={$active}
+			disabled={!ready}
+			aria-label={messages.language}
+			value={selectedLanguage}
 			on:change={(e) => {
 				choose(e.currentTarget.value);
-				if (!$page.url.pathname.endsWith('/compression')) locale.set($active);
+				const currentPage = edition($page.url.pathname);
+				if (currentPage) {
+					void goto(
+						resolve(localePath($active, currentPage.path) as import('$app/types').Pathname, {})
+					);
+				} else void locale.set($active);
 			}}
 		>
 			{#each Object.entries(languages) as [code, name] (code)}<option value={code} lang={code}
@@ -74,13 +87,15 @@
 				>{/each}
 		</select></label
 	>
-	<button aria-label={$ui.search} title={$ui.search} on:click={() => open('Search')}
+	<button aria-label={messages.search} title={messages.search} on:click={() => open('Search')}
 		><Icon name="search" /></button
 	>
-	<button aria-label={$ui.favorites} title={$ui.favorites} on:click={() => open('Favorites')}
-		><Icon name="star" filled={$favorites.length > 0} /></button
+	<button
+		aria-label={messages.favorites}
+		title={messages.favorites}
+		on:click={() => open('Favorites')}><Icon name="star" filled={$favorites.length > 0} /></button
 	>
-	<button class="mobile" aria-label={$ui.menu} on:click={() => open('Menu')}
+	<button class="mobile" aria-label={messages.menu} on:click={() => open('Menu')}
 		><Icon name="menu" /></button
 	>
 </nav>
@@ -104,14 +119,14 @@
 			<div class="bar">
 				<h2 id="directory-title">
 					{mode === 'Menu'
-						? $ui.menu
+						? messages.menu
 						: selected
-							? categoryName($ui, selected.id)
+							? categoryName(messages, selected.id)
 							: mode === 'Search'
-								? $ui.search
-								: $ui.favorites}
+								? messages.search
+								: messages.favorites}
 				</h2>
-				<button aria-label={$ui.close} on:click={close}><Icon name="close" /></button>
+				<button aria-label={messages.close} on:click={close}><Icon name="close" /></button>
 			</div>
 			{#if mode === 'Search' || mode === 'Menu'}
 				<Search bind:this={search} bind:query dismiss={close} />
@@ -119,15 +134,15 @@
 			{#if !query.trim()}
 				{#if mode === 'Favorites'}
 					{#if current && !$favorites.includes(current)}
-						<h3>{$ui.current}</h3>
+						<h3>{messages.current}</h3>
 						<ToolList items={fromPaths([current])} source="current" dismiss={close} />
 					{/if}
 					{#if $favorites.length}
-						<h3>{$ui.saved}</h3>
+						<h3>{messages.saved}</h3>
 						<ToolList items={fromPaths($favorites)} source="favorites" dismiss={close} />
-					{:else}<p>{$ui.empty}</p>{/if}
+					{:else}<p>{messages.empty}</p>{/if}
 				{:else if mode === 'Search'}
-					<h3>{$ui.popular}</h3>
+					<h3>{messages.popular}</h3>
 					<ToolList items={popular} source="suggestions" dismiss={close} />
 				{:else}
 					{#each categories as c (c.id)}
@@ -136,12 +151,15 @@
 								class="section"
 								aria-expanded={selected === c}
 								on:click={() => (selected = selected === c ? undefined : c)}
-								><Icon name={c.id} />{categoryName($ui, c.id)}<Icon name="down" size={15} /></button
+								><Icon name={c.id} />{categoryName(messages, c.id)}<Icon
+									name="down"
+									size={15}
+								/></button
 							>
 						{/if}
 						{#if selected === c}
 							<a class="all" href={resolve('/[category]', { category: c.id })} on:click={close}
-								>{total($ui.all, c.groups.flatMap((g) => g.tools).length, $active)}
+								>{total(messages.all, c.groups.flatMap((g) => g.tools).length, $active)}
 								<Icon name="arrow" size={16} /></a
 							>
 							<div class="groups">
