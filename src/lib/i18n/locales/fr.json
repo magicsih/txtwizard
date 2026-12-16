@@ -8,7 +8,7 @@
 	"encoding": "Encodage",
 	"hashing": "Hachage",
 	"compression": "Compression",
-	"keygen": "Génération de clé",
+	"keygen": "Générateur de clés privées",
 	"home": "Accueil",
 	"page.title.home": "TxtWizard - Outils en ligne gratuits - Chiffrement, Hachage, Compression, Génération de clé Ethereum",
 	"page.description.home": "TxtWizard propose des outils en ligne gratuits pour le chiffrement, le déchiffrement, le hachage, la compression, la génération de clé Ethereum et plus.",

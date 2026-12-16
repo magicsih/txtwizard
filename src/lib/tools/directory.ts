@@ -30,7 +30,11 @@ export const categories = [
 				legacy('encryption', 'encryption', 'Encrypt a message.'),
 				legacy('decryption', 'decryption', 'Decrypt a message.'),
 				legacy('hashing', 'hashing', 'Compute a text digest.'),
-				legacy('key-generation', 'keygen', 'Generate cryptographic keys.'),
+				legacy(
+					'key-generation',
+					'keygen',
+					'Generate Bitcoin (BTC) and Ethereum (ETH) key pairs for testing.'
+				),
 				legacy('password-generator', 'password-generator', 'Create a random password.')
 			]),
 			group('Text & encoding', [
@@ -176,7 +180,7 @@ export function canonical(path: string) {
 
 // Keep menu labels short. Full guides and validation messages load with the tool.
 const names = {
-	ko: ['개인 키 생성', '암호화', '복호화'],
+	ko: ['개인 키 생성기', '암호화', '복호화'],
 	ja: ['秘密鍵の生成', '暗号化', '復号'],
 	zh: ['生成私钥', '加密', '解密'],
 	es: ['Generador de claves privadas', 'Cifrado', 'Descifrado'],
@@ -225,6 +229,7 @@ export function search(
 					t.title,
 					t.description,
 					t.href,
+					t.key,
 					t.key && label(t.key)
 				]
 					.join(' ')

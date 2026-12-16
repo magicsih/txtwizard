@@ -8,7 +8,7 @@
 	"encoding": "编码",
 	"hashing": "哈希",
 	"compression": "压缩",
-	"keygen": "密钥生成",
+	"keygen": "生成私钥",
 	"home": "主页",
 	"page.title.home": "TxtWizard - 免费在线工具 - 加密、哈希、压缩、以太坊密钥生成",
 	"page.description.home": "TxtWizard 提供免费的在线工具用于文本加密、解密、哈希、压缩、以太坊密钥生成等。",
