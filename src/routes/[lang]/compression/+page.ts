@@ -1,9 +1,8 @@
 import { copy } from '$lib/tools/language';
-import { error } from '@sveltejs/kit';
+import { load as edition } from '$lib/tools/edition-load';
 import type { PageLoad } from './$types';
-export const entries = () => Object.keys(copy).map((lang) => ({ lang }));
-export const load: PageLoad = ({ params }) => {
-	if (!Object.hasOwn(copy, params.lang)) error(404);
-	const lang = params.lang as keyof typeof copy;
+export { entries } from '$lib/tools/edition-load';
+export const load: PageLoad = (event) => {
+	const { lang } = edition(event);
 	return { lang, labels: copy[lang] };
 };

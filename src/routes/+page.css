@@ -1,4 +1,12 @@
 main.directory {
+	.home-inline:not(:empty) {
+		margin: 2.5rem auto;
+		padding-block: 0.5rem;
+		border-block: 1px solid var(--line);
+	}
+	.popular {
+		margin-block: 2rem;
+	}
 	.intro {
 		text-align: center;
 		overflow-wrap: anywhere;

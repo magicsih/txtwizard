@@ -98,13 +98,7 @@
 				algorithm,
 				encoding,
 				outcome: message ? 'failure' : 'success',
-				key_length: key.length,
-				iv_length: iv.length,
-				encrypted_text_length: (decrypt ? input : output).length,
-				...(decrypt
-					? { decrypted_text_length: output.length }
-					: { plain_text_length: input.length }),
-				non_empty: input ? 1 : 0
+				language: code
 			});
 		}
 	}

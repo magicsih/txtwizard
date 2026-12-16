@@ -62,6 +62,13 @@
 			</div>
 			<ToolList items={fromPaths($recent)} source="recent" />
 		{/if}
+	{/if}
+	<section class="popular">
+		<h2>{$ui.popular}</h2>
+		<ToolList items={popular} source="popular" detail />
+	</section>
+	<div class="home-inline"><AdUnit placement="homeInline" /></div>
+	{#if !query.trim()}
 		<h2>{$ui.explore}</h2>
 		<div class="tiles">
 			{#each categories as c (c.id)}
@@ -83,9 +90,6 @@
 			{/each}
 		</div>
 	{/if}
-	<AdUnit placement="homeInline" />
-	<h2>{$ui.popular}</h2>
-	<ToolList items={popular} source="popular" detail />
 	<details>
 		<summary>{total($ui.all, tools.length, $active)}</summary>
 		{#each categories as c (c.id)}

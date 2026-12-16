@@ -25,8 +25,8 @@ type AesCopy = Record<
 >;
 export const aes: Record<Language, AesCopy> = {
 	en: {
-		encryptTitle: 'AES text encryption',
-		decryptTitle: 'AES text decryption',
+		encryptTitle: 'Encrypt Text Online',
+		decryptTitle: 'Decrypt Text Online',
 		encryptDescription:
 			'Encrypt UTF-8 text in your browser with AES-GCM or AES-CBC. Generate a key and IV and output Base64 or Hex ciphertext.',
 		decryptDescription:

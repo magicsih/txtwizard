@@ -134,18 +134,99 @@ def regression(page, paths):
             import legacy
             open_page(page, path)
             legacy.exercise(page,path)
-    for lang in ['ko','fr','pt','zh','es','ru']:
-        open_page(page,'/'+lang+'/compression')
-        page.locator('#plainText').fill(MARKER)
-        page.locator('main button.go').click()
-        data = page.locator('main textarea[readonly]').first.input_value()
-        assert gzip.decompress(base64.b64decode(data)).decode() == MARKER
-    print('Passed',len(paths),'tools and 6 additional compression languages', flush=True)
+    print('Passed',len(paths),'tools',flush=True)
+
+
+def editions(page, mobile, full):
+    base = 'https://www.txtwizard.net'
+    langs = [p.stem for p in sorted((ROOT/'src/lib/i18n/ui').glob('*.json'))]
+    paths = ('/compression', '/key-generation', '/encryption', '/decryption')
+    assert len(langs) == 16
+    open_page(page,'/')
+    expect(page.locator('section.popular + .home-inline + h2 + .tiles')).to_have_count(1)
+    slot = page.locator('.home-inline').element_handle()
+    expect(page.locator('.home-inline')).to_have_count(1)
+    picker = page.locator('nav select')
+    picker.select_option('ko')
+    box = page.locator('main input[type=search]')
+    box.fill('압축')
+    assert slot.evaluate("e=>e.isConnected")
+    item = page.locator('main [aria-live]+.tool-list a[href="/ko/compression"]')
+    item.locator('..').locator('button').click()
+    item.click()
+    page.wait_for_url(origin+'/ko/compression')
+    picker.select_option('ar')
+    page.wait_for_url(origin+'/ar/compression')
+    expect(page.locator('html')).to_have_attribute('dir','rtl')
+    page.locator('.editions a[lang=en]').click()
+    page.wait_for_url(origin+'/compression')
+    expect(picker).to_have_value('en')
+    expect(page.locator('html')).to_have_attribute('dir','ltr')
+    if not mobile:
+        for key in ['favorites','recent']:
+            assert page.evaluate("k=>JSON.parse(localStorage.getItem('txtwizard.'+k)).filter(x=>x.endsWith('/compression')).join(',')",key)=='/compression'
+    picker.select_option('de')
+    page.wait_for_url(origin+'/de/compression')
+    page.locator('nav .brand').click()
+    page.wait_for_url(origin+'/')
+    expect(page.locator('section.popular a[href="/de/compression"]')).to_have_count(1)
+    picker.select_option('en')
+    print('Language navigation, history and home ad position passed',flush=True)
+    for path in paths:
+        variants = {code:base+('' if code=='en' else '/'+code)+path for code in langs}
+        variants['x-default'] = base+path
+        titles=set()
+        for lang in (langs if full else ['ar','de','ko','en']):
+            url = variants[lang].removeprefix(base)
+            open_page(page,url)
+            expect(picker).to_have_value(lang)
+            expect(page.locator('html')).to_have_attribute('dir','rtl' if lang=='ar' else 'ltr')
+            expect(page.locator('html')).to_have_attribute('lang',lang)
+            expect(page.locator('.editions a[aria-current=page]')).to_have_attribute('lang',lang)
+            expect(page.locator('link[rel=canonical]')).to_have_attribute('href',variants[lang])
+            links=page.locator('link[hreflang]').evaluate_all("els=>els.map(e=>[e.hreflang,e.href])")
+            assert len(links)==17 and dict(links)==variants,url
+            assert page.title() not in titles and 'TxtWizard' in page.title(), url
+            titles.add(page.title())
+            assert page.locator('meta[name=description]').get_attribute('content').strip()
+            if path=='/compression':
+                page.locator('#plainText').fill(MARKER)
+                page.locator('button.go' if lang!='en' else 'button:has-text("Compress")').first.click()
+                data = page.locator('main textarea[readonly]' if lang!='en' else '#hashBase64').first.input_value()
+                assert gzip.decompress(base64.b64decode(data)).decode() == MARKER
+            elif path=='/key-generation':
+                page.locator('#privateKeyNumeric').fill('0')
+                page.locator('#privateKeyNumeric').press('Enter')
+                expect(page.locator('[role=alert]')).to_be_visible()
+                page.locator('#generateKeys').click()
+                assert page.evaluate(r"""() => /^0x[a-f0-9]{40}$/i.test(document.querySelector('#ethAddress').value)
+                    && document.querySelector('#btcAddress').value.length>20""")
+                assert page.evaluate("""() => ['#ethPrivateKey', '#btcPrivateKey','#privateKeyNumeric'].every(id=>{
+                  const val=document.querySelector(id).value;
+                  return val.length>10 && !JSON.stringify(window.dataLayer).includes(val)
+                    && !document.querySelector('a[href*="'+val+'"]')
+                })""")
+            else:
+                page.select_option('#encoding',value='hex')
+                page.fill('#key','0'*32)
+                page.fill('#iv','0'*24)
+                cipher='4bedb6a20fa5df9741b005610d175dafb327bfe78c'
+                encrypt=path=='/encryption'
+                page.fill('#plaintext' if encrypt else '#encryptedtext','Hello' if encrypt else cipher)
+                page.locator('[data-aes-run]').click()
+                output = page.locator('#encryptedtext' if encrypt else '#decryptedtext')
+                page.wait_for_function("id=>document.querySelector(id)?.value.length>0",arg='#encryptedtext' if encrypt else '#decryptedtext')
+                assert (output.input_value().lower()==cipher if encrypt else output.input_value()=='Hello')
+                other='/decryption' if encrypt else '/encryption'
+                expect(page.locator('[data-aes-pair]')).to_have_attribute('href',('' if lang=='en' else '/'+lang)+other)
+            fits(page)
+            assert not page.evaluate("word=>JSON.stringify(window.dataLayer).includes(word)",MARKER)
+        print(path,len(titles),'language editions passed',flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('suite',choices=['desktop','mobile','full'],nargs='?',default='full')
+    parser.add_argument('suite',choices=['desktop','mobile','editions','full'],nargs='?',default='full')
     parser.add_argument('--port',type=int,default=5191)
     opts=parser.parse_args()
     TOTAL=310
@@ -172,9 +253,11 @@ if __name__ == '__main__':
         page.set_default_timeout(12000)
         page.on('pageerror',lambda exc: errors.append(str(exc)))
         try:
-            paths=exercise_navigation(page,mobile)
+            if opts.suite!='editions':
+                paths=exercise_navigation(page,mobile)
             if opts.suite=='full':
                 regression(page,paths)
+            editions(page,mobile,opts.suite in ('full','editions'))
             assert not errors,errors
         except Exception:
             print('Failed at',page.url,errors,file=sys.stderr)

@@ -7,9 +7,10 @@ Node 24에서 `npm ci`를 실행한다. 공용 Playwright가 있으면 그 가�
 ```sh
 python tests/e2e/run.py desktop
 python tests/e2e/run.py mobile
+python tests/e2e/run.py editions
 python tests/e2e/run.py full
 ```
 
-각 실행은 별도 브라우저에서 로컬 개발 서버 이외의 요청을 차단한다. desktop은 검색, 메뉴와 분야별 전체 링크, 저장과 재방문, 언어 전환을 검사한다. mobile은 같은 경로를 360px 다크 모드와 저장 거부 상태로 확인한다. full은 desktop과 기존 및 신규 도구의 실제 출력, 다국어 압축 복원까지 확인한다. PR에서 mobile과 full을 실행한다.
+각 실행은 별도 브라우저에서 로컬 개발 서버 이외의 요청을 차단한다. desktop은 검색, 메뉴와 분야별 전체 링크, 저장과 재방문, 언어 전환을 검사한다. mobile은 같은 경로를 360px 다크 모드와 저장 거부 상태로 확인한다. editions는 홈 광고의 위치, 언어 전환과 기록, 키 생성과 압축, 암호화와 복호화의 16개 언어별 입력과 출력, 대표 주소와 언어별 링크를 확인한다. desktop과 mobile은 그중 4개 언어를 실행한다. full은 desktop과 전체 도구의 실제 출력, editions를 모두 확인한다. PR에서 mobile과 full을 실행한다.
 
 도구를 추가할 때 디렉터리 테스트와 run.py의 TOTAL을 함께 갱신한다. 공통 입력 양식을 쓰는 도구에는 유효한 기본값과 기대 결과의 핵심 문자열을 지정한다. 별도 화면의 경우 경로에 맞는 조작과 출력 검사를 추가한다. 링크 수가 맞아도 검증 경로가 없거나 기대 결과가 다르면 실패해야 한다. 자동 검사 외에 화면과 사용성은 묶음마다 독립적으로 검수한다.

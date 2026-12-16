@@ -3,7 +3,8 @@ import { developers, images, pdfTools, finance, printable, daily } from './catal
 import { utilities } from '../global/index';
 import { calculators } from './business';
 import en from '../i18n/locales/en.json';
-import { editions, localePath } from './language';
+import { edition, localePath, isEditionPath, copy } from './language';
+import type { Language } from '../i18n/ui';
 
 export type Tool = { href: string; title: string; description: string; key?: string };
 function legacy(path: string, key: keyof typeof en, description: string): Tool {
@@ -168,20 +169,57 @@ export const popular = fromPaths([
 ]);
 export function canonical(path: string) {
 	path = path.replace(/\/$/, '');
-	if (editions.some(([code]) => localePath(code) === path)) return '/compression';
+	const localized = edition(path);
+	if (localized) return localized.path;
 	return byPath.get(path)?.href;
+}
+
+// Keep menu labels short. Full guides and validation messages load with the tool.
+const names = {
+	ko: ['개인 키 생성', '암호화', '복호화'],
+	ja: ['秘密鍵の生成', '暗号化', '復号'],
+	zh: ['生成私钥', '加密', '解密'],
+	es: ['Generador de claves privadas', 'Cifrado', 'Descifrado'],
+	fr: ['Générateur de clés privées', 'Chiffrement', 'Déchiffrement'],
+	pt: ['Gerador de chaves privadas', 'Criptografia', 'Descriptografia'],
+	ru: ['Генератор приватных ключей', 'Шифрование', 'Расшифровка'],
+	de: ['Private Schlüssel erzeugen', 'Verschlüsselung', 'Entschlüsselung'],
+	it: ['Generatore di chiavi private', 'Cifratura', 'Decifratura'],
+	hi: ['निजी कुंजी जनरेटर', 'एन्क्रिप्शन', 'डिक्रिप्शन'],
+	id: ['Generator kunci privat', 'Enkripsi', 'Dekripsi'],
+	tr: ['Özel anahtar oluşturucu', 'Şifreleme', 'Şifre çözme'],
+	vi: ['Tạo khóa riêng', 'Mã hóa', 'Giải mã'],
+	pl: ['Generator kluczy prywatnych', 'Szyfrowanie', 'Odszyfrowywanie'],
+	ar: ['توليد مفتاح خاص', 'تشفير', 'فك التشفير']
+} satisfies Record<Exclude<Language, 'en'>, [string, string, string]>;
+export function localizedTool(path: string, code: Language) {
+	if (code === 'en' || !isEditionPath(path)) return;
+	const href = localePath(code, path);
+	const [key, encrypt, decrypt] = names[code];
+	if (path === '/compression')
+		return { href, title: copy[code].title, description: 'GZIP, Deflate, ZIP' };
+	if (path === '/key-generation') return { href, title: key, description: 'Bitcoin, Ethereum' };
+	return {
+		href,
+		title: path === '/encryption' ? encrypt : decrypt,
+		description: 'AES-GCM, AES-CBC'
+	};
 }
 export function search(
 	query: string,
 	label: (k: string) => string = () => '',
-	categoryLabel: (id: string) => string = () => ''
+	categoryLabel: (id: string) => string = () => '',
+	code: Language = 'en'
 ) {
 	const terms = query.trim().toLowerCase().replaceAll('jpeg', 'jpg').split(/\s+/);
 	return categories.flatMap((c) =>
 		c.groups
 			.flatMap((g) => g.tools)
 			.filter((t) => {
+				const localized = localizedTool(t.href, code);
 				const text = [
+					localized?.title,
+					localized?.description,
 					c.name,
 					categoryLabel(c.id),
 					t.title,

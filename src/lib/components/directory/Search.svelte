@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ui, categoryName } from '$lib/i18n/ui';
+	import { active, ui, categoryName } from '$lib/i18n/ui';
 	import { t } from 'svelte-i18n';
 	import { search } from '$lib/tools/directory';
 	import Icon from './Icon.svelte';
@@ -10,7 +10,7 @@
 	export function focus() {
 		input.focus();
 	}
-	$: matches = query.trim() ? search(query, $t, (id) => categoryName($ui, id)) : [];
+	$: matches = query.trim() ? search(query, $t, (id) => categoryName($ui, id), $active) : [];
 </script>
 
 <div class="field">

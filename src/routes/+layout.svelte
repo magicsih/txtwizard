@@ -1,8 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { page } from '$app/stores';
+	import { edition } from '$lib/tools/language';
 	import { active, preference } from '$lib/i18n/ui';
 	import { browser } from '$app/environment';
-	onMount(() => active.set(preference()));
+	$: if (browser) active.set(edition($page.url.pathname)?.code ?? preference());
 	$: if (browser) {
 		document.documentElement.lang = $active;
 		document.documentElement.dir = $active === 'ar' ? 'rtl' : 'ltr';
