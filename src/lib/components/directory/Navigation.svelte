@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { packs, active, languages, choose, categoryName, total } from '$lib/i18n/ui';
+	import { groupName } from '$lib/crypto/catalog';
 	import { locale } from 'svelte-i18n';
 	import { page } from '$app/stores';
 	import { onMount, tick } from 'svelte';
@@ -165,7 +166,7 @@
 							<div class="groups">
 								{#each c.groups as group (group.name)}
 									<section>
-										<h3>{group.name}</h3>
+										<h3>{groupName(group.name, selectedLanguage)}</h3>
 										<ToolList items={group.tools} source="menu" dismiss={close} />
 									</section>
 								{/each}

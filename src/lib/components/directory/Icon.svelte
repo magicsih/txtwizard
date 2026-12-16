@@ -3,6 +3,7 @@
 	export let size = 20;
 	export let filled = false;
 	const paths: Record<string, string> = {
+		crypto: 'M12 2 3 7v10l9 5 9-5V7L12 2Zm0 0v20M3 7l9 5 9-5M3 17l9-5 9 5',
 		text: 'M4 6h16M4 10h12M4 14h16M4 18h9',
 		design: 'M4 16L17 3l4 4L8 20l-6 2zM14 6l4 4M5 15l4 4',
 		productivity: 'M3 6l2 2 4-5M12 6h9M3 16l2 2 4-5M12 16h9',

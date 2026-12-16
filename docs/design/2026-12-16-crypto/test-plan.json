@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"level": "L3",
+	"baseline": "be0f30dfa81c7a836ac4dbf380124eadcf32549d",
+	"changedFeatures": ["crypto", "exposure", "localization"],
+	"environments": ["dev"],
+	"redesign": true,
+	"foundationRerun": true,
+	"floorOverrides": [],
+	"release": {
+		"markets": ["web"],
+		"until": "public",
+		"rollout": 1
+	}
+}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Related from '$lib/crypto/Related.svelte';
 	import AdUnit from '$lib/components/AdUnit.svelte';
 	import { keyCopy } from '$lib/i18n/keys';
 	import { packs, type Language } from '$lib/i18n/ui';
@@ -147,6 +148,7 @@
 	</div>
 	<h2>{packs[lang].guide}</h2>
 	<p>{copy.usage}</p>
+	<Related {lang} tools={['bitcoin-address', 'ethereum-address', 'quantum-risk']} />
 </main>
 <AdUnit placement="toolResult" label={copy.ad} />
 

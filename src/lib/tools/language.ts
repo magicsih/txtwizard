@@ -1,10 +1,12 @@
+import { cryptoPaths } from '../crypto/catalog';
 import { languages, type Language } from '../i18n/ui';
 export const editions = Object.entries(languages) as [Language, string][];
 export const editionPaths = [
 	'/compression',
 	'/key-generation',
 	'/encryption',
-	'/decryption'
+	'/decryption',
+	...cryptoPaths
 ] as const;
 export type EditionPath = (typeof editionPaths)[number];
 export function isEditionPath(path: string): path is EditionPath {
@@ -19,7 +21,7 @@ export function localePath(code: string, path: EditionPath = '/compression') {
 export function edition(path: string) {
 	const bare = path.replace(/\/$/, '');
 	if (isEditionPath(bare)) return { code: 'en' as const, path: bare };
-	const parts = /^\/([a-z]{2})(\/[^/]+)$/.exec(bare);
+	const parts = /^\/([a-z]{2})(\/.+)$/.exec(bare);
 	if (!parts || !isEditionPath(parts[2])) return;
 	const code = localized(parts[1]);
 	if (code !== 'en') return { code, path: parts[2] };

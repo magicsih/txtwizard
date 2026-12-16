@@ -10,9 +10,9 @@ import {
 } from './directory';
 it('groups every tool once', () => {
 	expect(categories.map((c) => c.groups.flatMap((g) => g.tools).length)).toEqual([
-		45, 25, 20, 31, 20, 15, 25, 24, 10, 25, 20, 20, 15, 15
+		45, 25, 20, 17, 31, 20, 15, 25, 24, 10, 25, 20, 20, 15, 15
 	]);
-	expect(new Set(tools.map((t) => t.href)).size).toBe(310);
+	expect(new Set(tools.map((t) => t.href)).size).toBe(327);
 });
 it('matches aliases and localized titles', () => {
 	expect(search('GZip text').map((t) => t.href)).toContain('/compression');

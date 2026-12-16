@@ -1,5 +1,6 @@
 """Run against a loopback development server with synthetic inputs only."""
 import argparse
+import cryptotools
 import base64
 import gzip
 import json
@@ -139,6 +140,9 @@ def regression(page, paths):
             output.wait_for()
             assert examples[path] in output.input_value(), path
             fits(page)
+        elif path.startswith('/crypto/'):
+            open_page(page, path)
+            cryptotools.exercise(page, path.split('/')[-1])
         elif path.startswith('/create/'):
             import creative
             open_page(page, path)
@@ -246,13 +250,15 @@ if __name__ == '__main__':
     parser.add_argument('suite',choices=['desktop','mobile','editions','full'],nargs='?',default='full')
     parser.add_argument('--port',type=int,default=5191)
     opts=parser.parse_args()
-    TOTAL=310
+    TOTAL=327
     origin='http://127.0.0.1:'+str(opts.port)
     mobile=opts.suite=='mobile'
     errors=[]
 
     def intercept(route):
         url=route.request.url
+        if url.startswith((cryptotools.BTC, cryptotools.ETH)):
+            errors.append('Unexpected crypto history request')
         if MARKER in url or MARKER in (route.request.post_data or ''):
             errors.append('Test input in a request')
         if urlsplit(url).netloc==urlsplit(origin).netloc and url.startswith(origin+'/'):
@@ -275,6 +281,9 @@ if __name__ == '__main__':
             if opts.suite=='full':
                 regression(page,paths)
             editions(page,mobile,opts.suite in ('full','editions'))
+            cryptotools.localized(page,open_page,fits)
+            if opts.suite in ('full','editions'):
+                cryptotools.all_editions(origin)
             assert not errors,errors
         except Exception:
             print('Failed at',page.url,errors,file=sys.stderr)
