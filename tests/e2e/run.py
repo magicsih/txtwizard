@@ -87,6 +87,8 @@ def exercise_navigation(page, mobile):
         expect(page.locator('html')).to_have_attribute('lang',lang)
         expect(page.locator('html')).to_have_attribute('dir','rtl' if lang=='ar' else 'ltr')
         expect(page.locator('h1')).to_contain_text(messages['accent'])
+        if lang == 'ar':
+            assert page.locator('.popular a[href="/json"] small').evaluate("e=>getComputedStyle(e).direction=='ltr'")
         expect(search).to_have_attribute('placeholder',messages['search']+'…')
         fits(page)
     picker.select_option('de')

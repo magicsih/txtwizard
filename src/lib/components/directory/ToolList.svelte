@@ -27,8 +27,8 @@
 					dismiss();
 					trackAnalyticsEvent('tool_open', { tool_name: tool.href, source });
 				}}
-				>{name}
-				{#if detail}<small>{translated?.description ?? tool.description}</small>{/if}</a
+				><bdi>{name}</bdi>
+				{#if detail}<small dir="auto">{translated?.description ?? tool.description}</small>{/if}</a
 			>
 			<button
 				type="button"
