@@ -48,6 +48,7 @@
 	},
 	"dependencies": {
 		"@noble/hashes": "^2.0.1",
+		"@scure/base": "1.2.5",
 		"bs58": "^6.0.0",
 		"buffer": "^6.0.3",
 		"cron-parser": "^5.10.7",

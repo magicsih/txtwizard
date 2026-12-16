@@ -53,7 +53,7 @@
 				<label>
 					<span
 						>{words[label]}{#if typeof unit === 'string'}
-							<bdi>({unit})</bdi>{/if}</span
+							&nbsp;<bdi>({unit})</bdi>{/if}</span
 					>
 					{#if Array.isArray(unit)}
 						<select data-math-field={i} bind:value={values[i]} on:change={invalidate}>
@@ -113,6 +113,9 @@
 </section>
 
 <style>
+	form {
+		display: block;
+	}
 	.inputs {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -124,6 +127,7 @@
 		align-items: stretch;
 		margin: 0;
 		gap: 0.45rem;
+		justify-content: flex-end;
 		min-width: 0;
 	}
 	.inputs input,

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { groupName } from '$lib/crypto/catalog';
 	import { ui, active, total, categoryName } from '$lib/i18n/ui';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import AdUnit from '$lib/components/AdUnit.svelte';
@@ -15,7 +16,7 @@
 	import ToolList from '$lib/components/directory/ToolList.svelte';
 	let query = '';
 	const homeDescription =
-		'Free browser tools for developers, images, PDF files, calculations, printables and daily puzzles.';
+		'Free browser tools for developers, images, PDFs, crypto addresses, calculations, printables and daily puzzles.';
 	const homeStructuredData = [
 		{
 			'@context': 'https://schema.org',
@@ -77,14 +78,16 @@
 						<span><Icon name={c.id} size={25} /></span><strong>{categoryName($ui, c.id)}</strong
 						><small>{c.groups.flatMap((g) => g.tools).length}</small><Icon name="arrow" size={18} />
 					</div>
-					<p lang="en" dir="auto">
+					<p lang={c.id === 'crypto' ? $active : 'en'} dir="auto">
 						{$active === 'en'
 							? c.description
-							: c.groups
-									.flatMap((g) => g.tools)
-									.slice(0, 3)
-									.map((t) => t.title)
-									.join(' · ')}
+							: c.id === 'crypto'
+								? c.groups.map((g) => groupName(g.name, $active)).join(' · ')
+								: c.groups
+										.flatMap((g) => g.tools)
+										.slice(0, 3)
+										.map((t) => t.title)
+										.join(' · ')}
 					</p></a
 				>
 			{/each}
@@ -101,7 +104,7 @@
 
 	<AffiliateBox
 		heading="Sharpen your security and dev skills"
-		intro="Every TxtWizard tool runs entirely in your browser. To go deeper on the security and encoding topics these tools touch, start here:"
+		intro="Explore the security and encoding topics behind these tools with these resources."
 		items={[
 			{
 				label: 'Applied cryptography books',

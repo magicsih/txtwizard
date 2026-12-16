@@ -1,3 +1,4 @@
+import { cryptoCategory, cryptoTool, isSlug } from '../crypto/catalog';
 import { creative } from '../global/creative';
 import { developers, images, pdfTools, finance, printable, daily } from './catalog';
 import { utilities } from '../global/index';
@@ -75,6 +76,7 @@ export const categories = [
 		description: 'Combine files, split pages or change their order.',
 		groups: [group('Documents', pdfTools)]
 	},
+	cryptoCategory,
 	{
 		id: 'calc',
 		name: 'Calculators',
@@ -198,6 +200,8 @@ const names = {
 } satisfies Record<Exclude<Language, 'en'>, [string, string, string]>;
 export function localizedTool(path: string, code: Language) {
 	if (code === 'en' || !isEditionPath(path)) return;
+	const slug = path.slice('/crypto/'.length);
+	if (path.startsWith('/crypto/') && isSlug(slug)) return cryptoTool(slug, code);
 	const href = localePath(code, path);
 	const [key, encrypt, decrypt] = names[code];
 	if (path === '/compression')
