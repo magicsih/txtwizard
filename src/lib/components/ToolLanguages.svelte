@@ -29,7 +29,9 @@
 		flex-wrap: wrap;
 		gap: 0.25rem 0.85rem;
 		max-width: 58rem;
-		line-height: 1.65;
+		line-height: 2;
+		border-top: 1px solid var(--bg-3);
+		padding-top: 1rem;
 		font-size: 0.9rem;
 		justify-content: center;
 		margin: 1rem auto;

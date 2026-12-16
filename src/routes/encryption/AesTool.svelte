@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import type { Pathname } from '$app/types';
 	import SeoHead from '$lib/components/SeoHead.svelte';
-	import ToolLanguages from '$lib/components/ToolLanguages.svelte';
+
 	import AdUnit from '$lib/components/AdUnit.svelte';
 	import { localePath } from '$lib/tools/language';
 	import { aes } from '$lib/i18n/aes';
@@ -114,7 +114,7 @@
 	path={localePath(code, path)}
 	{structuredData}
 />
-<ToolLanguages {code} {path} />
+
 <main class="workspace aes" lang={code}>
 	<h1>{heading}</h1>
 	<p>{description}</p>
@@ -157,11 +157,11 @@
 			{#if !decrypt}
 				{#each AES_ALGORITHM_CONFIG[algorithm].keySizes as bytes (bytes)}
 					<button data-aes-key={bytes * 8} disabled={busy} on:click={() => generate('key', bytes)}
-						>{words.generate} ({bytes * 8}-bit {words.key})</button
+						>{words.generate} (<bdi dir="ltr">{bytes * 8}-bit</bdi> {words.key})</button
 					>
 				{/each}
 			{/if}
-			<small>{size(key)}</small>
+			<small dir="ltr">{size(key)}</small>
 		</div>
 		<label for="iv"
 			>{words.iv} ({encoding})
@@ -182,10 +182,10 @@
 					data-aes-iv
 					disabled={busy}
 					on:click={() => generate('iv', AES_ALGORITHM_CONFIG[algorithm].ivSize)}
-					>{words.generate} (IV)</button
+					>{words.generate} (<bdi>IV</bdi>)</button
 				>
 			{/if}
-			<small>{size(iv)}</small>
+			<small dir="ltr">{size(iv)}</small>
 		</div>
 		<label for={decrypt ? 'encryptedtext' : 'plaintext'}
 			>{decrypt ? words.cipher : words.plain} ({decrypt ? encoding : 'UTF-8'})
@@ -201,7 +201,9 @@
 				on:input={invalidate}
 			></textarea>
 		</label>
-		<small>{getByteLength(input, decrypt ? encoding : 'utf-8').toLocaleString(code)} B</small>
+		<small dir="ltr"
+			>{getByteLength(input, decrypt ? encoding : 'utf-8').toLocaleString(code)} B</small
+		>
 		<div class="bar">
 			<button class="go" data-aes-run disabled={busy} on:click={run}
 				>{decrypt ? words.decrypt : words.encrypt}</button
@@ -219,7 +221,9 @@
 				value={output}
 			></textarea>
 		</label>
-		<small>{getByteLength(output, decrypt ? 'utf-8' : encoding).toLocaleString(code)} B</small>
+		<small dir="ltr"
+			>{getByteLength(output, decrypt ? 'utf-8' : encoding).toLocaleString(code)} B</small
+		>
 	</div>
 	<a data-aes-pair href={resolve(peer, {})}>{decrypt ? words.encryptTitle : words.decryptTitle}</a>
 	<AdUnit placement="toolResult" label={words.advertisement} />

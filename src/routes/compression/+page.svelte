@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
-	import ToolLanguages from '$lib/components/ToolLanguages.svelte';
+
 	import { position } from '$lib/tools/placement';
 	let phase: ReturnType<typeof position> | undefined;
 	onMount(() => {
@@ -104,7 +104,7 @@
 	path="/compression"
 	structuredData={faqStructuredData}
 />
-<ToolLanguages path="/compression" code="en" />
+
 <h1>Compress Text Online with GZIP, Deflate or ZIP</h1>
 
 <div class="container">

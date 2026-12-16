@@ -41,7 +41,11 @@
 		favorites.load();
 		recent.load();
 	}
-	onMount(load);
+	let ready = false;
+	onMount(() => {
+		load();
+		ready = true;
+	});
 	afterNavigate(({ to }) => {
 		close();
 		current = canonical(to?.url.pathname ?? '') ?? '';
@@ -65,6 +69,7 @@
 	<label class="locale"
 		><Icon name="globe" size={18} /><bdi>{selectedLanguage.toUpperCase()}</bdi>
 		<select
+			disabled={!ready}
 			aria-label={messages.language}
 			value={selectedLanguage}
 			on:change={(e) => {

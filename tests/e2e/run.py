@@ -15,9 +15,11 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def open_page(page, path):
+    if mobile and '?' not in path and path.count('/') == 2 and path.split('/')[1] in ('ar','de','ko'):
+        path += '?theme=dark'
     response = page.goto(origin + path)
     assert response.ok, (path, response.status)
-    page.wait_for_selector('html[dir]')
+    page.wait_for_selector('nav select:enabled')
     expect(page.locator('h1').first).to_be_visible()
 
 
@@ -67,7 +69,7 @@ def exercise_navigation(page, mobile):
     page.wait_for_url(origin+'/')
     if not mobile:
         page.reload()
-        page.wait_for_selector('html[dir]')
+        page.wait_for_selector('nav select:enabled')
     expect(page.locator('.heading+.tool-list a')).to_have_attribute('href','/tools/temperature')
     page.locator('nav [aria-label="Favorites"]').click()
     expect(page.locator('dialog .entry a')).to_have_attribute('href','/tools/temperature')
@@ -93,7 +95,7 @@ def exercise_navigation(page, mobile):
         page.reload()
         assert page.evaluate("localStorage.getItem('txtwizard.language')") == 'de'
         # Static HTML is English. Wait for the client to initialize before checking the picker.
-        page.wait_for_selector('html[dir]')
+        page.wait_for_selector('nav select:enabled')
         expect(page.locator('html')).to_have_attribute('lang', 'de')
         expect(picker).to_have_value('de')
     search.fill('length converter')
@@ -219,6 +221,10 @@ def editions(page, mobile, full):
                 assert (output.input_value().lower()==cipher if encrypt else output.input_value()=='Hello')
                 other='/decryption' if encrypt else '/encryption'
                 expect(page.locator('[data-aes-pair]')).to_have_attribute('href',('' if lang=='en' else '/'+lang)+other)
+            assert page.locator('footer.sticky-footer').evaluate("e=>getComputedStyle(e).position=='static'")
+            assert page.locator('h1').first.evaluate("e=>!!(e.compareDocumentPosition(document.querySelector('.editions'))&Node.DOCUMENT_POSITION_FOLLOWING)")
+            if lang=='ar' and path in ('/encryption','/decryption'):
+                expect(page.locator('main .bar small').first).to_have_attribute('dir','ltr')
             fits(page)
             assert not page.evaluate("word=>JSON.stringify(window.dataLayer).includes(word)",MARKER)
         print(path,len(titles),'language editions passed',flush=True)

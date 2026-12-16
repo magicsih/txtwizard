@@ -1,10 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/stores';
+	import ToolLanguages from '$lib/components/ToolLanguages.svelte';
 	import { edition } from '$lib/tools/language';
 	import { active, preference } from '$lib/i18n/ui';
 	import { browser } from '$app/environment';
-	$: if (browser) active.set(edition($page.url.pathname)?.code ?? preference());
+	$: currentEdition = edition($page.url.pathname);
+	$: if (browser) active.set(currentEdition?.code ?? preference());
 	$: if (browser) {
 		document.documentElement.lang = $active;
 		document.documentElement.dir = $active === 'ar' ? 'rtl' : 'ltr';
@@ -25,8 +27,11 @@
 
 <Navigation />
 <slot />
+{#if currentEdition}
+	<ToolLanguages {...currentEdition} />
+{/if}
 
-<footer class="sticky-footer">
+<footer class="sticky-footer" class:flow={!!currentEdition}>
 	<div class="footer-content">
 		<p>
 			&copy; {new Date().getFullYear()} TxtWizard<br />
@@ -52,3 +57,9 @@
 		</p>
 	</div>
 </footer>
+
+<style>
+	.sticky-footer.flow {
+		position: static;
+	}
+</style>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import SeoHead from '$lib/components/SeoHead.svelte';
-	import ToolLanguages from '$lib/components/ToolLanguages.svelte';
+
 	import KeyGenerator from '$lib/components/KeyGenerator.svelte';
 	import AffiliateBox from '$lib/components/AffiliateBox.svelte';
 	import RelatedTools from '$lib/components/RelatedTools.svelte';
@@ -37,7 +37,7 @@
 	path={localePath('en', '/key-generation')}
 	structuredData={faqStructuredData}
 />
-<ToolLanguages code="en" path="/key-generation" />
+
 <KeyGenerator lang="en" />
 
 <AffiliateBox

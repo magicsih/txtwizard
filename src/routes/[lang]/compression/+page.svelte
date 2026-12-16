@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import AdUnit from '$lib/components/AdUnit.svelte';
-	import ToolLanguages from '$lib/components/ToolLanguages.svelte';
+
 	import { trackToolsUsageEvent } from '$lib/utils/analytics';
 	import {
 		compressText,
@@ -47,7 +47,6 @@
 	path={localePath(data.lang)}
 />
 <main class="workspace" lang={data.lang}>
-	<ToolLanguages path="/compression" code={data.lang} />
 	<h1>{labels.title}</h1>
 	<p>{labels.description}</p>
 	<div class="paper">
@@ -69,7 +68,7 @@
 		{#if large}<p role="alert">{labels.limit}</p>{/if}
 		{#if result}
 			<p role="status">
-				{result.metrics.originalSize} B → {result.metrics.outputSize} B · {labels.savings}
+				<bdi dir="ltr">{result.metrics.originalSize} B → {result.metrics.outputSize} B</bdi> · {labels.savings}
 				{result.metrics.compressionRatio}%
 			</p>
 			<label>Base64<textarea dir="ltr" readonly value={result.base64}></textarea></label>
