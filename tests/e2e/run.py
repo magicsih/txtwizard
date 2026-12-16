@@ -31,11 +31,15 @@ def exercise_navigation(page, mobile):
     open_page(page, '/?theme=dark' if mobile else '/')
     paths = page.locator('details .entry a').evaluate_all('ls=>ls.map(a=>a.pathname)')
     assert len(set(paths)) == len(paths) == TOTAL
+    key_link = 'a[href="/key-generation"] bdi'
+    expect(page.locator('.popular ' + key_link)).to_have_text('Private Key Generator')
     found = []
     for path in page.locator('.tile').evaluate_all('ls=>ls.map(a=>a.pathname)'):
         page.locator('nav .mobile' if mobile else 'nav .wide button:last-child').click()
         page.locator('dialog .section').nth(len(found)).click()
         expect(page.locator('dialog a.all')).to_have_attribute('href', path)
+        if path == '/dev':
+            expect(page.locator('dialog ' + key_link)).to_have_text('Private Key Generator')
         links = page.locator('dialog .entry a').evaluate_all('ls=>ls.map(a=>a.pathname)')
         assert links
         found.append(links)
@@ -47,6 +51,9 @@ def exercise_navigation(page, mobile):
     assert [p for group in found for p in group] == paths
     page.locator('nav .brand').click()
     search = page.locator('main input[type=search]')
+    for query in ['Private Key Generator', 'keygen']:
+        search.fill(query)
+        expect(page.locator('main [aria-live]+.tool-list ' + key_link)).to_have_text('Private Key Generator')
     search.fill(MARKER)
     expect(page.locator('main [aria-live]')).to_contain_text('No tools')
     search.press('Escape')
@@ -87,6 +94,8 @@ def exercise_navigation(page, mobile):
         expect(page.locator('html')).to_have_attribute('lang',lang)
         expect(page.locator('html')).to_have_attribute('dir','rtl' if lang=='ar' else 'ltr')
         expect(page.locator('h1')).to_contain_text(messages['accent'])
+        if lang == 'ko':
+            expect(page.locator('.popular a[href="/ko/key-generation"] bdi')).to_have_text('개인 키 생성기')
         if lang == 'ar':
             assert page.locator('.popular a[href="/json"] small').evaluate("e=>getComputedStyle(e).direction=='ltr'")
         expect(search).to_have_attribute('placeholder',messages['search']+'…')
