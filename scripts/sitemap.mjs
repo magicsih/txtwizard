@@ -10,6 +10,9 @@ const site = 'https://www.txtwizard.net/';
 export function pageUrl(file) {
 	return site + file.replace(/\.html$/, '').replace(/^index$/, '');
 }
+// Read link targets and text. Skip scripts, styles, the footer, the site menu, comments and other tags.
+const parts =
+	/<(script|style|footer)\b[\s\S]*?<\/\1>|<nav\b[^>]*aria-label="Main"[\s\S]*?<\/nav>|<!--[\s\S]*?-->|<a\b[^>]*?href="([^"]*)"[^>]*>|<[^>]*>|([^<]+)/g;
 export function fingerprint(html) {
 	const start = html.indexOf('<body');
 	const head = html.slice(0, start);
@@ -18,13 +21,9 @@ export function fingerprint(html) {
 		/<meta name="description"[^>]*>/,
 		/<script type="application\/ld\+json">[\s\S]*?<\/script>/
 	].map((part) => part.exec(head)?.[0]);
-	const body = html
-		.slice(start)
-		.replace(/<(script|style|footer)\b[\s\S]*?<\/\1>/g, '')
-		.replace(/<nav\b[^>]*aria-label="Main"[\s\S]*?<\/nav>/, '')
-		.replace(/<!--[\s\S]*?-->/g, '')
-		.replace(/<a\b[^>]*?href="([^"]*)"[^>]*>/g, ' $1 ')
-		.replace(/<[^>]*>/g, ' ')
+	const body = [...html.slice(start).matchAll(parts)]
+		.map(([, , href, text]) => href ?? text ?? '')
+		.join(' ')
 		// The timestamp and JWT pages print the time of the build.
 		.replace(/\b(\d{10}|\d{13}|\d{4}-\d\d-\d\dT[\d:.]+Z)\b/g, '')
 		.replace(/\s+/g, ' ');
