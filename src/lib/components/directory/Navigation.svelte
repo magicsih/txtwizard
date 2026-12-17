@@ -4,7 +4,7 @@
 	import { locale } from 'svelte-i18n';
 	import { page } from '$app/stores';
 	import { onMount, tick } from 'svelte';
-	import { edition, localePath } from '$lib/tools/language';
+	import { categoryPath, edition, localePath } from '$lib/tools/language';
 	import { goto, afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { categories, fromPaths, canonical, popular, type Category } from '$lib/tools/directory';
@@ -159,7 +159,13 @@
 							>
 						{/if}
 						{#if selected === c}
-							<a class="all" href={resolve('/[category]', { category: c.id })} on:click={close}
+							<a
+								class="all"
+								href={resolve(
+									categoryPath(c.id, selectedLanguage) as import('$app/types').Pathname,
+									{}
+								)}
+								on:click={close}
 								>{total(messages.all, c.groups.flatMap((g) => g.tools).length, $active)}
 								<Icon name="arrow" size={16} /></a
 							>

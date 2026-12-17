@@ -6,6 +6,7 @@ export const editionPaths = [
 	'/key-generation',
 	'/encryption',
 	'/decryption',
+	'/crypto',
 	...cryptoPaths
 ] as const;
 export type EditionPath = (typeof editionPaths)[number];
@@ -17,6 +18,10 @@ export function localized(value: string): Language {
 }
 export function localePath(code: string, path: EditionPath = '/compression') {
 	return code === 'en' ? path : '/' + code + path;
+}
+export function categoryPath(id: string, code: string) {
+	const path = '/' + id;
+	return isEditionPath(path) ? localePath(code, path) : path;
 }
 export function edition(path: string) {
 	const bare = path.replace(/\/$/, '');

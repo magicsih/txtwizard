@@ -27,6 +27,8 @@ To build the project for production:
 
 Changes pushed to the `main` branch are automatically deployed to [https://www.txtwizard.net](https://www.txtwizard.net) via GitHub Pages.
 
+`npm run build` writes `sitemap.xml` and `sitemap-state.json`. Each deployment compares its pages with the published state, so a page's `lastmod` moves only when its title, description, text or links change. The new, changed and removed addresses are then sent to IndexNow.
+
 The legacy Kubernetes deployment workflow is kept as a manual fallback in `.github/workflows/build_and_push.yaml`.
 
 ### GitHub Pages setup

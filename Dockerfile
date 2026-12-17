@@ -9,6 +9,7 @@ RUN npm install
 
 COPY ./src ./src
 COPY ./static ./static
+COPY ./scripts ./scripts
 
 RUN npm run build
 

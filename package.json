@@ -13,7 +13,7 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"test:unit": "vitest",
-		"postbuild": "npx svelte-sitemap --domain https://www.txtwizard.net --change-freq yearly --reset-time -i /naver*"
+		"postbuild": "node scripts/sitemap.mjs"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
@@ -36,7 +36,6 @@
 		"prettier-plugin-svelte": "^3.5.1",
 		"svelte": "^5.55.9",
 		"svelte-check": "^4.4.5",
-		"svelte-sitemap": "^3.0.1",
 		"typescript": "^5.9.3",
 		"typescript-eslint": "^8.57.1",
 		"vite": "^8.0.16",

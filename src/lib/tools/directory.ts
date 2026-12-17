@@ -175,9 +175,7 @@ export const popular = fromPaths([
 ]);
 export function canonical(path: string) {
 	path = path.replace(/\/$/, '');
-	const localized = edition(path);
-	if (localized) return localized.path;
-	return byPath.get(path)?.href;
+	return byPath.get(edition(path)?.path ?? path)?.href;
 }
 
 // Keep menu labels short. Full guides and validation messages load with the tool.
@@ -199,7 +197,7 @@ const names = {
 	ar: ['توليد مفتاح خاص', 'تشفير', 'فك التشفير']
 } satisfies Record<Exclude<Language, 'en'>, [string, string, string]>;
 export function localizedTool(path: string, code: Language) {
-	if (code === 'en' || !isEditionPath(path)) return;
+	if (code === 'en' || !isEditionPath(path) || !byPath.has(path)) return;
 	const slug = path.slice('/crypto/'.length);
 	if (path.startsWith('/crypto/') && isSlug(slug)) return cryptoTool(slug, code);
 	const href = localePath(code, path);

@@ -351,7 +351,7 @@ export const copy: Record<Language, Labels & Record<Id, string>> = {
 		amount: 'Quantidade de moedas',
 		unit: 'Unidade de entrada',
 		vsize: 'Tamanho virtual',
-		rate: 'Taxa',
+		rate: 'Taxa por vB',
 		price: 'Preço por moeda',
 		gas: 'Gás usado',
 		gasPrice: 'Preço efetivo do gás',

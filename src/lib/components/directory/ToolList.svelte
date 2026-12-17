@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ui, active } from '$lib/i18n/ui';
+	import { packs, active, type Language } from '$lib/i18n/ui';
 	import { t } from 'svelte-i18n';
 	import { page } from '$app/stores';
 	import { resolve } from '$app/paths';
@@ -11,12 +11,17 @@
 	export let source: string;
 	export let detail = false;
 	export let dismiss = () => {};
+	// For pages whose address fixes the language.
+	export let lang: Language | undefined = undefined;
+	export let summaries: Record<string, string> = {};
+	$: code = lang ?? $active;
+	$: messages = packs[code];
 </script>
 
 <div class="tool-list" class:detail>
 	{#each items as tool (tool.href)}
 		{@const saved = $favorites.includes(tool.href)}
-		{@const translated = localizedTool(tool.href, $active)}
+		{@const translated = localizedTool(tool.href, code)}
 		{@const name = translated?.title ?? (tool.key ? $t(tool.key) : tool.title)}
 		{@const href = translated?.href ?? tool.href}
 		<div class="entry">
@@ -28,12 +33,14 @@
 					trackAnalyticsEvent('tool_open', { tool_name: tool.href, source });
 				}}
 				><bdi>{name}</bdi>
-				{#if detail}<small dir="auto">{translated?.description ?? tool.description}</small>{/if}</a
+				{#if detail}<small dir="auto"
+						>{summaries[tool.href] ?? translated?.description ?? tool.description}</small
+					>{/if}</a
 			>
 			<button
 				type="button"
 				aria-pressed={saved}
-				aria-label={(saved ? $ui.remove : $ui.add) + ' · ' + name}
+				aria-label={(saved ? messages.remove : messages.add) + ' · ' + name}
 				on:click={() =>
 					favorites.change((paths) =>
 						saved ? paths.filter((p) => p !== tool.href) : [tool.href, ...paths]
