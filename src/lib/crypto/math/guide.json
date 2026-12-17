@@ -1,0 +1,578 @@
+{
+	"en": {
+		"formula": "Formula",
+		"caution": "Keep in mind",
+		"btc-satoshi": [
+			"One satoshi (sat) is the smallest unit of bitcoin recorded on the blockchain. Wallets often show small payments and fees in sats. Choose the unit you have and enter the amount to see the other.",
+			"Check the unit before you send a payment. Mistaking BTC for sats changes the amount by a factor of 100 million. Fractions of a satoshi, used in some Lightning calculations, are not accepted."
+		],
+		"eth-units": [
+			"Ethereum records balances in Wei, the smallest unit of ETH. Gas prices are usually quoted in Gwei. Use the converter to compare a balance, a gas price and a raw contract value.",
+			"Other tokens can use a different number of decimal places. USDC on Ethereum uses 6, for example. Check the token’s decimals before converting its raw value."
+		],
+		"bitcoin-fee": [
+			"The fee depends on the transaction size in virtual bytes (vB), not on the amount you send. Some wallets show the size before sending, and a block explorer shows it afterwards. More inputs make a transaction larger.",
+			"Fee rates change with demand for block space. Check the current rate just before sending. If the rate is too low, the transaction can wait for a long time."
+		],
+		"ethereum-gas": [
+			"Gas measures the work a transaction needs. The effective price is the base fee plus the priority fee (tip). For a completed transaction, copy both values from a block explorer. Before sending, use your wallet’s estimate.",
+			"The gas limit is a ceiling, so enter the gas actually used. A failed transaction still costs gas. Layer 2 networks may add a separate data fee."
+		],
+		"profit": [
+			"The buy fee is added to the total cost, and the sell fee is taken from the proceeds. If your exchange charges a percentage, multiply it by the trade value and enter the result in USD.",
+			"Withdrawal fees, price spreads and taxes are not included. Add any costs you know to the fees to get closer to your actual result."
+		],
+		"dca": [
+			"Enter the amount you spend each time and one price per line. Each amount is divided by its price and the coins are added up. The total cost is the purchase amount plus the fee, multiplied by the number of purchases.",
+			"The average cost is the total cost divided by the coins, not the average of the prices. Fixed fees weigh more on small purchases. Buying at regular intervals does not prevent losses when the price falls."
+		],
+		"staking": [
+			"Enter the annual rate before commission and the commission kept by your validator or service. If the advertised rate already deducts it, set the commission to 0.",
+			"The rate can change during the period. Withdrawal waiting times, slashing penalties and compounding are not included. The USD value assumes that the coin price stays the same."
+		],
+		"mining": [
+			"Enter the coins you expect in a day after pool fees and the power your equipment draws from the outlet. Electricity is calculated for 24 hours of constant use.",
+			"Mining difficulty and the coin price change, so one day’s result does not predict a whole month. Hardware costs are not included. To cover them, add a daily share to the other costs."
+		]
+	},
+	"ko": {
+		"formula": "계산식",
+		"caution": "주의할 점",
+		"btc-satoshi": [
+			"사토시(sat)는 블록체인에 기록되는 비트코인의 가장 작은 단위입니다. 지갑에서는 소액 결제와 수수료를 사토시로 표시하는 경우가 많습니다. 알고 있는 단위를 고르고 수량을 입력하면 다른 단위로 바꿔 줍니다.",
+			"송금하기 전에 단위를 다시 확인하세요. BTC와 사토시를 혼동하면 금액이 1억 배 달라집니다. 일부 라이트닝 계산에 쓰이는 1사토시 미만의 값은 입력할 수 없습니다."
+		],
+		"eth-units": [
+			"이더리움은 잔액을 ETH의 가장 작은 단위인 Wei로 기록하고, 가스 가격은 보통 Gwei로 표시합니다. 잔액과 가스 가격, 컨트랙트에 저장된 원래 값을 서로 비교할 때 사용하세요.",
+			"다른 토큰은 소수 자릿수가 다를 수 있습니다. 예를 들어 이더리움의 USDC는 6자리를 씁니다. 토큰의 원래 값을 환산하기 전에 자릿수를 확인하세요."
+		],
+		"bitcoin-fee": [
+			"수수료는 보내는 금액이 아니라 가상 바이트(vB)로 나타낸 거래 크기에 따라 정해집니다. 일부 지갑은 보내기 전에 크기를 보여 주고, 보낸 뒤에는 블록 탐색기에서 확인할 수 있습니다. 입력이 많을수록 거래가 커집니다.",
+			"수수료율은 블록 공간의 수요에 따라 바뀝니다. 보내기 직전에 현재 수수료율을 확인하세요. 너무 낮게 정하면 거래가 오래 대기할 수 있습니다."
+		],
+		"ethereum-gas": [
+			"가스는 거래를 처리하는 데 필요한 작업량입니다. 실제 가격은 기본 수수료에 우선 수수료(팁)를 더한 값입니다. 끝난 거래는 블록 탐색기에서 두 값을 확인하고, 보내기 전이라면 지갑의 예상값을 입력하세요.",
+			"가스 한도는 최대치이므로 실제로 사용한 가스량을 입력하세요. 실패한 거래에도 가스비가 듭니다. 레이어 2 네트워크에서는 데이터 수수료가 따로 붙을 수 있습니다."
+		],
+		"profit": [
+			"매수 수수료는 총비용에 더하고 매도 수수료는 판매 금액에서 뺍니다. 거래소가 수수료를 비율로 받는다면 거래 금액에 비율을 곱해 달러로 입력하세요.",
+			"출금 수수료, 매수 호가와 매도 호가의 차이, 세금은 포함하지 않습니다. 알고 있는 비용을 수수료에 더하면 실제 손익에 더 가까워집니다."
+		],
+		"dca": [
+			"한 번에 매수하는 금액과 회차별 가격을 한 줄에 하나씩 입력하세요. 회당 금액을 그때의 가격으로 나눈 수량을 모두 더합니다. 총비용은 회당 매수액과 수수료를 더한 뒤 매수 횟수를 곱한 값입니다.",
+			"평균 원가는 매수가의 평균이 아니라 총비용을 수량으로 나눈 값입니다. 정액 수수료는 매수 금액이 작을수록 부담이 커집니다. 나누어 사더라도 가격이 떨어지면 손실이 날 수 있습니다."
+		],
+		"staking": [
+			"수수료를 떼기 전의 연간 보상률과 검증인이나 서비스가 가져가는 수수료율을 입력하세요. 안내된 보상률이 이미 수수료를 뺀 값이라면 수수료율을 0으로 두세요.",
+			"보상률은 기간 중에 바뀔 수 있습니다. 출금 대기 기간과 슬래싱 벌금, 복리는 반영하지 않습니다. 달러 금액은 코인 가격이 그대로라고 가정한 값입니다."
+		],
+		"mining": [
+			"채굴 풀 수수료를 뺀 하루 예상 채굴량과 장비가 콘센트에서 실제로 쓰는 전력을 입력하세요. 전기 요금은 24시간 내내 같은 전력을 쓴다고 보고 계산합니다.",
+			"채굴 난이도와 코인 가격은 계속 바뀌므로 하루 결과로 한 달 수익을 예측할 수 없습니다. 장비 구입비는 포함하지 않습니다. 반영하려면 하루치로 나눈 금액을 기타 비용에 더하세요."
+		]
+	},
+	"ja": {
+		"formula": "計算式",
+		"caution": "注意点",
+		"btc-satoshi": [
+			"サトシ（sat）は、ブロックチェーンに記録されるビットコインの最小単位です。ウォレットでは少額の支払いや手数料がサトシで表示されることがよくあります。手元の単位を選んで数量を入力すると、もう一方の単位に換算します。",
+			"送金する前に単位を確認してください。BTC とサトシを取り違えると、金額が1億倍変わります。一部のライトニングの計算で使われる1サトシ未満の値は入力できません。"
+		],
+		"eth-units": [
+			"イーサリアムは残高を ETH の最小単位である Wei で記録し、ガス価格は通常 Gwei で表します。残高、ガス価格、コントラクトの生の値を比べるときに使えます。",
+			"ほかのトークンでは小数点以下の桁数が異なる場合があります。たとえばイーサリアムの USDC は6桁です。生の値を換算する前に、トークンの桁数を確認してください。"
+		],
+		"bitcoin-fee": [
+			"手数料は送る金額ではなく、仮想バイト（vB）で表した取引サイズで決まります。送金前にサイズを表示するウォレットもあり、送金後はブロックエクスプローラーで確認できます。入力の数が多いほど取引は大きくなります。",
+			"手数料率はブロック容量の需要によって変わります。送金の直前に現在の料率を確認してください。低すぎると、取引が長い間待たされることがあります。"
+		],
+		"ethereum-gas": [
+			"ガスは取引の処理に必要な作業量を表します。実効単価は基本手数料に優先手数料（チップ）を加えた値です。完了した取引はブロックエクスプローラーで両方の値を確認し、送信前ならウォレットの見積もりを使ってください。",
+			"ガスリミットは上限なので、実際に使われたガス量を入力してください。失敗した取引にもガス代がかかります。レイヤー2では、データ手数料が別にかかることがあります。"
+		],
+		"profit": [
+			"購入手数料は総費用に加え、売却手数料は売却額から差し引きます。取引所の手数料が割合で決まる場合は、取引額に割合を掛けて米ドルで入力してください。",
+			"出金手数料、売値と買値の差、税金は含みません。わかっている費用を手数料に加えると、実際の損益に近づきます。"
+		],
+		"dca": [
+			"毎回の購入額と、各回の価格を1行に1つずつ入力してください。購入額をそのときの価格で割り、得られた数量を合計します。総費用は、毎回の購入額と手数料の合計に購入回数を掛けた値です。",
+			"平均取得単価は価格の平均ではなく、総費用を数量で割った値です。定額の手数料は、購入額が小さいほど負担が大きくなります。定期的に購入しても、価格が下がれば損失が出ることがあります。"
+		],
+		"staking": [
+			"手数料を引く前の年率と、バリデーターやサービスが受け取る手数料率を入力してください。表示されている年率が手数料を引いた後の値なら、手数料率は0にします。",
+			"年率は期間中に変わることがあります。引き出しの待機期間、スラッシングによる没収、複利は含みません。米ドルの金額は、コインの価格が変わらないと仮定した値です。"
+		],
+		"mining": [
+			"プール手数料を引いた1日の予想採掘量と、機器がコンセントから実際に消費する電力を入力してください。電気料金は、24時間同じ電力を使い続けるものとして計算します。",
+			"採掘難易度とコインの価格は変わるため、1日の結果から1か月の収益は予測できません。機器の購入費は含みません。考慮する場合は、1日あたりに割った金額をその他の費用に加えてください。"
+		]
+	},
+	"zh": {
+		"formula": "计算公式",
+		"caution": "注意事项",
+		"btc-satoshi": [
+			"聪（sat）是区块链上记录的比特币最小单位。钱包常用聪显示小额付款和手续费。选择已知的单位并输入数量，即可换算成另一种单位。",
+			"付款前请再次确认单位。混淆 BTC 和聪会使金额相差 1 亿倍。部分闪电网络计算会用到不足 1 聪的数值，本工具不接受这类输入。"
+		],
+		"eth-units": [
+			"以太坊以 ETH 的最小单位 Wei 记录余额，Gas 价格通常以 Gwei 表示。需要对照余额、Gas 价格和合约中的原始数值时，可以使用本工具。",
+			"其他代币的小数位数可能不同。例如，以太坊上的 USDC 使用 6 位小数。换算原始数值前，请先确认该代币的小数位数。"
+		],
+		"bitcoin-fee": [
+			"手续费取决于以虚拟字节（vB）计算的交易大小，与转账金额无关。部分钱包会在发送前显示大小，发送后可在区块浏览器中查看。交易的输入越多，体积越大。",
+			"费率随区块空间的需求变化。请在发送前查看当前费率。费率过低时，交易可能要等待很长时间。"
+		],
+		"ethereum-gas": [
+			"Gas（燃料）表示处理交易所需的工作量。实际单价等于基础费用加优先费用（小费）。已完成的交易可在区块浏览器中查到这两个数值，尚未发送的交易请使用钱包的估算值。",
+			"Gas 上限只是最高值，请输入实际使用的数量。失败的交易同样会消耗 Gas。二层网络可能另外收取数据费用。"
+		],
+		"profit": [
+			"买入手续费计入总成本，卖出手续费从卖出所得中扣除。如果交易所按比例收费，请用交易金额乘以费率，再以美元填入。",
+			"结果不包含提现手续费、买卖价差和税费。把已知的其他费用加到手续费中，结果会更接近实际盈亏。"
+		],
+		"dca": [
+			"输入每次买入的金额，并在每行填写一个价格。工具用每次的金额除以当次价格，再把得到的数量相加。总成本等于每次买入金额与手续费之和乘以买入次数。",
+			"平均持仓单价是总成本除以数量，不是各次价格的平均值。买入金额越小，固定手续费的占比越高。即使定期买入，价格下跌时仍可能亏损。"
+		],
+		"staking": [
+			"输入扣除佣金前的年化率，以及验证者或服务商收取的佣金率。如果公布的年化率已经扣除佣金，请把佣金率设为 0。",
+			"年化率在质押期间可能变化。结果不包含提取等待时间、罚没和复利。美元价值按代币价格保持不变计算。"
+		],
+		"mining": [
+			"输入扣除矿池费用后的每日预计产量，以及设备从插座实际消耗的功率。电费按 24 小时持续以相同功率运行计算。",
+			"挖矿难度和代币价格会不断变化，因此不能用一天的结果推算整月收益。结果不包含设备购置费。如需计入，请把分摊到每天的金额加到其他成本中。"
+		]
+	},
+	"es": {
+		"formula": "Fórmula",
+		"caution": "Ten en cuenta",
+		"btc-satoshi": [
+			"Un satoshi (sat) es la unidad más pequeña de bitcoin que se registra en la cadena de bloques. Los monederos suelen mostrar en satoshis los pagos pequeños y las comisiones. Elige la unidad que conoces e introduce la cantidad para ver la otra.",
+			"Comprueba la unidad antes de enviar un pago. Confundir BTC con satoshis multiplica o divide el importe por 100 millones. No se admiten fracciones de satoshi, que aparecen en algunos cálculos de Lightning."
+		],
+		"eth-units": [
+			"Ethereum registra los saldos en Wei, la unidad más pequeña de ETH. Los precios del gas suelen indicarse en Gwei. Usa el conversor para comparar un saldo, un precio del gas y un valor sin convertir de un contrato.",
+			"Otros tokens pueden usar un número distinto de decimales. Por ejemplo, USDC en Ethereum usa 6. Consulta los decimales del token antes de convertir su valor original."
+		],
+		"bitcoin-fee": [
+			"La comisión depende del tamaño de la transacción en bytes virtuales (vB), no del importe que envías. Algunos monederos muestran el tamaño antes del envío y un explorador de bloques lo muestra después. Cuantas más entradas hay, mayor es la transacción.",
+			"Las tarifas cambian con la demanda de espacio en los bloques. Consulta la tarifa actual justo antes de enviar. Si es demasiado baja, la transacción puede esperar mucho tiempo."
+		],
+		"ethereum-gas": [
+			"El gas mide el trabajo que requiere una transacción. El precio efectivo es la tarifa base más la tarifa de prioridad (propina). Si la transacción ya terminó, copia ambos valores de un explorador de bloques. Antes de enviarla, usa la estimación de tu monedero.",
+			"El límite de gas es un máximo, así que introduce el gas realmente usado. Una transacción fallida también consume gas. Las redes de capa 2 pueden cobrar aparte una tarifa de datos."
+		],
+		"profit": [
+			"La comisión de compra se suma al coste total y la de venta se resta de lo que recibes. Si tu plataforma cobra un porcentaje, multiplícalo por el valor de la operación e introduce el resultado en USD.",
+			"No se incluyen las comisiones de retirada, la diferencia entre precio de compra y de venta ni los impuestos. Suma a las comisiones los gastos que conozcas para acercarte al resultado real."
+		],
+		"dca": [
+			"Introduce el importe de cada compra y un precio por línea. Cada importe se divide entre su precio y se suman las monedas obtenidas. El coste total es el importe de la compra más la comisión, multiplicado por el número de compras.",
+			"El coste medio es el coste total dividido entre las monedas, no la media de los precios. Las comisiones fijas pesan más en las compras pequeñas. Comprar de forma periódica no evita pérdidas si el precio baja."
+		],
+		"staking": [
+			"Introduce la tasa anual antes de comisiones y la comisión que cobra tu validador o servicio. Si la tasa anunciada ya la descuenta, pon la comisión en 0.",
+			"La tasa puede cambiar durante el periodo. No se incluyen los plazos de retirada, las penalizaciones (slashing) ni el interés compuesto. El valor en USD supone que el precio de la moneda no cambia."
+		],
+		"mining": [
+			"Introduce las monedas que esperas obtener al día tras descontar la comisión del pool y la potencia que tu equipo consume del enchufe. La electricidad se calcula para 24 horas de uso constante.",
+			"La dificultad de minado y el precio de la moneda cambian, así que el resultado de un día no predice el de un mes. No se incluye el coste del equipo. Para tenerlo en cuenta, suma su parte diaria a los otros costes."
+		]
+	},
+	"fr": {
+		"formula": "Formule",
+		"caution": "À savoir",
+		"btc-satoshi": [
+			"Un satoshi (sat) est la plus petite unité de bitcoin enregistrée sur la blockchain. Les portefeuilles affichent souvent les petits paiements et les frais en satoshis. Choisissez l’unité dont vous disposez et saisissez le montant pour obtenir l’autre.",
+			"Vérifiez l’unité avant d’envoyer un paiement. Confondre BTC et satoshis change le montant d’un facteur de 100 millions. Les fractions de satoshi, utilisées dans certains calculs Lightning, ne sont pas acceptées."
+		],
+		"eth-units": [
+			"Ethereum enregistre les soldes en Wei, la plus petite unité d’ETH. Le prix du gaz est généralement indiqué en Gwei. Le convertisseur permet de comparer un solde, un prix du gaz et une valeur brute de contrat.",
+			"D’autres jetons peuvent utiliser un nombre de décimales différent. L’USDC sur Ethereum en utilise 6, par exemple. Vérifiez les décimales du jeton avant de convertir sa valeur brute."
+		],
+		"bitcoin-fee": [
+			"Les frais dépendent de la taille de la transaction en octets virtuels (vB), et non du montant envoyé. Certains portefeuilles affichent cette taille avant l’envoi. Un explorateur de blocs l’indique ensuite. Plus il y a d’entrées, plus la transaction est volumineuse.",
+			"Les tarifs varient selon la demande d’espace dans les blocs. Consultez le tarif actuel juste avant l’envoi. S’il est trop bas, la transaction peut rester longtemps en attente."
+		],
+		"ethereum-gas": [
+			"Le gaz mesure le travail nécessaire à une transaction. Le prix effectif correspond aux frais de base plus les frais de priorité (pourboire). Pour une transaction terminée, relevez les deux valeurs dans un explorateur de blocs. Avant l’envoi, utilisez l’estimation de votre portefeuille.",
+			"La limite de gaz est un plafond : saisissez le gaz réellement consommé. Une transaction échouée coûte aussi du gaz. Les réseaux de couche 2 peuvent ajouter des frais de données."
+		],
+		"profit": [
+			"Les frais d’achat s’ajoutent au coût total et les frais de vente sont déduits du produit de la vente. Si votre plateforme prélève un pourcentage, multipliez-le par la valeur de l’opération et saisissez le résultat en USD.",
+			"Les frais de retrait, l’écart entre prix d’achat et de vente et les impôts ne sont pas inclus. Ajoutez aux frais les coûts que vous connaissez pour vous rapprocher du résultat réel."
+		],
+		"dca": [
+			"Saisissez le montant de chaque achat et un prix par ligne. Chaque montant est divisé par son prix, puis les jetons obtenus sont additionnés. Le coût total est le montant d’un achat plus ses frais, multiplié par le nombre d’achats.",
+			"Le coût moyen est le coût total divisé par le nombre de jetons, et non la moyenne des prix. Les frais fixes pèsent davantage sur les petits achats. Acheter à intervalles réguliers n’évite pas les pertes si le prix baisse."
+		],
+		"staking": [
+			"Saisissez le taux annuel avant commission et la commission prélevée par votre validateur ou votre service. Si le taux annoncé en tient déjà compte, indiquez une commission de 0.",
+			"Le taux peut changer pendant la période. Les délais de retrait, les pénalités (slashing) et les intérêts composés ne sont pas pris en compte. La valeur en USD suppose que le prix du jeton reste stable."
+		],
+		"mining": [
+			"Saisissez le nombre de jetons attendus par jour après les frais du pool et la puissance que votre matériel consomme à la prise. L’électricité est calculée pour 24 heures d’utilisation constante.",
+			"La difficulté de minage et le prix du jeton évoluent : le résultat d’un jour ne permet pas de prévoir celui d’un mois. Le coût du matériel n’est pas inclus. Pour en tenir compte, ajoutez sa part quotidienne aux autres coûts."
+		]
+	},
+	"pt": {
+		"formula": "Fórmula",
+		"caution": "Atenção",
+		"btc-satoshi": [
+			"Um satoshi (sat) é a menor unidade de bitcoin registrada na blockchain. As carteiras costumam mostrar pagamentos pequenos e taxas em satoshis. Escolha a unidade que você tem e informe a quantidade para ver a outra.",
+			"Confira a unidade antes de enviar um pagamento. Confundir BTC com satoshis muda o valor em 100 milhões de vezes. Frações de satoshi, usadas em alguns cálculos da Lightning, não são aceitas."
+		],
+		"eth-units": [
+			"O Ethereum registra os saldos em Wei, a menor unidade de ETH. Os preços do gás costumam aparecer em Gwei. Use o conversor para comparar um saldo, um preço do gás e um valor bruto de contrato.",
+			"Outros tokens podem usar um número diferente de casas decimais. O USDC no Ethereum usa 6, por exemplo. Confira as casas decimais do token antes de converter o valor bruto."
+		],
+		"bitcoin-fee": [
+			"A taxa depende do tamanho da transação em bytes virtuais (vB), não do valor enviado. Algumas carteiras mostram o tamanho antes do envio, e um explorador de blocos mostra depois. Quanto mais entradas, maior a transação.",
+			"As taxas variam com a demanda por espaço nos blocos. Consulte a taxa atual pouco antes de enviar. Se ela for muito baixa, a transação pode esperar por muito tempo."
+		],
+		"ethereum-gas": [
+			"O gás mede o trabalho exigido por uma transação. O preço efetivo é a taxa base mais a taxa de prioridade (gorjeta). Se a transação já terminou, copie os dois valores de um explorador de blocos. Antes de enviar, use a estimativa da sua carteira.",
+			"O limite de gás é um teto, por isso informe o gás realmente usado. Uma transação que falha também consome gás. Redes de camada 2 podem cobrar uma taxa de dados à parte."
+		],
+		"profit": [
+			"A taxa de compra entra no custo total, e a taxa de venda é descontada do valor recebido. Se a corretora cobra um percentual, multiplique-o pelo valor da operação e informe o resultado em USD.",
+			"Taxas de saque, diferença entre preços de compra e venda e impostos não estão incluídos. Some às taxas os custos que você conhece para se aproximar do resultado real."
+		],
+		"dca": [
+			"Informe o valor de cada compra e um preço por linha. Cada valor é dividido pelo respectivo preço e as moedas obtidas são somadas. O custo total é o valor da compra mais a taxa, multiplicado pelo número de compras.",
+			"O custo médio é o custo total dividido pelas moedas, não a média dos preços. Taxas fixas pesam mais em compras pequenas. Comprar em intervalos regulares não evita perdas quando o preço cai."
+		],
+		"staking": [
+			"Informe a taxa anual antes da comissão e a comissão cobrada pelo validador ou serviço. Se a taxa anunciada já desconta a comissão, use 0.",
+			"A taxa pode mudar durante o período. Prazos de retirada, penalidades (slashing) e juros compostos não estão incluídos. O valor em USD supõe que o preço da moeda não muda."
+		],
+		"mining": [
+			"Informe as moedas esperadas por dia, já descontada a taxa do pool, e a potência que o equipamento consome na tomada. A energia é calculada para 24 horas de uso constante.",
+			"A dificuldade de mineração e o preço da moeda mudam, então o resultado de um dia não prevê o de um mês. O custo do equipamento não está incluído. Para considerá-lo, some a parcela diária aos outros custos."
+		]
+	},
+	"ru": {
+		"formula": "Формула",
+		"caution": "Обратите внимание",
+		"btc-satoshi": [
+			"Сатоши (sat) — наименьшая единица биткоина, которая записывается в блокчейн. Кошельки часто показывают небольшие платежи и комиссии в сатоши. Выберите известную единицу и введите количество, чтобы перевести его в другую.",
+			"Проверьте единицу перед отправкой платежа. Если перепутать BTC и сатоши, сумма изменится в 100 миллионов раз. Доли сатоши, которые встречаются в некоторых расчётах Lightning, не принимаются."
+		],
+		"eth-units": [
+			"Ethereum хранит балансы в Wei, наименьшей единице ETH. Цену газа обычно указывают в Gwei. Конвертер помогает сопоставить баланс, цену газа и исходное значение из контракта.",
+			"У других токенов может быть другое число десятичных знаков. Например, USDC в сети Ethereum использует 6. Проверьте это число, прежде чем переводить исходное значение токена."
+		],
+		"bitcoin-fee": [
+			"Комиссия зависит от размера транзакции в виртуальных байтах (vB), а не от суммы перевода. Некоторые кошельки показывают размер до отправки, а после неё его можно найти в обозревателе блоков. Чем больше входов, тем больше транзакция.",
+			"Ставка меняется вместе со спросом на место в блоках. Проверьте текущую ставку прямо перед отправкой. При слишком низкой ставке транзакция может долго ждать подтверждения."
+		],
+		"ethereum-gas": [
+			"Газ измеряет объём работы, нужный для транзакции. Фактическая цена складывается из базовой и приоритетной комиссии (чаевых). Для завершённой транзакции возьмите оба значения из обозревателя блоков, а до отправки используйте оценку кошелька.",
+			"Лимит газа — это верхняя граница, поэтому вводите фактически использованный газ. За неудавшуюся транзакцию газ тоже списывается. Сети второго уровня могут отдельно брать плату за данные."
+		],
+		"profit": [
+			"Комиссия за покупку входит в общие затраты, а комиссия за продажу вычитается из выручки. Если биржа берёт процент, умножьте его на сумму сделки и введите результат в USD.",
+			"Комиссии за вывод, разница между ценами покупки и продажи и налоги не учитываются. Добавьте известные расходы к комиссиям, чтобы приблизиться к реальному результату."
+		],
+		"dca": [
+			"Введите сумму одной покупки и цены, по одной в строке. Каждая сумма делится на свою цену, а полученные монеты складываются. Общие затраты равны сумме покупки вместе с комиссией, умноженной на число покупок.",
+			"Средняя стоимость — это общие затраты, делённые на количество монет, а не среднее значение цен. Фиксированная комиссия сильнее влияет на небольшие покупки. Регулярные покупки не защищают от убытков при падении цены."
+		],
+		"staking": [
+			"Введите годовую ставку до вычета комиссии и комиссию, которую удерживает валидатор или сервис. Если в объявленной ставке комиссия уже учтена, укажите 0.",
+			"Ставка может измениться в течение срока. Время ожидания вывода, штрафы (слэшинг) и сложный процент не учитываются. Стоимость в USD рассчитана при неизменной цене монеты."
+		],
+		"mining": [
+			"Введите ожидаемую добычу за сутки после комиссии пула и мощность, которую оборудование потребляет от розетки. Расход электроэнергии рассчитан на 24 часа постоянной работы.",
+			"Сложность майнинга и цена монеты меняются, поэтому по результату за сутки нельзя предсказать доход за месяц. Стоимость оборудования не учитывается. Чтобы её учесть, добавьте долю за сутки к прочим расходам."
+		]
+	},
+	"de": {
+		"formula": "Formel",
+		"caution": "Bitte beachten",
+		"btc-satoshi": [
+			"Ein Satoshi (sat) ist die kleinste Bitcoin-Einheit, die in der Blockchain gespeichert wird. Wallets zeigen kleine Zahlungen und Gebühren oft in Satoshi an. Wählen Sie die bekannte Einheit und geben Sie den Betrag ein, um ihn umzurechnen.",
+			"Prüfen Sie die Einheit, bevor Sie eine Zahlung senden. Wer BTC und Satoshi verwechselt, verändert den Betrag um den Faktor 100 Millionen. Bruchteile eines Satoshi, die in manchen Lightning-Berechnungen vorkommen, werden nicht angenommen."
+		],
+		"eth-units": [
+			"Ethereum speichert Guthaben in Wei, der kleinsten Einheit von ETH. Gaspreise werden meist in Gwei angegeben. Mit dem Umrechner vergleichen Sie Guthaben, Gaspreise und Rohwerte aus Smart Contracts.",
+			"Andere Token können eine andere Anzahl an Nachkommastellen haben. USDC auf Ethereum verwendet zum Beispiel 6. Prüfen Sie die Nachkommastellen des Tokens, bevor Sie seinen Rohwert umrechnen."
+		],
+		"bitcoin-fee": [
+			"Die Gebühr hängt von der Transaktionsgröße in virtuellen Bytes (vB) ab, nicht vom gesendeten Betrag. Manche Wallets zeigen die Größe vor dem Senden an, danach steht sie in einem Block-Explorer. Je mehr Eingänge eine Transaktion hat, desto größer ist sie.",
+			"Gebührensätze ändern sich mit der Nachfrage nach Platz in den Blöcken. Prüfen Sie den aktuellen Satz kurz vor dem Senden. Ist er zu niedrig, kann die Transaktion lange warten."
+		],
+		"ethereum-gas": [
+			"Gas misst den Aufwand einer Transaktion. Der effektive Preis besteht aus Grundgebühr und Prioritätsgebühr (Trinkgeld). Bei einer abgeschlossenen Transaktion finden Sie beide Werte in einem Block-Explorer. Vor dem Senden verwenden Sie die Schätzung Ihrer Wallet.",
+			"Das Gaslimit ist eine Obergrenze. Geben Sie deshalb das tatsächlich verbrauchte Gas ein. Auch eine fehlgeschlagene Transaktion kostet Gas. Layer-2-Netzwerke können zusätzlich eine Datengebühr berechnen."
+		],
+		"profit": [
+			"Die Kaufgebühr zählt zu den Gesamtkosten, die Verkaufsgebühr wird vom Erlös abgezogen. Wenn Ihre Börse einen Prozentsatz berechnet, multiplizieren Sie ihn mit dem Handelswert und geben das Ergebnis in USD ein.",
+			"Auszahlungsgebühren, die Spanne zwischen Kauf- und Verkaufskurs und Steuern sind nicht enthalten. Rechnen Sie bekannte Kosten zu den Gebühren hinzu, um dem tatsächlichen Ergebnis näher zu kommen."
+		],
+		"dca": [
+			"Geben Sie den Betrag pro Kauf und einen Preis pro Zeile ein. Jeder Betrag wird durch seinen Preis geteilt, danach werden die Coins addiert. Die Gesamtkosten sind Kaufbetrag plus Gebühr, multipliziert mit der Anzahl der Käufe.",
+			"Die Durchschnittskosten sind die Gesamtkosten geteilt durch die Coins, nicht der Mittelwert der Preise. Feste Gebühren fallen bei kleinen Käufen stärker ins Gewicht. Regelmäßige Käufe verhindern keine Verluste, wenn der Kurs fällt."
+		],
+		"staking": [
+			"Geben Sie den Jahreszins vor Provision und die Provision Ihres Validators oder Dienstes ein. Ist die Provision im angegebenen Zins bereits abgezogen, tragen Sie 0 ein.",
+			"Der Zins kann sich während der Laufzeit ändern. Wartezeiten bei der Auszahlung, Strafen (Slashing) und Zinseszins sind nicht enthalten. Der Wert in USD setzt einen unveränderten Coin-Preis voraus."
+		],
+		"mining": [
+			"Geben Sie die erwarteten Coins pro Tag nach Abzug der Pool-Gebühr und die Leistung ein, die Ihre Geräte an der Steckdose aufnehmen. Der Strom wird für 24 Stunden Dauerbetrieb berechnet.",
+			"Mining-Schwierigkeit und Coin-Preis ändern sich. Das Ergebnis eines Tages sagt deshalb nichts über einen ganzen Monat aus. Anschaffungskosten sind nicht enthalten. Um sie zu berücksichtigen, addieren Sie den Tagesanteil zu den sonstigen Kosten."
+		]
+	},
+	"it": {
+		"formula": "Formula",
+		"caution": "Da ricordare",
+		"btc-satoshi": [
+			"Un satoshi (sat) è la più piccola unità di bitcoin registrata sulla blockchain. I wallet mostrano spesso in satoshi i piccoli pagamenti e le commissioni. Scegli l’unità che conosci e inserisci la quantità per ottenere l’altra.",
+			"Controlla l’unità prima di inviare un pagamento. Confondere BTC e satoshi cambia l’importo di 100 milioni di volte. Le frazioni di satoshi, usate in alcuni calcoli Lightning, non sono accettate."
+		],
+		"eth-units": [
+			"Ethereum registra i saldi in Wei, la più piccola unità di ETH. I prezzi del gas sono di solito indicati in Gwei. Usa il convertitore per confrontare un saldo, un prezzo del gas e un valore grezzo di un contratto.",
+			"Altri token possono usare un numero diverso di decimali. USDC su Ethereum ne usa 6, per esempio. Controlla i decimali del token prima di convertire il valore grezzo."
+		],
+		"bitcoin-fee": [
+			"La commissione dipende dalla dimensione della transazione in byte virtuali (vB), non dall’importo inviato. Alcuni wallet mostrano la dimensione prima dell’invio, mentre un block explorer la mostra dopo. Più input ci sono, più la transazione è grande.",
+			"Le tariffe cambiano con la domanda di spazio nei blocchi. Controlla la tariffa attuale poco prima dell’invio. Se è troppo bassa, la transazione può restare a lungo in attesa."
+		],
+		"ethereum-gas": [
+			"Il gas misura il lavoro richiesto da una transazione. Il prezzo effettivo è la commissione di base più quella di priorità (mancia). Per una transazione conclusa, copia i due valori da un block explorer. Prima dell’invio, usa la stima del tuo wallet.",
+			"Il limite di gas è un massimo, quindi inserisci il gas realmente usato. Anche una transazione fallita consuma gas. Le reti di livello 2 possono applicare a parte una commissione per i dati."
+		],
+		"profit": [
+			"La commissione di acquisto si aggiunge al costo totale, mentre quella di vendita si sottrae dal ricavo. Se la piattaforma applica una percentuale, moltiplicala per il valore dell’operazione e inserisci il risultato in USD.",
+			"Non sono inclusi commissioni di prelievo, differenza tra prezzo di acquisto e di vendita e imposte. Aggiungi alle commissioni i costi che conosci per avvicinarti al risultato reale."
+		],
+		"dca": [
+			"Inserisci l’importo di ogni acquisto e un prezzo per riga. Ogni importo viene diviso per il suo prezzo e le monete ottenute vengono sommate. Il costo totale è l’importo dell’acquisto più la commissione, moltiplicato per il numero di acquisti.",
+			"Il costo medio è il costo totale diviso per le monete, non la media dei prezzi. Le commissioni fisse pesano di più sugli acquisti piccoli. Comprare a intervalli regolari non evita le perdite se il prezzo scende."
+		],
+		"staking": [
+			"Inserisci il tasso annuo prima della commissione e la commissione trattenuta dal validatore o dal servizio. Se il tasso pubblicizzato la sottrae già, imposta la commissione a 0.",
+			"Il tasso può cambiare durante il periodo. Non sono inclusi i tempi di attesa per il prelievo, le penalità (slashing) e l’interesse composto. Il valore in USD presuppone che il prezzo della moneta resti invariato."
+		],
+		"mining": [
+			"Inserisci le monete previste al giorno, al netto della commissione del pool, e la potenza che l’attrezzatura assorbe dalla presa. L’elettricità è calcolata per 24 ore di uso costante.",
+			"La difficoltà di mining e il prezzo della moneta cambiano, quindi il risultato di un giorno non prevede quello di un mese. Il costo dell’attrezzatura non è incluso. Per considerarlo, aggiungi la quota giornaliera agli altri costi."
+		]
+	},
+	"hi": {
+		"formula": "सूत्र",
+		"caution": "ध्यान रखें",
+		"btc-satoshi": [
+			"सातोशी (sat) ब्लॉकचेन पर दर्ज होने वाली बिटकॉइन की सबसे छोटी इकाई है। वॉलेट अक्सर छोटे भुगतान और शुल्क सातोशी में दिखाते हैं। जो इकाई आपके पास है उसे चुनें और मात्रा लिखें। दूसरी इकाई में मान दिख जाएगा।",
+			"भुगतान भेजने से पहले इकाई जाँच लें। BTC और सातोशी में गड़बड़ी होने पर राशि 10 करोड़ गुना बदल जाती है। कुछ Lightning गणनाओं में इस्तेमाल होने वाले सातोशी के अंश यहाँ स्वीकार नहीं किए जाते।"
+		],
+		"eth-units": [
+			"एथेरियम शेष राशि को ETH की सबसे छोटी इकाई Wei में दर्ज करता है। गैस की कीमत आम तौर पर Gwei में बताई जाती है। शेष राशि, गैस की कीमत और कॉन्ट्रैक्ट के मूल मान की तुलना करने के लिए इस कन्वर्टर का उपयोग करें।",
+			"दूसरे टोकन में दशमलव स्थानों की संख्या अलग हो सकती है। उदाहरण के लिए, एथेरियम पर USDC 6 स्थानों का उपयोग करता है। मूल मान बदलने से पहले टोकन के दशमलव स्थान जाँच लें।"
+		],
+		"bitcoin-fee": [
+			"शुल्क भेजी गई राशि पर नहीं, बल्कि वर्चुअल बाइट (vB) में लेनदेन के आकार पर निर्भर करता है। कुछ वॉलेट भेजने से पहले आकार दिखाते हैं और बाद में इसे ब्लॉक एक्सप्लोरर में देखा जा सकता है। इनपुट जितने ज़्यादा होंगे, लेनदेन उतना बड़ा होगा।",
+			"ब्लॉक में जगह की माँग के साथ शुल्क दर बदलती है। भेजने से ठीक पहले मौजूदा दर देख लें। दर बहुत कम होने पर लेनदेन को लंबा इंतज़ार करना पड़ सकता है।"
+		],
+		"ethereum-gas": [
+			"गैस बताती है कि लेनदेन के लिए कितना काम चाहिए। प्रभावी कीमत मूल शुल्क और प्राथमिकता शुल्क (टिप) का जोड़ है। पूरे हो चुके लेनदेन के दोनों मान ब्लॉक एक्सप्लोरर से लें। भेजने से पहले वॉलेट का अनुमान इस्तेमाल करें।",
+			"गैस सीमा अधिकतम मान है, इसलिए असल में इस्तेमाल हुई गैस लिखें। असफल लेनदेन में भी गैस खर्च होती है। लेयर 2 नेटवर्क अलग से डेटा शुल्क ले सकते हैं।"
+		],
+		"profit": [
+			"खरीद शुल्क कुल लागत में जुड़ता है और बिक्री शुल्क बिक्री से मिली राशि में से घटता है। अगर एक्सचेंज प्रतिशत में शुल्क लेता है, तो उसे सौदे की राशि से गुणा करके नतीजा USD में लिखें।",
+			"इसमें निकासी शुल्क, खरीद और बिक्री कीमत का अंतर और टैक्स शामिल नहीं हैं। असली नतीजे के करीब पहुँचने के लिए जो खर्च आपको पता हैं, उन्हें शुल्क में जोड़ दें।"
+		],
+		"dca": [
+			"हर खरीद की राशि लिखें और हर पंक्ति में एक कीमत डालें। हर राशि को उस समय की कीमत से भाग देकर मिले कॉइन जोड़े जाते हैं। खरीद की राशि में शुल्क जोड़कर उसे खरीद की संख्या से गुणा करने पर कुल लागत मिलती है।",
+			"औसत लागत कीमतों का औसत नहीं है। यह कुल लागत को कॉइन की संख्या से भाग देने पर मिलती है। छोटी खरीद पर तय शुल्क का असर ज़्यादा होता है। नियमित खरीद के बावजूद कीमत गिरने पर नुकसान हो सकता है।"
+		],
+		"staking": [
+			"कमीशन से पहले की वार्षिक दर और वैलिडेटर या सेवा का कमीशन लिखें। अगर बताई गई दर में से कमीशन पहले ही घटाया जा चुका है, तो कमीशन 0 रखें।",
+			"अवधि के दौरान दर बदल सकती है। निकासी का इंतज़ार, स्लैशिंग का जुर्माना और चक्रवृद्धि इसमें शामिल नहीं हैं। USD मूल्य यह मानकर निकाला गया है कि कॉइन की कीमत नहीं बदलेगी।"
+		],
+		"mining": [
+			"पूल शुल्क घटाने के बाद एक दिन में मिलने वाले अनुमानित कॉइन और सॉकेट से उपकरण की असल बिजली खपत लिखें। बिजली का खर्च 24 घंटे लगातार इस्तेमाल के हिसाब से निकाला जाता है।",
+			"माइनिंग की कठिनाई और कॉइन की कीमत बदलती रहती है, इसलिए एक दिन के नतीजे से पूरे महीने का अनुमान नहीं लगाया जा सकता। उपकरण की लागत शामिल नहीं है। उसे जोड़ने के लिए एक दिन का हिस्सा अन्य खर्च में डालें।"
+		]
+	},
+	"id": {
+		"formula": "Rumus",
+		"caution": "Perlu diperhatikan",
+		"btc-satoshi": [
+			"Satoshi (sat) adalah satuan bitcoin terkecil yang dicatat di blockchain. Dompet sering menampilkan pembayaran kecil dan biaya dalam satoshi. Pilih satuan yang Anda miliki dan masukkan jumlahnya untuk melihat satuan lainnya.",
+			"Periksa satuan sebelum mengirim pembayaran. Tertukar antara BTC dan satoshi mengubah jumlahnya 100 juta kali lipat. Pecahan satoshi, yang dipakai dalam beberapa perhitungan Lightning, tidak diterima."
+		],
+		"eth-units": [
+			"Ethereum mencatat saldo dalam Wei, satuan ETH terkecil. Harga gas biasanya ditulis dalam Gwei. Gunakan konverter ini untuk membandingkan saldo, harga gas, dan nilai mentah dari kontrak.",
+			"Token lain bisa memakai jumlah desimal yang berbeda. Misalnya, USDC di Ethereum memakai 6 desimal. Periksa jumlah desimal token sebelum mengonversi nilai mentahnya."
+		],
+		"bitcoin-fee": [
+			"Biaya bergantung pada ukuran transaksi dalam byte virtual (vB), bukan pada jumlah yang dikirim. Sebagian dompet menampilkan ukuran sebelum pengiriman, dan penjelajah blok menampilkannya setelah itu. Semakin banyak input, semakin besar transaksinya.",
+			"Tarif berubah mengikuti permintaan ruang blok. Periksa tarif terkini tepat sebelum mengirim. Jika terlalu rendah, transaksi bisa menunggu lama."
+		],
+		"ethereum-gas": [
+			"Gas mengukur kerja yang dibutuhkan sebuah transaksi. Harga efektif adalah biaya dasar ditambah biaya prioritas (tip). Untuk transaksi yang sudah selesai, salin kedua nilai dari penjelajah blok. Sebelum mengirim, gunakan perkiraan dari dompet Anda.",
+			"Batas gas hanyalah nilai maksimum, jadi masukkan gas yang benar-benar terpakai. Transaksi yang gagal tetap memakan gas. Jaringan layer 2 dapat mengenakan biaya data secara terpisah."
+		],
+		"profit": [
+			"Biaya beli ditambahkan ke total biaya, sedangkan biaya jual dikurangkan dari hasil penjualan. Jika bursa mengenakan persentase, kalikan dengan nilai transaksi dan masukkan hasilnya dalam USD.",
+			"Biaya penarikan, selisih harga beli dan jual, serta pajak tidak termasuk. Tambahkan biaya lain yang Anda ketahui agar hasilnya lebih mendekati kenyataan."
+		],
+		"dca": [
+			"Masukkan nilai setiap pembelian dan satu harga per baris. Setiap nilai dibagi dengan harganya, lalu semua koin dijumlahkan. Total biaya adalah nilai pembelian ditambah biaya, dikalikan jumlah pembelian.",
+			"Biaya rata-rata adalah total biaya dibagi jumlah koin, bukan rata-rata harga. Biaya tetap lebih terasa pada pembelian kecil. Membeli secara berkala tidak mencegah kerugian saat harga turun."
+		],
+		"staking": [
+			"Masukkan tingkat tahunan sebelum komisi dan komisi yang diambil validator atau layanan Anda. Jika tingkat yang diiklankan sudah dipotong komisi, isi komisi dengan 0.",
+			"Tingkat imbalan bisa berubah selama periode berjalan. Waktu tunggu penarikan, denda slashing, dan bunga majemuk tidak termasuk. Nilai USD mengasumsikan harga koin tetap sama."
+		],
+		"mining": [
+			"Masukkan perkiraan koin per hari setelah biaya pool dan daya yang ditarik peralatan dari stopkontak. Listrik dihitung untuk pemakaian tetap selama 24 jam.",
+			"Tingkat kesulitan penambangan dan harga koin terus berubah, jadi hasil satu hari tidak dapat memprediksi hasil sebulan. Harga peralatan tidak termasuk. Untuk memperhitungkannya, tambahkan porsi hariannya ke biaya lain."
+		]
+	},
+	"tr": {
+		"formula": "Formül",
+		"caution": "Dikkat edilecekler",
+		"btc-satoshi": [
+			"Satoshi (sat), blok zincirine kaydedilen en küçük bitcoin birimidir. Cüzdanlar küçük ödemeleri ve ücretleri çoğunlukla satoshi olarak gösterir. Elinizdeki birimi seçin ve miktarı girerek diğer birimdeki karşılığını görün.",
+			"Ödeme göndermeden önce birimi kontrol edin. BTC ile satoshiyi karıştırmak tutarı 100 milyon kat değiştirir. Bazı Lightning hesaplarında kullanılan satoshi kesirleri kabul edilmez."
+		],
+		"eth-units": [
+			"Ethereum bakiyeleri ETH’nin en küçük birimi olan Wei ile kaydeder. Gaz fiyatları genellikle Gwei olarak belirtilir. Bakiye, gaz fiyatı ve sözleşmedeki ham değeri karşılaştırmak için dönüştürücüyü kullanın.",
+			"Diğer tokenlar farklı sayıda ondalık basamak kullanabilir. Örneğin Ethereum üzerindeki USDC 6 basamak kullanır. Ham değeri dönüştürmeden önce tokenın basamak sayısını kontrol edin."
+		],
+		"bitcoin-fee": [
+			"Ücret, gönderdiğiniz tutara değil işlemin sanal bayt (vB) cinsinden boyutuna bağlıdır. Bazı cüzdanlar boyutu göndermeden önce gösterir. Gönderdikten sonra blok gezgininde görebilirsiniz. Girdi sayısı arttıkça işlem büyür.",
+			"Ücret oranları bloklardaki yer talebine göre değişir. Göndermeden hemen önce güncel orana bakın. Oran çok düşükse işlem uzun süre bekleyebilir."
+		],
+		"ethereum-gas": [
+			"Gaz, bir işlemin gerektirdiği iş miktarını ölçer. Efektif fiyat, taban ücret ile öncelik ücretinin (bahşiş) toplamıdır. Tamamlanmış bir işlemde iki değeri de blok gezgininden alın. Göndermeden önce cüzdanınızın tahminini kullanın.",
+			"Gaz limiti bir üst sınırdır, bu yüzden gerçekte kullanılan gazı girin. Başarısız işlemler de gaz harcar. Katman 2 ağları ayrıca veri ücreti alabilir."
+		],
+		"profit": [
+			"Alış ücreti toplam maliyete eklenir, satış ücreti satış gelirinden düşülür. Borsanız yüzde olarak ücret alıyorsa oranı işlem tutarıyla çarpın ve sonucu USD olarak girin.",
+			"Para çekme ücretleri, alış ve satış fiyatı arasındaki fark ve vergiler dahil değildir. Bildiğiniz giderleri ücretlere ekleyerek gerçek sonuca yaklaşabilirsiniz."
+		],
+		"dca": [
+			"Her alımda harcadığınız tutarı ve her satıra bir fiyat girin. Her tutar kendi fiyatına bölünür ve elde edilen coinler toplanır. Toplam maliyet, alım tutarı ile ücretin toplamının alım sayısıyla çarpımıdır.",
+			"Ortalama maliyet fiyatların ortalaması değil, toplam maliyetin coin miktarına bölümüdür. Sabit ücretler küçük alımlarda daha ağır basar. Düzenli alım yapmak, fiyat düştüğünde zararı önlemez."
+		],
+		"staking": [
+			"Komisyondan önceki yıllık oranı ve doğrulayıcınızın veya hizmetin aldığı komisyonu girin. Duyurulan oranda komisyon zaten düşülmüşse komisyonu 0 yapın.",
+			"Oran dönem içinde değişebilir. Çekim bekleme süreleri, slashing cezaları ve bileşik getiri dahil değildir. USD değeri, coin fiyatının aynı kaldığını varsayar."
+		],
+		"mining": [
+			"Havuz ücreti düşüldükten sonra bir günde beklediğiniz coin miktarını ve ekipmanın prizden çektiği gücü girin. Elektrik, 24 saat sabit kullanım için hesaplanır.",
+			"Madencilik zorluğu ve coin fiyatı değiştiği için bir günün sonucu tüm ayı öngörmez. Ekipman maliyeti dahil değildir. Hesaba katmak için günlük payını diğer giderlere ekleyin."
+		]
+	},
+	"vi": {
+		"formula": "Công thức",
+		"caution": "Lưu ý",
+		"btc-satoshi": [
+			"Satoshi (sat) là đơn vị bitcoin nhỏ nhất được ghi trên blockchain. Ví thường hiển thị các khoản thanh toán nhỏ và phí bằng satoshi. Chọn đơn vị bạn đang có rồi nhập số lượng để xem giá trị ở đơn vị còn lại.",
+			"Hãy kiểm tra đơn vị trước khi gửi tiền. Nhầm BTC với satoshi sẽ làm số tiền chênh lệch 100 triệu lần. Công cụ không nhận giá trị nhỏ hơn 1 satoshi, vốn xuất hiện trong một số phép tính Lightning."
+		],
+		"eth-units": [
+			"Ethereum ghi số dư bằng Wei, đơn vị nhỏ nhất của ETH. Giá gas thường được tính bằng Gwei. Dùng công cụ này để đối chiếu số dư, giá gas và giá trị gốc trong hợp đồng.",
+			"Các token khác có thể dùng số chữ số thập phân khác. Ví dụ, USDC trên Ethereum dùng 6 chữ số. Hãy kiểm tra số chữ số thập phân của token trước khi quy đổi giá trị gốc."
+		],
+		"bitcoin-fee": [
+			"Phí phụ thuộc vào kích thước giao dịch tính bằng byte ảo (vB), không phụ thuộc vào số tiền gửi. Một số ví hiển thị kích thước trước khi gửi, còn sau khi gửi bạn có thể xem trên trình khám phá khối. Giao dịch càng nhiều đầu vào thì càng lớn.",
+			"Mức phí thay đổi theo nhu cầu về chỗ trong khối. Hãy xem mức phí hiện tại ngay trước khi gửi. Nếu mức phí quá thấp, giao dịch có thể phải chờ rất lâu."
+		],
+		"ethereum-gas": [
+			"Gas đo khối lượng công việc mà giao dịch cần. Giá thực tế bằng phí cơ bản cộng phí ưu tiên (tiền tip). Với giao dịch đã hoàn tất, hãy lấy cả hai giá trị từ trình khám phá khối. Trước khi gửi, hãy dùng ước tính của ví.",
+			"Giới hạn gas chỉ là mức tối đa, vì vậy hãy nhập lượng gas thực sự đã dùng. Giao dịch thất bại vẫn tốn gas. Mạng lớp 2 có thể thu thêm phí dữ liệu."
+		],
+		"profit": [
+			"Phí mua được cộng vào tổng chi phí, còn phí bán được trừ vào số tiền thu được. Nếu sàn thu phí theo phần trăm, hãy nhân tỷ lệ đó với giá trị giao dịch rồi nhập kết quả bằng USD.",
+			"Kết quả chưa gồm phí rút tiền, chênh lệch giá mua bán và thuế. Hãy cộng các chi phí bạn biết vào phần phí để kết quả sát thực tế hơn."
+		],
+		"dca": [
+			"Nhập số tiền của mỗi lần mua và mỗi dòng một mức giá. Mỗi khoản tiền được chia cho giá tương ứng rồi cộng số đồng lại. Tổng chi phí bằng số tiền mỗi lần mua cộng phí, nhân với số lần mua.",
+			"Giá vốn trung bình là tổng chi phí chia cho số đồng, không phải trung bình các mức giá. Phí cố định chiếm tỷ trọng lớn hơn khi mua ít. Mua định kỳ không giúp tránh thua lỗ khi giá giảm."
+		],
+		"staking": [
+			"Nhập tỷ lệ năm trước hoa hồng và mức hoa hồng mà trình xác thực hoặc dịch vụ giữ lại. Nếu tỷ lệ công bố đã trừ hoa hồng, hãy đặt hoa hồng là 0.",
+			"Tỷ lệ có thể thay đổi trong kỳ. Kết quả chưa tính thời gian chờ rút, khoản phạt slashing và lãi kép. Giá trị USD giả định giá đồng không đổi."
+		],
+		"mining": [
+			"Nhập số đồng dự kiến mỗi ngày sau khi trừ phí pool và công suất thiết bị thực sự lấy từ ổ điện. Tiền điện được tính cho 24 giờ hoạt động liên tục.",
+			"Độ khó đào và giá đồng luôn thay đổi, nên kết quả một ngày không dự đoán được cả tháng. Chi phí mua thiết bị chưa được tính. Để tính cả khoản này, hãy cộng phần chia theo ngày vào chi phí khác."
+		]
+	},
+	"pl": {
+		"formula": "Wzór",
+		"caution": "Pamiętaj",
+		"btc-satoshi": [
+			"Satoshi (sat) to najmniejsza jednostka bitcoina zapisywana w blockchainie. Portfele często pokazują małe płatności i opłaty w satoshi. Wybierz znaną jednostkę i wpisz ilość, aby przeliczyć ją na drugą.",
+			"Sprawdź jednostkę przed wysłaniem płatności. Pomylenie BTC z satoshi zmienia kwotę 100 milionów razy. Ułamki satoshi, używane w niektórych obliczeniach Lightning, nie są przyjmowane."
+		],
+		"eth-units": [
+			"Ethereum zapisuje salda w Wei, najmniejszej jednostce ETH. Ceny gazu podaje się zwykle w Gwei. Przelicznik pomaga porównać saldo, cenę gazu i surową wartość z kontraktu.",
+			"Inne tokeny mogą mieć inną liczbę miejsc po przecinku. Na przykład USDC w sieci Ethereum używa 6. Sprawdź liczbę miejsc tokena, zanim przeliczysz jego surową wartość."
+		],
+		"bitcoin-fee": [
+			"Opłata zależy od rozmiaru transakcji w wirtualnych bajtach (vB), a nie od wysyłanej kwoty. Niektóre portfele pokazują rozmiar przed wysłaniem, a po wysłaniu znajdziesz go w eksploratorze bloków. Im więcej wejść, tym większa transakcja.",
+			"Stawki zmieniają się wraz z popytem na miejsce w blokach. Sprawdź bieżącą stawkę tuż przed wysłaniem. Przy zbyt niskiej stawce transakcja może długo czekać."
+		],
+		"ethereum-gas": [
+			"Gaz mierzy pracę potrzebną do wykonania transakcji. Cena efektywna to opłata podstawowa plus opłata priorytetowa (napiwek). Dla zakończonej transakcji odczytaj obie wartości w eksploratorze bloków. Przed wysłaniem skorzystaj z szacunku portfela.",
+			"Limit gazu to górna granica, dlatego wpisz faktycznie zużyty gaz. Nieudana transakcja także zużywa gaz. Sieci warstwy 2 mogą pobierać osobną opłatę za dane."
+		],
+		"profit": [
+			"Opłata za zakup powiększa koszt całkowity, a opłata za sprzedaż pomniejsza przychód. Jeśli giełda pobiera procent, pomnóż go przez wartość transakcji i wpisz wynik w USD.",
+			"Wynik nie obejmuje opłat za wypłatę, różnicy między ceną kupna i sprzedaży ani podatków. Dodaj znane koszty do opłat, aby zbliżyć się do rzeczywistego wyniku."
+		],
+		"dca": [
+			"Wpisz kwotę jednego zakupu i po jednej cenie w wierszu. Każda kwota jest dzielona przez swoją cenę, a uzyskane monety są sumowane. Koszt całkowity to kwota zakupu z opłatą pomnożona przez liczbę zakupów.",
+			"Średni koszt to koszt całkowity podzielony przez liczbę monet, a nie średnia cen. Stałe opłaty bardziej obciążają małe zakupy. Regularne zakupy nie chronią przed stratą, gdy cena spada."
+		],
+		"staking": [
+			"Wpisz stopę roczną przed prowizją oraz prowizję pobieraną przez walidatora lub usługę. Jeśli podana stopa już ją uwzględnia, ustaw prowizję na 0.",
+			"Stopa może zmienić się w trakcie okresu. Wynik nie obejmuje czasu oczekiwania na wypłatę, kar (slashing) ani procentu składanego. Wartość w USD zakłada stałą cenę monety."
+		],
+		"mining": [
+			"Wpisz oczekiwaną liczbę monet na dzień po odjęciu opłaty puli oraz moc, którą sprzęt pobiera z gniazdka. Koszt prądu jest liczony dla 24 godzin stałej pracy.",
+			"Trudność wydobycia i cena monety się zmieniają, więc wynik z jednego dnia nie pozwala przewidzieć całego miesiąca. Koszt sprzętu nie jest uwzględniony. Aby go doliczyć, dodaj dzienną część do innych kosztów."
+		]
+	},
+	"ar": {
+		"formula": "المعادلة",
+		"caution": "انتبه",
+		"btc-satoshi": [
+			"الساتوشي (sat) هو أصغر وحدة بيتكوين تُسجَّل على البلوكشين. تعرض المحافظ عادةً المدفوعات الصغيرة والرسوم بالساتوشي. اختر الوحدة المتوفرة لديك وأدخل الكمية لمعرفة ما يقابلها بالوحدة الأخرى.",
+			"تحقق من الوحدة قبل إرسال أي دفعة. الخلط بين BTC والساتوشي يغيّر المبلغ بمقدار 100 مليون ضعف. لا تُقبل أجزاء الساتوشي المستخدمة في بعض حسابات Lightning."
+		],
+		"eth-units": [
+			"يسجل إيثريوم الأرصدة بوحدة Wei، وهي أصغر وحدة من ETH. تُذكر أسعار الغاز عادةً بوحدة Gwei. استخدم المحوّل لمقارنة رصيد وسعر غاز وقيمة خام من عقد ذكي.",
+			"قد تستخدم الرموز الأخرى عددًا مختلفًا من المنازل العشرية. على سبيل المثال، يستخدم USDC على إيثريوم 6 منازل. تحقق من عدد منازل الرمز قبل تحويل قيمته الخام."
+		],
+		"bitcoin-fee": [
+			"تعتمد الرسوم على حجم المعاملة بالبايت الافتراضي (vB)، وليس على المبلغ المرسل. تعرض بعض المحافظ الحجم قبل الإرسال، ويعرضه مستكشف الكتل بعده. كلما زاد عدد المدخلات كبر حجم المعاملة.",
+			"يتغير معدل الرسوم حسب الطلب على مساحة الكتل. راجع المعدل الحالي قبل الإرسال مباشرة. إذا كان منخفضًا جدًا فقد تنتظر المعاملة وقتًا طويلًا."
+		],
+		"ethereum-gas": [
+			"يقيس الغاز مقدار العمل الذي تحتاجه المعاملة. السعر الفعلي هو الرسوم الأساسية مضافًا إليها رسوم الأولوية (الإكرامية). للمعاملة المكتملة، انسخ القيمتين من مستكشف الكتل. وقبل الإرسال، استخدم تقدير محفظتك.",
+			"حد الغاز هو سقف أعلى، لذلك أدخل كمية الغاز المستخدمة فعليًا. المعاملة الفاشلة تستهلك الغاز أيضًا. وقد تضيف شبكات الطبقة الثانية رسوم بيانات منفصلة."
+		],
+		"profit": [
+			"تُضاف رسوم الشراء إلى التكلفة الإجمالية، وتُخصم رسوم البيع من عائد البيع. إذا كانت المنصة تتقاضى نسبة مئوية، فاضربها في قيمة الصفقة وأدخل الناتج بالدولار.",
+			"لا يشمل الحساب رسوم السحب والفرق بين سعري الشراء والبيع والضرائب. أضف التكاليف التي تعرفها إلى الرسوم لتقترب من النتيجة الفعلية."
+		],
+		"dca": [
+			"أدخل مبلغ كل عملية شراء وسعرًا واحدًا في كل سطر. يُقسم كل مبلغ على سعره ثم تُجمع العملات الناتجة. التكلفة الإجمالية هي مبلغ الشراء مع رسومه مضروبًا في عدد عمليات الشراء.",
+			"متوسط التكلفة هو التكلفة الإجمالية مقسومة على عدد العملات، وليس متوسط الأسعار. يزداد أثر الرسوم الثابتة في المشتريات الصغيرة. الشراء الدوري لا يمنع الخسارة عند انخفاض السعر."
+		],
+		"staking": [
+			"أدخل المعدل السنوي قبل العمولة والعمولة التي يقتطعها المدقق أو الخدمة. إذا كان المعدل المعلن بعد خصم العمولة، فاجعل العمولة 0.",
+			"قد يتغير المعدل خلال المدة. لا يشمل الحساب فترات انتظار السحب وعقوبات الاقتطاع (slashing) والعائد المركب. تفترض القيمة بالدولار ثبات سعر العملة."
+		],
+		"mining": [
+			"أدخل عدد العملات المتوقع يوميًا بعد رسوم المجمّع والطاقة التي تسحبها المعدات من المقبس. تُحسب الكهرباء على أساس تشغيل ثابت لمدة 24 ساعة.",
+			"تتغير صعوبة التعدين وسعر العملة، لذلك لا تكفي نتيجة يوم واحد لتوقع شهر كامل. تكلفة المعدات غير مشمولة. لاحتسابها، أضف حصتها اليومية إلى التكاليف الأخرى."
+		]
+	}
+}

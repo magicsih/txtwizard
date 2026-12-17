@@ -1,0 +1,66 @@
+{
+	"en": {
+		"title": "Crypto Calculators and Address Checkers",
+		"description": "Check Bitcoin and Ethereum addresses, convert BTC, ETH and Gwei, estimate fees and returns, and learn about quantum security."
+	},
+	"ko": {
+		"title": "암호화폐 계산기와 주소 검사 도구",
+		"description": "비트코인과 이더리움 주소를 검사하고 BTC, ETH, Gwei를 변환하세요. 수수료와 손익을 계산하고 양자 보안도 알아볼 수 있습니다."
+	},
+	"ja": {
+		"title": "暗号資産の計算とアドレス検証ツール",
+		"description": "ビットコインとイーサリアムのアドレスを検証し、BTC、ETH、Gwei を換算できます。手数料や損益の計算、量子セキュリティの確認にも使えます。"
+	},
+	"zh": {
+		"title": "加密货币计算器与地址验证工具",
+		"description": "验证比特币和以太坊地址，换算 BTC、ETH 与 Gwei，估算手续费和收益，并了解量子安全。"
+	},
+	"es": {
+		"title": "Calculadoras de criptomonedas y validación de direcciones",
+		"description": "Valida direcciones de Bitcoin y Ethereum, convierte BTC, ETH y Gwei, estima comisiones y rendimientos e infórmate sobre la seguridad cuántica."
+	},
+	"fr": {
+		"title": "Calculatrices crypto et vérification d’adresses",
+		"description": "Vérifiez des adresses Bitcoin et Ethereum, convertissez BTC, ETH et Gwei, estimez frais et rendements et découvrez la sécurité quantique."
+	},
+	"pt": {
+		"title": "Calculadoras de criptomoedas e validação de endereços",
+		"description": "Valide endereços Bitcoin e Ethereum, converta BTC, ETH e Gwei, estime taxas e retornos e saiba mais sobre segurança quântica."
+	},
+	"ru": {
+		"title": "Криптовалютные калькуляторы и проверка адресов",
+		"description": "Проверяйте адреса Bitcoin и Ethereum, переводите BTC, ETH и Gwei, рассчитывайте комиссии и доходность и узнайте о квантовой безопасности."
+	},
+	"de": {
+		"title": "Krypto-Rechner und Adressprüfung",
+		"description": "Prüfen Sie Bitcoin- und Ethereum-Adressen, rechnen Sie BTC, ETH und Gwei um, schätzen Sie Gebühren und Erträge und lesen Sie mehr über Quantensicherheit."
+	},
+	"it": {
+		"title": "Calcolatori di criptovalute e verifica degli indirizzi",
+		"description": "Verifica indirizzi Bitcoin ed Ethereum, converti BTC, ETH e Gwei, stima commissioni e rendimenti e scopri la sicurezza quantistica."
+	},
+	"hi": {
+		"title": "क्रिप्टो कैलकुलेटर और पते की जाँच",
+		"description": "बिटकॉइन और एथेरियम पते जाँचें, BTC, ETH और Gwei बदलें, शुल्क और लाभ का अनुमान लगाएँ और क्वांटम सुरक्षा के बारे में जानें।"
+	},
+	"id": {
+		"title": "Kalkulator Kripto dan Validasi Alamat",
+		"description": "Validasi alamat Bitcoin dan Ethereum, konversi BTC, ETH, dan Gwei, perkirakan biaya dan hasil, serta pelajari keamanan kuantum."
+	},
+	"tr": {
+		"title": "Kripto Hesaplayıcıları ve Adres Doğrulama",
+		"description": "Bitcoin ve Ethereum adreslerini doğrulayın, BTC, ETH ve Gwei dönüştürün, ücretleri ve getirileri tahmin edin, kuantum güvenliğini öğrenin."
+	},
+	"vi": {
+		"title": "Công cụ tính tiền mã hóa và kiểm tra địa chỉ",
+		"description": "Kiểm tra địa chỉ Bitcoin và Ethereum, đổi BTC, ETH và Gwei, ước tính phí và lợi nhuận, đồng thời tìm hiểu về an toàn lượng tử."
+	},
+	"pl": {
+		"title": "Kalkulatory kryptowalut i sprawdzanie adresów",
+		"description": "Sprawdzaj adresy Bitcoin i Ethereum, przeliczaj BTC, ETH i Gwei, szacuj opłaty i zyski oraz dowiedz się więcej o bezpieczeństwie kwantowym."
+	},
+	"ar": {
+		"title": "حاسبات العملات المشفرة والتحقق من العناوين",
+		"description": "تحقق من عناوين بيتكوين وإيثريوم، وحوّل بين BTC وETH وGwei، وقدّر الرسوم والعوائد، وتعرّف على الأمان الكمي."
+	}
+}

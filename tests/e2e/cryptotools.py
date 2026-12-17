@@ -11,15 +11,18 @@ import cryptoaddress
 import cryptomath
 
 BASE = 'https://www.txtwizard.net'
-NAMES = json.loads((Path(__file__).resolve().parents[2] / 'src/lib/crypto/names.json').read_text())
+CRYPTO = Path(__file__).resolve().parents[2] / 'src/lib/crypto'
+NAMES = json.loads((CRYPTO / 'names.json').read_text(encoding='utf-8'))
+DIRECTORY = json.loads((CRYPTO / 'directory.json').read_text(encoding='utf-8'))
+MATH_GUIDES = json.loads((CRYPTO / 'math/guide.json').read_text(encoding='utf-8'))
 GUIDES = {'quantum-security-guide': 'bip', 'post-quantum-algorithms': 'kem'}
 SLUGS = sorted(set(cryptoaddress.CASES) | set(cryptomath.CASES) | set(GUIDES))
 BTC = 'https://blockstream.info/api/address/'
 ETH = 'https://ethereum-rpc.publicnode.com/'
 
 
-def path_for(lang, slug):
-    return ('' if lang == 'en' else '/' + lang) + '/crypto/' + slug
+def path_for(lang, slug=''):
+    return ('' if lang == 'en' else '/' + lang) + '/crypto' + ('/' + slug if slug else '')
 
 
 def check_document(html, lang, slug):
@@ -32,8 +35,16 @@ def check_document(html, lang, slug):
     expected = {code: BASE + path_for(code, slug) for code in NAMES}
     assert links == {**expected, 'x-default': expected['en']}, path
     heading = re.search('<h1[^>]*>(.*?)</h1>', html)
-    assert heading and NAMES[lang][slug] in unescape(heading[1]), path
+    name = NAMES[lang][slug] if slug else DIRECTORY[lang]['title']
+    assert heading and name in unescape(heading[1]), path
     assert re.search(r'<meta name="description" content="[^"]+"', html), path
+    if slug in cryptomath.CASES:
+        assert all(text in unescape(html) for text in MATH_GUIDES[lang][slug]), path
+    if not slug:
+        # The static page must link to the same language before any script runs.
+        entries = re.findall(r'<div class="entry[^>]*>.*?<bdi[^>]*>(.*?)</bdi>', html, re.S)
+        assert sorted(map(unescape, entries)) == sorted(NAMES[lang][s] for s in SLUGS), path
+        assert all(f'{path_for(lang, s).lstrip("/")}"' in html for s in SLUGS), path
 
 
 def all_editions(origin):
@@ -45,8 +56,30 @@ def all_editions(origin):
             check_document(response.read().decode(), lang, slug)
 
     with ThreadPoolExecutor(max_workers=3) as workers:
-        list(workers.map(visit, [(lang, slug) for lang in NAMES for slug in SLUGS]))
-    print('Verified 272 localized crypto pages', flush=True)
+        list(workers.map(visit, [(lang, slug) for lang in NAMES for slug in ['', *SLUGS]]))
+    print('Verified 288 localized crypto pages', flush=True)
+
+
+def directory(page, fits):
+    page.locator('main .trail a').click()
+    expect(page.locator('main h1')).to_contain_text(DIRECTORY['ko']['title'])
+    links = page.locator('main .entry a').evaluate_all('ls=>ls.map(a=>a.pathname)')
+    assert sorted(links) == [path_for('ko', slug) for slug in SLUGS]
+    fits(page)
+    page.locator('nav select').select_option('ar')
+    expect(page.locator('main h1')).to_contain_text(DIRECTORY['ar']['title'])
+    expect(page.locator('html')).to_have_attribute('dir', 'rtl')
+    fits(page)
+    page.locator(f'main a[href$="{path_for("ar", "profit")}"]').click()
+    expect(page.locator('main h1')).to_have_text(NAMES['ar']['profit'])
+    expect(page.locator('.math-guide li')).to_have_count(3)
+    expect(page.locator('.math-guide')).to_contain_text('201 USD = 100 × 2 + 1')
+    cryptomath.exercise(page, 'profit')
+    fits(page)
+    recent = page.evaluate("""() => {
+        try { return JSON.parse(localStorage.getItem('txtwizard.recent') || '[]') } catch { return [] }
+    }""")
+    assert '/crypto' not in recent
 
 
 def history(page):
@@ -174,3 +207,5 @@ def localized(page, open_page, fits):
     page.locator('.editions a[lang=en]').click()
     expect(page.locator('html')).to_have_attribute('dir', 'ltr')
     expect(page.locator('main h1')).to_have_text(NAMES['en']['post-quantum-algorithms'])
+    open_page(page, '/ko/crypto/staking')
+    directory(page, fits)

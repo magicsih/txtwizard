@@ -2,6 +2,7 @@
 	import { packs, type Language } from '$lib/i18n/ui';
 	import { copy } from './copy';
 	import { calculate, configs, display } from './math';
+	import Guide from './Guide.svelte';
 	export let slug: string;
 	export let lang: Language;
 	let values: string[] = [];
@@ -105,12 +106,8 @@
 		</div>
 	{/if}
 	<p class="note">{unitMode ? words.manual : words.estimate}</p>
-	{#if tool.rule}<bdi dir="ltr">{tool.rule}</bdi>{/if}
-	{#if tool.source}
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- fixed external reference pages -->
-		<a class="guide-link" href={tool.source} target="_blank" rel="noopener noreferrer">{ui.guide}</a
-		>{/if}
 </section>
+<Guide {slug} {lang} />
 
 <style>
 	form {
@@ -175,9 +172,5 @@
 		font-size: 0.94rem;
 		color: var(--fg-2);
 		margin: 1.2rem 0 0.65rem;
-	}
-	.guide-link {
-		display: inline-block;
-		margin-inline-start: 0.45rem;
 	}
 </style>

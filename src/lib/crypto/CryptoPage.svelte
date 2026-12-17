@@ -3,15 +3,14 @@
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { packs, type Language } from '../i18n/ui';
 	import '../tools/tool.css';
+	import { localePath } from '../tools/language';
 	import { groups, sectionOf, type Slug, cryptoTool } from './catalog';
-	import { addressDescription } from './address/copy';
-	import { mathDescription } from './math/copy';
+	import { describe } from './describe';
 	import Address from './address/Address.svelte';
 	import Calculator from './math/Calculator.svelte';
 	import Learn from './Learn.svelte';
 	import History from './History.svelte';
 	import Related from './Related.svelte';
-	import lessons from './lessons.json';
 	export let slug: Slug;
 	export let lang: Language;
 	$: tool = cryptoTool(slug, lang);
@@ -19,20 +18,16 @@
 	$: math = section === 'fees' || section === 'scenarios';
 	$: guide = slug === 'quantum-security-guide';
 	$: educational = guide || slug === 'post-quantum-algorithms';
-	$: description = educational
-		? lessons[lang][guide ? 'intro' : 'comparison']
-		: math
-			? mathDescription(slug, lang)
-			: addressDescription(slug, lang);
+	$: description = describe(slug, lang);
 	$: related = groups[section].filter((t) => t !== slug);
 </script>
 
 <SeoHead title={tool.title + ' | TxtWizard'} {description} path={tool.href} />
 <main class="workspace" {lang}>
 	<div class="trail">
-		<a href={resolve('/[category]', { category: 'crypto' })}>{packs[lang].crypto}</a><span
-			aria-hidden="true">{lang === 'ar' ? '‹' : '›'}</span
-		>{tool.description}
+		<a href={resolve(localePath(lang, '/crypto') as import('$app/types').Pathname, {})}
+			>{packs[lang].crypto}</a
+		><span aria-hidden="true">{lang === 'ar' ? '‹' : '›'}</span>{tool.description}
 	</div>
 	<h1>{tool.title}</h1>
 	<p>{description}</p>

@@ -11,6 +11,7 @@
 	import { resolve } from '$app/paths';
 	import { categories, fromPaths, popular, tools } from '$lib/tools/directory';
 	import { recent } from '$lib/tools/library';
+	import { categoryPath } from '$lib/tools/language';
 	import Search from '$lib/components/directory/Search.svelte';
 	import Icon from '$lib/components/directory/Icon.svelte';
 	import ToolList from '$lib/components/directory/ToolList.svelte';
@@ -73,7 +74,10 @@
 		<h2>{$ui.explore}</h2>
 		<div class="tiles">
 			{#each categories as c (c.id)}
-				<a class="tile" href={resolve('/[category]', { category: c.id })}>
+				<a
+					class="tile"
+					href={resolve(categoryPath(c.id, $active) as import('$app/types').Pathname, {})}
+				>
 					<div class="row">
 						<span><Icon name={c.id} size={25} /></span><strong>{categoryName($ui, c.id)}</strong
 						><small>{c.groups.flatMap((g) => g.tools).length}</small><Icon name="arrow" size={18} />

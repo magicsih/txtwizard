@@ -2,7 +2,7 @@ import type { Language } from '$lib/i18n/ui';
 import type { Labels } from './copy';
 
 type Field = [label: keyof Labels, unit?: string | string[]];
-type Tool = { fields: Field[]; example: string[]; rule: string; source: string };
+type Tool = { fields: Field[]; example: string[]; source: string };
 type Row = { label: keyof Labels; value: string; unit: string };
 const usd: Field = ['price', 'USD'];
 const bitcoin = 'https://developer.bitcoin.org/glossary.html';
@@ -11,50 +11,42 @@ export const configs: Record<string, Tool> = {
 	'btc-satoshi': {
 		fields: [['amount'], ['unit', ['BTC', 'sat']]],
 		example: ['0.00000001', 'BTC'],
-		rule: '1 BTC = 100 000 000 sat',
 		source: bitcoin
 	},
 	'eth-units': {
 		fields: [['amount'], ['unit', ['ETH', 'Gwei', 'Wei']]],
 		example: ['1.000000000000000001', 'ETH'],
-		rule: '1 ETH = 10⁹ Gwei = 10¹⁸ Wei',
 		source: ethereum
 	},
 	'bitcoin-fee': {
 		fields: [['vsize', 'vB'], ['rate', 'sat/vB'], usd],
 		example: ['141', '3.5', '70000'],
-		rule: '⌈vB × sat/vB⌉ = sat',
 		source: 'https://doxygen.bitcoincore.org/class_c_fee_rate.html'
 	},
 	'ethereum-gas': {
 		fields: [['gas'], ['gasPrice', 'Gwei'], usd],
 		example: ['21000', '12.5', '2000'],
-		rule: 'gas × Gwei/gas ÷ 10⁹ = ETH',
 		source: 'https://ethereum.org/developers/docs/gas/'
 	},
 	profit: {
 		fields: [['amount'], ['buy', 'USD'], ['sell', 'USD'], ['buyFee', 'USD'], ['sellFee', 'USD']],
 		example: ['2', '100', '125', '1', '1'],
-		rule: '',
 		source: ''
 	},
 	dca: {
 		fields: [['each', 'USD'], ['prices', 'USD'], usd, ['perFee', 'USD']],
 		example: ['100', '50\n100\n80', '80', '1'],
-		rule: '',
 		source:
 			'https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging'
 	},
 	staking: {
 		fields: [['amount'], ['annual', '%'], ['days'], ['cut', '%'], usd],
 		example: ['10', '5', '365', '10', '2000'],
-		rule: '',
 		source: 'https://ethereum.org/staking/'
 	},
 	mining: {
 		fields: [['daily'], usd, ['power', 'W'], ['kwh', 'USD/kWh'], ['fixed', 'USD']],
 		example: ['0.0002', '70000', '1200', '0.15', '1'],
-		rule: 'W × 24 ÷ 1 000 = kWh',
 		source: ''
 	}
 };
