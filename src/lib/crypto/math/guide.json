@@ -12,10 +12,10 @@
 		],
 		"bitcoin-fee": [
 			"The fee depends on the transaction size in virtual bytes (vB), not on the amount you send. Some wallets show the size before sending, and a block explorer shows it afterwards. More inputs make a transaction larger.",
-			"Fee rates change with demand for block space. Check the current rate just before sending. If the rate is too low, the transaction can wait for a long time."
+			"Fee rates change with demand for block space. Check the current rate just before sending. If the rate is too low, the transaction can wait for a long time. The symbols ⌈ ⌉ mean rounding up to a whole satoshi."
 		],
 		"ethereum-gas": [
-			"Gas measures the work a transaction needs. The effective price is the base fee plus the priority fee (tip). For a completed transaction, copy both values from a block explorer. Before sending, use your wallet’s estimate.",
+			"Gas measures the work a transaction needs. The effective price is the base fee plus the priority fee (tip). For a completed transaction, copy the gas used and the effective gas price from a block explorer. Before sending, use your wallet’s estimate.",
 			"The gas limit is a ceiling, so enter the gas actually used. A failed transaction still costs gas. Layer 2 networks may add a separate data fee."
 		],
 		"profit": [
@@ -47,11 +47,11 @@
 			"다른 토큰은 소수 자릿수가 다를 수 있습니다. 예를 들어 이더리움의 USDC는 6자리를 씁니다. 토큰의 원래 값을 환산하기 전에 자릿수를 확인하세요."
 		],
 		"bitcoin-fee": [
-			"수수료는 보내는 금액이 아니라 가상 바이트(vB)로 나타낸 거래 크기에 따라 정해집니다. 일부 지갑은 보내기 전에 크기를 보여 주고, 보낸 뒤에는 블록 탐색기에서 확인할 수 있습니다. 입력이 많을수록 거래가 커집니다.",
-			"수수료율은 블록 공간의 수요에 따라 바뀝니다. 보내기 직전에 현재 수수료율을 확인하세요. 너무 낮게 정하면 거래가 오래 대기할 수 있습니다."
+			"수수료는 보내는 금액이 아니라 가상 바이트(vB)로 나타낸 거래 크기에 따라 정해집니다. 일부 지갑은 보내기 전에 크기를 보여 주고, 보낸 뒤에는 블록 탐색기에서 확인할 수 있습니다. 거래에 들어가는 입력, 즉 이전에 받은 코인 조각이 많을수록 거래가 커집니다.",
+			"수수료율은 블록 공간의 수요에 따라 바뀝니다. 보내기 직전에 현재 수수료율을 확인하세요. 너무 낮게 정하면 거래가 오래 대기할 수 있습니다. 계산식의 ⌈ ⌉는 1사토시 미만을 올림한다는 뜻입니다."
 		],
 		"ethereum-gas": [
-			"가스는 거래를 처리하는 데 필요한 작업량입니다. 실제 가격은 기본 수수료에 우선 수수료(팁)를 더한 값입니다. 끝난 거래는 블록 탐색기에서 두 값을 확인하고, 보내기 전이라면 지갑의 예상값을 입력하세요.",
+			"가스는 거래를 처리하는 데 필요한 작업량입니다. 실제 가격은 기본 수수료에 우선 수수료(팁)를 더한 값입니다. 끝난 거래라면 블록 탐색기에서 사용한 가스량과 가스당 실제 가격을 확인하고, 보내기 전이라면 지갑의 예상값을 입력하세요.",
 			"가스 한도는 최대치이므로 실제로 사용한 가스량을 입력하세요. 실패한 거래에도 가스비가 듭니다. 레이어 2 네트워크에서는 데이터 수수료가 따로 붙을 수 있습니다."
 		],
 		"profit": [
@@ -84,15 +84,15 @@
 		],
 		"bitcoin-fee": [
 			"手数料は送る金額ではなく、仮想バイト（vB）で表した取引サイズで決まります。送金前にサイズを表示するウォレットもあり、送金後はブロックエクスプローラーで確認できます。入力の数が多いほど取引は大きくなります。",
-			"手数料率はブロック容量の需要によって変わります。送金の直前に現在の料率を確認してください。低すぎると、取引が長い間待たされることがあります。"
+			"手数料率はブロック容量の需要によって変わります。送金の直前に現在の料率を確認してください。低すぎると、取引が長い間待たされることがあります。計算式の ⌈ ⌉ は、1サトシ未満を切り上げることを表します。"
 		],
 		"ethereum-gas": [
-			"ガスは取引の処理に必要な作業量を表します。実効単価は基本手数料に優先手数料（チップ）を加えた値です。完了した取引はブロックエクスプローラーで両方の値を確認し、送信前ならウォレットの見積もりを使ってください。",
+			"ガスは取引の処理に必要な作業量を表します。実効単価は基本手数料に優先手数料（チップ）を加えた値です。完了した取引はブロックエクスプローラーでガス使用量と実効ガス単価を確認し、送信前ならウォレットの見積もりを使ってください。",
 			"ガスリミットは上限なので、実際に使われたガス量を入力してください。失敗した取引にもガス代がかかります。レイヤー2では、データ手数料が別にかかることがあります。"
 		],
 		"profit": [
 			"購入手数料は総費用に加え、売却手数料は売却額から差し引きます。取引所の手数料が割合で決まる場合は、取引額に割合を掛けて米ドルで入力してください。",
-			"出金手数料、売値と買値の差、税金は含みません。わかっている費用を手数料に加えると、実際の損益に近づきます。"
+			"出金手数料、スプレッド（買値と売値の差）、税金は含みません。わかっている費用を手数料に加えると、実際の損益に近づきます。"
 		],
 		"dca": [
 			"毎回の購入額と、各回の価格を1行に1つずつ入力してください。購入額をそのときの価格で割り、得られた数量を合計します。総費用は、毎回の購入額と手数料の合計に購入回数を掛けた値です。",
@@ -120,10 +120,10 @@
 		],
 		"bitcoin-fee": [
 			"手续费取决于以虚拟字节（vB）计算的交易大小，与转账金额无关。部分钱包会在发送前显示大小，发送后可在区块浏览器中查看。交易的输入越多，体积越大。",
-			"费率随区块空间的需求变化。请在发送前查看当前费率。费率过低时，交易可能要等待很长时间。"
+			"费率随区块空间的需求变化。请在发送前查看当前费率。费率过低时，交易可能要等待很长时间。公式中的 ⌈ ⌉ 表示不足 1 聪时向上取整。"
 		],
 		"ethereum-gas": [
-			"Gas（燃料）表示处理交易所需的工作量。实际单价等于基础费用加优先费用（小费）。已完成的交易可在区块浏览器中查到这两个数值，尚未发送的交易请使用钱包的估算值。",
+			"Gas（燃料）表示处理交易所需的工作量。实际单价等于基础费用加优先费用（小费）。已完成的交易可在区块浏览器中查到已用燃料量和实际燃料单价，尚未发送的交易请使用钱包的估算值。",
 			"Gas 上限只是最高值，请输入实际使用的数量。失败的交易同样会消耗 Gas。二层网络可能另外收取数据费用。"
 		],
 		"profit": [
@@ -152,19 +152,19 @@
 		],
 		"eth-units": [
 			"Ethereum registra los saldos en Wei, la unidad más pequeña de ETH. Los precios del gas suelen indicarse en Gwei. Usa el conversor para comparar un saldo, un precio del gas y un valor sin convertir de un contrato.",
-			"Otros tokens pueden usar un número distinto de decimales. Por ejemplo, USDC en Ethereum usa 6. Consulta los decimales del token antes de convertir su valor original."
+			"Otros tokens pueden usar un número distinto de decimales. Por ejemplo, USDC en Ethereum usa 6. Consulta los decimales del token antes de convertir su valor sin convertir."
 		],
 		"bitcoin-fee": [
 			"La comisión depende del tamaño de la transacción en bytes virtuales (vB), no del importe que envías. Algunos monederos muestran el tamaño antes del envío y un explorador de bloques lo muestra después. Cuantas más entradas hay, mayor es la transacción.",
-			"Las tarifas cambian con la demanda de espacio en los bloques. Consulta la tarifa actual justo antes de enviar. Si es demasiado baja, la transacción puede esperar mucho tiempo."
+			"Las tarifas cambian con la demanda de espacio en los bloques. Consulta la tarifa actual justo antes de enviar. Si es demasiado baja, la transacción puede esperar mucho tiempo. Los símbolos ⌈ ⌉ indican que se redondea hacia arriba al satoshi entero."
 		],
 		"ethereum-gas": [
-			"El gas mide el trabajo que requiere una transacción. El precio efectivo es la tarifa base más la tarifa de prioridad (propina). Si la transacción ya terminó, copia ambos valores de un explorador de bloques. Antes de enviarla, usa la estimación de tu monedero.",
+			"El gas mide el trabajo que requiere una transacción. El precio efectivo es la tarifa base más la tarifa de prioridad (propina). Si la transacción ya terminó, copia el gas usado y el precio efectivo del gas de un explorador de bloques. Antes de enviarla, usa la estimación de tu monedero.",
 			"El límite de gas es un máximo, así que introduce el gas realmente usado. Una transacción fallida también consume gas. Las redes de capa 2 pueden cobrar aparte una tarifa de datos."
 		],
 		"profit": [
 			"La comisión de compra se suma al coste total y la de venta se resta de lo que recibes. Si tu plataforma cobra un porcentaje, multiplícalo por el valor de la operación e introduce el resultado en USD.",
-			"No se incluyen las comisiones de retirada, la diferencia entre precio de compra y de venta ni los impuestos. Suma a las comisiones los gastos que conozcas para acercarte al resultado real."
+			"No se incluyen las comisiones de retirada, el diferencial entre oferta y demanda (spread) ni los impuestos. Suma a las comisiones los gastos que conozcas para acercarte al resultado real."
 		],
 		"dca": [
 			"Introduce el importe de cada compra y un precio por línea. Cada importe se divide entre su precio y se suman las monedas obtenidas. El coste total es el importe de la compra más la comisión, multiplicado por el número de compras.",
@@ -192,15 +192,15 @@
 		],
 		"bitcoin-fee": [
 			"Les frais dépendent de la taille de la transaction en octets virtuels (vB), et non du montant envoyé. Certains portefeuilles affichent cette taille avant l’envoi. Un explorateur de blocs l’indique ensuite. Plus il y a d’entrées, plus la transaction est volumineuse.",
-			"Les tarifs varient selon la demande d’espace dans les blocs. Consultez le tarif actuel juste avant l’envoi. S’il est trop bas, la transaction peut rester longtemps en attente."
+			"Les tarifs varient selon la demande d’espace dans les blocs. Consultez le tarif actuel juste avant l’envoi. S’il est trop bas, la transaction peut rester longtemps en attente. Les symboles ⌈ ⌉ indiquent un arrondi au satoshi supérieur."
 		],
 		"ethereum-gas": [
-			"Le gaz mesure le travail nécessaire à une transaction. Le prix effectif correspond aux frais de base plus les frais de priorité (pourboire). Pour une transaction terminée, relevez les deux valeurs dans un explorateur de blocs. Avant l’envoi, utilisez l’estimation de votre portefeuille.",
+			"Le gaz mesure le travail nécessaire à une transaction. Le prix effectif correspond aux frais de base plus les frais de priorité (pourboire). Pour une transaction terminée, relevez le gaz consommé et le prix effectif du gaz dans un explorateur de blocs. Avant l’envoi, utilisez l’estimation de votre portefeuille.",
 			"La limite de gaz est un plafond : saisissez le gaz réellement consommé. Une transaction échouée coûte aussi du gaz. Les réseaux de couche 2 peuvent ajouter des frais de données."
 		],
 		"profit": [
 			"Les frais d’achat s’ajoutent au coût total et les frais de vente sont déduits du produit de la vente. Si votre plateforme prélève un pourcentage, multipliez-le par la valeur de l’opération et saisissez le résultat en USD.",
-			"Les frais de retrait, l’écart entre prix d’achat et de vente et les impôts ne sont pas inclus. Ajoutez aux frais les coûts que vous connaissez pour vous rapprocher du résultat réel."
+			"Les frais de retrait, l’écart entre cours acheteur et vendeur (spread) et les impôts ne sont pas inclus. Ajoutez aux frais les coûts que vous connaissez pour vous rapprocher du résultat réel."
 		],
 		"dca": [
 			"Saisissez le montant de chaque achat et un prix par ligne. Chaque montant est divisé par son prix, puis les jetons obtenus sont additionnés. Le coût total est le montant d’un achat plus ses frais, multiplié par le nombre d’achats.",
@@ -228,22 +228,22 @@
 		],
 		"bitcoin-fee": [
 			"A taxa depende do tamanho da transação em bytes virtuais (vB), não do valor enviado. Algumas carteiras mostram o tamanho antes do envio, e um explorador de blocos mostra depois. Quanto mais entradas, maior a transação.",
-			"As taxas variam com a demanda por espaço nos blocos. Consulte a taxa atual pouco antes de enviar. Se ela for muito baixa, a transação pode esperar por muito tempo."
+			"A taxa por vB varia com a demanda por espaço nos blocos. Consulte o valor atual pouco antes de enviar. Se ele for muito baixo, a transação pode esperar por muito tempo. Os símbolos ⌈ ⌉ indicam arredondamento para cima até o satoshi inteiro."
 		],
 		"ethereum-gas": [
-			"O gás mede o trabalho exigido por uma transação. O preço efetivo é a taxa base mais a taxa de prioridade (gorjeta). Se a transação já terminou, copie os dois valores de um explorador de blocos. Antes de enviar, use a estimativa da sua carteira.",
+			"O gás mede o trabalho exigido por uma transação. O preço efetivo é a taxa base mais a taxa de prioridade (gorjeta). Se a transação já terminou, copie o gás usado e o preço efetivo do gás de um explorador de blocos. Antes de enviar, use a estimativa da sua carteira.",
 			"O limite de gás é um teto, por isso informe o gás realmente usado. Uma transação que falha também consome gás. Redes de camada 2 podem cobrar uma taxa de dados à parte."
 		],
 		"profit": [
 			"A taxa de compra entra no custo total, e a taxa de venda é descontada do valor recebido. Se a corretora cobra um percentual, multiplique-o pelo valor da operação e informe o resultado em USD.",
-			"Taxas de saque, diferença entre preços de compra e venda e impostos não estão incluídos. Some às taxas os custos que você conhece para se aproximar do resultado real."
+			"Taxas de saque, spread entre ofertas de compra e venda e impostos não estão incluídos. Some às taxas os custos que você conhece para se aproximar do resultado real."
 		],
 		"dca": [
 			"Informe o valor de cada compra e um preço por linha. Cada valor é dividido pelo respectivo preço e as moedas obtidas são somadas. O custo total é o valor da compra mais a taxa, multiplicado pelo número de compras.",
 			"O custo médio é o custo total dividido pelas moedas, não a média dos preços. Taxas fixas pesam mais em compras pequenas. Comprar em intervalos regulares não evita perdas quando o preço cai."
 		],
 		"staking": [
-			"Informe a taxa anual antes da comissão e a comissão cobrada pelo validador ou serviço. Se a taxa anunciada já desconta a comissão, use 0.",
+			"Informe a taxa anual antes da comissão e a comissão cobrada pelo validador ou serviço. Se a taxa anunciada já desconta a comissão, defina a comissão como 0.",
 			"A taxa pode mudar durante o período. Prazos de retirada, penalidades (slashing) e juros compostos não estão incluídos. O valor em USD supõe que o preço da moeda não muda."
 		],
 		"mining": [
@@ -260,26 +260,26 @@
 		],
 		"eth-units": [
 			"Ethereum хранит балансы в Wei, наименьшей единице ETH. Цену газа обычно указывают в Gwei. Конвертер помогает сопоставить баланс, цену газа и исходное значение из контракта.",
-			"У других токенов может быть другое число десятичных знаков. Например, USDC в сети Ethereum использует 6. Проверьте это число, прежде чем переводить исходное значение токена."
+			"У других токенов может быть другое число десятичных знаков. Например, USDC в сети Ethereum использует 6. Проверьте это число, прежде чем пересчитывать исходное значение токена."
 		],
 		"bitcoin-fee": [
 			"Комиссия зависит от размера транзакции в виртуальных байтах (vB), а не от суммы перевода. Некоторые кошельки показывают размер до отправки, а после неё его можно найти в обозревателе блоков. Чем больше входов, тем больше транзакция.",
-			"Ставка меняется вместе со спросом на место в блоках. Проверьте текущую ставку прямо перед отправкой. При слишком низкой ставке транзакция может долго ждать подтверждения."
+			"Ставка меняется вместе со спросом на место в блоках. Проверьте текущую ставку прямо перед отправкой. При слишком низкой ставке транзакция может долго ждать подтверждения. Знаки ⌈ ⌉ означают округление вверх до целого сатоши."
 		],
 		"ethereum-gas": [
-			"Газ измеряет объём работы, нужный для транзакции. Фактическая цена складывается из базовой и приоритетной комиссии (чаевых). Для завершённой транзакции возьмите оба значения из обозревателя блоков, а до отправки используйте оценку кошелька.",
+			"Газ измеряет объём работы, нужный для транзакции. Фактическая цена складывается из базовой и приоритетной комиссии (чаевых). Для завершённой транзакции возьмите использованный газ и фактическую цену газа из обозревателя блоков, а до отправки используйте оценку кошелька.",
 			"Лимит газа — это верхняя граница, поэтому вводите фактически использованный газ. За неудавшуюся транзакцию газ тоже списывается. Сети второго уровня могут отдельно брать плату за данные."
 		],
 		"profit": [
 			"Комиссия за покупку входит в общие затраты, а комиссия за продажу вычитается из выручки. Если биржа берёт процент, умножьте его на сумму сделки и введите результат в USD.",
-			"Комиссии за вывод, разница между ценами покупки и продажи и налоги не учитываются. Добавьте известные расходы к комиссиям, чтобы приблизиться к реальному результату."
+			"Комиссии за вывод, спред и налоги не учитываются. Добавьте известные расходы к комиссиям, чтобы приблизиться к реальному результату."
 		],
 		"dca": [
 			"Введите сумму одной покупки и цены, по одной в строке. Каждая сумма делится на свою цену, а полученные монеты складываются. Общие затраты равны сумме покупки вместе с комиссией, умноженной на число покупок.",
 			"Средняя стоимость — это общие затраты, делённые на количество монет, а не среднее значение цен. Фиксированная комиссия сильнее влияет на небольшие покупки. Регулярные покупки не защищают от убытков при падении цены."
 		],
 		"staking": [
-			"Введите годовую ставку до вычета комиссии и комиссию, которую удерживает валидатор или сервис. Если в объявленной ставке комиссия уже учтена, укажите 0.",
+			"Введите годовую ставку до вычета комиссии и комиссию, которую удерживает валидатор или сервис. Если в объявленной ставке комиссия уже учтена, укажите комиссию 0.",
 			"Ставка может измениться в течение срока. Время ожидания вывода, штрафы (слэшинг) и сложный процент не учитываются. Стоимость в USD рассчитана при неизменной цене монеты."
 		],
 		"mining": [
@@ -300,27 +300,27 @@
 		],
 		"bitcoin-fee": [
 			"Die Gebühr hängt von der Transaktionsgröße in virtuellen Bytes (vB) ab, nicht vom gesendeten Betrag. Manche Wallets zeigen die Größe vor dem Senden an, danach steht sie in einem Block-Explorer. Je mehr Eingänge eine Transaktion hat, desto größer ist sie.",
-			"Gebührensätze ändern sich mit der Nachfrage nach Platz in den Blöcken. Prüfen Sie den aktuellen Satz kurz vor dem Senden. Ist er zu niedrig, kann die Transaktion lange warten."
+			"Gebührensätze ändern sich mit der Nachfrage nach Platz in den Blöcken. Prüfen Sie den aktuellen Satz kurz vor dem Senden. Ist er zu niedrig, kann die Transaktion lange warten. Die Zeichen ⌈ ⌉ bedeuten, dass auf ganze Satoshi aufgerundet wird."
 		],
 		"ethereum-gas": [
-			"Gas misst den Aufwand einer Transaktion. Der effektive Preis besteht aus Grundgebühr und Prioritätsgebühr (Trinkgeld). Bei einer abgeschlossenen Transaktion finden Sie beide Werte in einem Block-Explorer. Vor dem Senden verwenden Sie die Schätzung Ihrer Wallet.",
+			"Gas misst den Aufwand einer Transaktion. Der effektive Preis besteht aus Grundgebühr und Prioritätsgebühr (Trinkgeld). Bei einer abgeschlossenen Transaktion finden Sie das verbrauchte Gas und den effektiven Gaspreis in einem Block-Explorer. Vor dem Senden verwenden Sie die Schätzung Ihrer Wallet.",
 			"Das Gaslimit ist eine Obergrenze. Geben Sie deshalb das tatsächlich verbrauchte Gas ein. Auch eine fehlgeschlagene Transaktion kostet Gas. Layer-2-Netzwerke können zusätzlich eine Datengebühr berechnen."
 		],
 		"profit": [
 			"Die Kaufgebühr zählt zu den Gesamtkosten, die Verkaufsgebühr wird vom Erlös abgezogen. Wenn Ihre Börse einen Prozentsatz berechnet, multiplizieren Sie ihn mit dem Handelswert und geben das Ergebnis in USD ein.",
-			"Auszahlungsgebühren, die Spanne zwischen Kauf- und Verkaufskurs und Steuern sind nicht enthalten. Rechnen Sie bekannte Kosten zu den Gebühren hinzu, um dem tatsächlichen Ergebnis näher zu kommen."
+			"Auszahlungsgebühren, der Spread (Geld-Brief-Spanne) und Steuern sind nicht enthalten. Rechnen Sie bekannte Kosten zu den Gebühren hinzu, um dem tatsächlichen Ergebnis näher zu kommen."
 		],
 		"dca": [
 			"Geben Sie den Betrag pro Kauf und einen Preis pro Zeile ein. Jeder Betrag wird durch seinen Preis geteilt, danach werden die Coins addiert. Die Gesamtkosten sind Kaufbetrag plus Gebühr, multipliziert mit der Anzahl der Käufe.",
 			"Die Durchschnittskosten sind die Gesamtkosten geteilt durch die Coins, nicht der Mittelwert der Preise. Feste Gebühren fallen bei kleinen Käufen stärker ins Gewicht. Regelmäßige Käufe verhindern keine Verluste, wenn der Kurs fällt."
 		],
 		"staking": [
-			"Geben Sie den Jahreszins vor Provision und die Provision Ihres Validators oder Dienstes ein. Ist die Provision im angegebenen Zins bereits abgezogen, tragen Sie 0 ein.",
+			"Geben Sie den Jahreszins vor Provision und die Provision Ihres Validators oder Dienstes ein. Ist die Provision im angegebenen Zins bereits abgezogen, tragen Sie bei der Provision 0 ein.",
 			"Der Zins kann sich während der Laufzeit ändern. Wartezeiten bei der Auszahlung, Strafen (Slashing) und Zinseszins sind nicht enthalten. Der Wert in USD setzt einen unveränderten Coin-Preis voraus."
 		],
 		"mining": [
 			"Geben Sie die erwarteten Coins pro Tag nach Abzug der Pool-Gebühr und die Leistung ein, die Ihre Geräte an der Steckdose aufnehmen. Der Strom wird für 24 Stunden Dauerbetrieb berechnet.",
-			"Mining-Schwierigkeit und Coin-Preis ändern sich. Das Ergebnis eines Tages sagt deshalb nichts über einen ganzen Monat aus. Anschaffungskosten sind nicht enthalten. Um sie zu berücksichtigen, addieren Sie den Tagesanteil zu den sonstigen Kosten."
+			"Mining-Schwierigkeit und Coin-Preis ändern sich. Das Ergebnis eines Tages sagt deshalb nichts über einen ganzen Monat aus. Die Anschaffungskosten der Geräte sind nicht enthalten. Um sie zu berücksichtigen, addieren Sie den Tagesanteil zu den sonstigen Kosten."
 		]
 	},
 	"it": {
@@ -336,15 +336,15 @@
 		],
 		"bitcoin-fee": [
 			"La commissione dipende dalla dimensione della transazione in byte virtuali (vB), non dall’importo inviato. Alcuni wallet mostrano la dimensione prima dell’invio, mentre un block explorer la mostra dopo. Più input ci sono, più la transazione è grande.",
-			"Le tariffe cambiano con la domanda di spazio nei blocchi. Controlla la tariffa attuale poco prima dell’invio. Se è troppo bassa, la transazione può restare a lungo in attesa."
+			"Le tariffe cambiano con la domanda di spazio nei blocchi. Controlla la tariffa attuale poco prima dell’invio. Se è troppo bassa, la transazione può restare a lungo in attesa. I simboli ⌈ ⌉ indicano l’arrotondamento per eccesso al satoshi intero."
 		],
 		"ethereum-gas": [
-			"Il gas misura il lavoro richiesto da una transazione. Il prezzo effettivo è la commissione di base più quella di priorità (mancia). Per una transazione conclusa, copia i due valori da un block explorer. Prima dell’invio, usa la stima del tuo wallet.",
+			"Il gas misura il lavoro richiesto da una transazione. Il prezzo effettivo è la commissione di base più quella di priorità (mancia). Per una transazione conclusa, copia il gas usato e il prezzo effettivo del gas da un block explorer. Prima dell’invio, usa la stima del tuo wallet.",
 			"Il limite di gas è un massimo, quindi inserisci il gas realmente usato. Anche una transazione fallita consuma gas. Le reti di livello 2 possono applicare a parte una commissione per i dati."
 		],
 		"profit": [
 			"La commissione di acquisto si aggiunge al costo totale, mentre quella di vendita si sottrae dal ricavo. Se la piattaforma applica una percentuale, moltiplicala per il valore dell’operazione e inserisci il risultato in USD.",
-			"Non sono inclusi commissioni di prelievo, differenza tra prezzo di acquisto e di vendita e imposte. Aggiungi alle commissioni i costi che conosci per avvicinarti al risultato reale."
+			"Non sono inclusi commissioni di prelievo, spread denaro-lettera e imposte. Aggiungi alle commissioni i costi che conosci per avvicinarti al risultato reale."
 		],
 		"dca": [
 			"Inserisci l’importo di ogni acquisto e un prezzo per riga. Ogni importo viene diviso per il suo prezzo e le monete ottenute vengono sommate. Il costo totale è l’importo dell’acquisto più la commissione, moltiplicato per il numero di acquisti.",
@@ -364,7 +364,7 @@
 		"caution": "ध्यान रखें",
 		"btc-satoshi": [
 			"सातोशी (sat) ब्लॉकचेन पर दर्ज होने वाली बिटकॉइन की सबसे छोटी इकाई है। वॉलेट अक्सर छोटे भुगतान और शुल्क सातोशी में दिखाते हैं। जो इकाई आपके पास है उसे चुनें और मात्रा लिखें। दूसरी इकाई में मान दिख जाएगा।",
-			"भुगतान भेजने से पहले इकाई जाँच लें। BTC और सातोशी में गड़बड़ी होने पर राशि 10 करोड़ गुना बदल जाती है। कुछ Lightning गणनाओं में इस्तेमाल होने वाले सातोशी के अंश यहाँ स्वीकार नहीं किए जाते।"
+			"भुगतान भेजने से पहले इकाई जाँच लें। BTC और सातोशी को एक-दूसरे की जगह समझ लेने पर राशि 10 करोड़ गुना बदल जाती है। कुछ Lightning गणनाओं में इस्तेमाल होने वाले सातोशी के अंश यहाँ स्वीकार नहीं किए जाते।"
 		],
 		"eth-units": [
 			"एथेरियम शेष राशि को ETH की सबसे छोटी इकाई Wei में दर्ज करता है। गैस की कीमत आम तौर पर Gwei में बताई जाती है। शेष राशि, गैस की कीमत और कॉन्ट्रैक्ट के मूल मान की तुलना करने के लिए इस कन्वर्टर का उपयोग करें।",
@@ -372,15 +372,15 @@
 		],
 		"bitcoin-fee": [
 			"शुल्क भेजी गई राशि पर नहीं, बल्कि वर्चुअल बाइट (vB) में लेनदेन के आकार पर निर्भर करता है। कुछ वॉलेट भेजने से पहले आकार दिखाते हैं और बाद में इसे ब्लॉक एक्सप्लोरर में देखा जा सकता है। इनपुट जितने ज़्यादा होंगे, लेनदेन उतना बड़ा होगा।",
-			"ब्लॉक में जगह की माँग के साथ शुल्क दर बदलती है। भेजने से ठीक पहले मौजूदा दर देख लें। दर बहुत कम होने पर लेनदेन को लंबा इंतज़ार करना पड़ सकता है।"
+			"ब्लॉक में जगह की माँग के साथ शुल्क दर बदलती है। भेजने से ठीक पहले मौजूदा दर देख लें। दर बहुत कम होने पर लेनदेन को लंबा इंतज़ार करना पड़ सकता है। सूत्र में ⌈ ⌉ का मतलब है कि नतीजा अगले पूरे सातोशी तक बढ़ाकर लिया जाता है।"
 		],
 		"ethereum-gas": [
-			"गैस बताती है कि लेनदेन के लिए कितना काम चाहिए। प्रभावी कीमत मूल शुल्क और प्राथमिकता शुल्क (टिप) का जोड़ है। पूरे हो चुके लेनदेन के दोनों मान ब्लॉक एक्सप्लोरर से लें। भेजने से पहले वॉलेट का अनुमान इस्तेमाल करें।",
+			"गैस बताती है कि लेनदेन के लिए कितना काम चाहिए। प्रभावी कीमत मूल शुल्क और प्राथमिकता शुल्क (टिप) का जोड़ है। पूरे हो चुके लेनदेन के लिए इस्तेमाल की गई गैस और गैस की प्रभावी कीमत ब्लॉक एक्सप्लोरर से लें। भेजने से पहले वॉलेट का अनुमान इस्तेमाल करें।",
 			"गैस सीमा अधिकतम मान है, इसलिए असल में इस्तेमाल हुई गैस लिखें। असफल लेनदेन में भी गैस खर्च होती है। लेयर 2 नेटवर्क अलग से डेटा शुल्क ले सकते हैं।"
 		],
 		"profit": [
 			"खरीद शुल्क कुल लागत में जुड़ता है और बिक्री शुल्क बिक्री से मिली राशि में से घटता है। अगर एक्सचेंज प्रतिशत में शुल्क लेता है, तो उसे सौदे की राशि से गुणा करके नतीजा USD में लिखें।",
-			"इसमें निकासी शुल्क, खरीद और बिक्री कीमत का अंतर और टैक्स शामिल नहीं हैं। असली नतीजे के करीब पहुँचने के लिए जो खर्च आपको पता हैं, उन्हें शुल्क में जोड़ दें।"
+			"इसमें निकासी शुल्क, एक्सचेंज का स्प्रेड और टैक्स शामिल नहीं हैं। असली नतीजे के करीब पहुँचने के लिए जो खर्च आपको पता हैं, उन्हें शुल्क में जोड़ दें।"
 		],
 		"dca": [
 			"हर खरीद की राशि लिखें और हर पंक्ति में एक कीमत डालें। हर राशि को उस समय की कीमत से भाग देकर मिले कॉइन जोड़े जाते हैं। खरीद की राशि में शुल्क जोड़कर उसे खरीद की संख्या से गुणा करने पर कुल लागत मिलती है।",
@@ -408,18 +408,18 @@
 		],
 		"bitcoin-fee": [
 			"Biaya bergantung pada ukuran transaksi dalam byte virtual (vB), bukan pada jumlah yang dikirim. Sebagian dompet menampilkan ukuran sebelum pengiriman, dan penjelajah blok menampilkannya setelah itu. Semakin banyak input, semakin besar transaksinya.",
-			"Tarif berubah mengikuti permintaan ruang blok. Periksa tarif terkini tepat sebelum mengirim. Jika terlalu rendah, transaksi bisa menunggu lama."
+			"Tarif berubah mengikuti permintaan ruang blok. Periksa tarif terkini tepat sebelum mengirim. Jika terlalu rendah, transaksi bisa menunggu lama. Tanda ⌈ ⌉ berarti dibulatkan ke atas ke satoshi utuh."
 		],
 		"ethereum-gas": [
-			"Gas mengukur kerja yang dibutuhkan sebuah transaksi. Harga efektif adalah biaya dasar ditambah biaya prioritas (tip). Untuk transaksi yang sudah selesai, salin kedua nilai dari penjelajah blok. Sebelum mengirim, gunakan perkiraan dari dompet Anda.",
+			"Gas mengukur kerja yang dibutuhkan sebuah transaksi. Harga efektif adalah biaya dasar ditambah biaya prioritas (tip). Untuk transaksi yang sudah selesai, salin gas terpakai dan harga gas efektif dari penjelajah blok. Sebelum mengirim, gunakan perkiraan dari dompet Anda.",
 			"Batas gas hanyalah nilai maksimum, jadi masukkan gas yang benar-benar terpakai. Transaksi yang gagal tetap memakan gas. Jaringan layer 2 dapat mengenakan biaya data secara terpisah."
 		],
 		"profit": [
 			"Biaya beli ditambahkan ke total biaya, sedangkan biaya jual dikurangkan dari hasil penjualan. Jika bursa mengenakan persentase, kalikan dengan nilai transaksi dan masukkan hasilnya dalam USD.",
-			"Biaya penarikan, selisih harga beli dan jual, serta pajak tidak termasuk. Tambahkan biaya lain yang Anda ketahui agar hasilnya lebih mendekati kenyataan."
+			"Biaya penarikan, spread harga bid dan ask, serta pajak tidak termasuk. Tambahkan biaya lain yang Anda ketahui ke biaya beli atau biaya jual agar hasilnya lebih mendekati kenyataan."
 		],
 		"dca": [
-			"Masukkan nilai setiap pembelian dan satu harga per baris. Setiap nilai dibagi dengan harganya, lalu semua koin dijumlahkan. Total biaya adalah nilai pembelian ditambah biaya, dikalikan jumlah pembelian.",
+			"Masukkan nilai setiap pembelian dan satu harga per baris. Setiap nilai dibagi dengan harganya, lalu semua koin dijumlahkan. Total biaya adalah nilai pembelian ditambah biaya tiap pembelian, lalu dikalikan banyaknya pembelian.",
 			"Biaya rata-rata adalah total biaya dibagi jumlah koin, bukan rata-rata harga. Biaya tetap lebih terasa pada pembelian kecil. Membeli secara berkala tidak mencegah kerugian saat harga turun."
 		],
 		"staking": [
@@ -444,15 +444,15 @@
 		],
 		"bitcoin-fee": [
 			"Ücret, gönderdiğiniz tutara değil işlemin sanal bayt (vB) cinsinden boyutuna bağlıdır. Bazı cüzdanlar boyutu göndermeden önce gösterir. Gönderdikten sonra blok gezgininde görebilirsiniz. Girdi sayısı arttıkça işlem büyür.",
-			"Ücret oranları bloklardaki yer talebine göre değişir. Göndermeden hemen önce güncel orana bakın. Oran çok düşükse işlem uzun süre bekleyebilir."
+			"Ücret oranları bloklardaki yer talebine göre değişir. Göndermeden hemen önce güncel orana bakın. Oran çok düşükse işlem uzun süre bekleyebilir. ⌈ ⌉ işaretleri, sonucun bir üst tam satoshiye yuvarlandığını gösterir."
 		],
 		"ethereum-gas": [
-			"Gaz, bir işlemin gerektirdiği iş miktarını ölçer. Efektif fiyat, taban ücret ile öncelik ücretinin (bahşiş) toplamıdır. Tamamlanmış bir işlemde iki değeri de blok gezgininden alın. Göndermeden önce cüzdanınızın tahminini kullanın.",
+			"Gaz, bir işlemin gerektirdiği iş miktarını ölçer. Efektif fiyat, taban ücret ile öncelik ücretinin (bahşiş) toplamıdır. Tamamlanmış bir işlemde kullanılan gazı ve efektif gaz fiyatını blok gezgininden alın. Göndermeden önce cüzdanınızın tahminini kullanın.",
 			"Gaz limiti bir üst sınırdır, bu yüzden gerçekte kullanılan gazı girin. Başarısız işlemler de gaz harcar. Katman 2 ağları ayrıca veri ücreti alabilir."
 		],
 		"profit": [
 			"Alış ücreti toplam maliyete eklenir, satış ücreti satış gelirinden düşülür. Borsanız yüzde olarak ücret alıyorsa oranı işlem tutarıyla çarpın ve sonucu USD olarak girin.",
-			"Para çekme ücretleri, alış ve satış fiyatı arasındaki fark ve vergiler dahil değildir. Bildiğiniz giderleri ücretlere ekleyerek gerçek sonuca yaklaşabilirsiniz."
+			"Para çekme ücretleri, alım satım makası (spread) ve vergiler dahil değildir. Bildiğiniz giderleri ücretlere ekleyerek gerçek sonuca yaklaşabilirsiniz."
 		],
 		"dca": [
 			"Her alımda harcadığınız tutarı ve her satıra bir fiyat girin. Her tutar kendi fiyatına bölünür ve elde edilen coinler toplanır. Toplam maliyet, alım tutarı ile ücretin toplamının alım sayısıyla çarpımıdır.",
@@ -475,20 +475,20 @@
 			"Hãy kiểm tra đơn vị trước khi gửi tiền. Nhầm BTC với satoshi sẽ làm số tiền chênh lệch 100 triệu lần. Công cụ không nhận giá trị nhỏ hơn 1 satoshi, vốn xuất hiện trong một số phép tính Lightning."
 		],
 		"eth-units": [
-			"Ethereum ghi số dư bằng Wei, đơn vị nhỏ nhất của ETH. Giá gas thường được tính bằng Gwei. Dùng công cụ này để đối chiếu số dư, giá gas và giá trị gốc trong hợp đồng.",
-			"Các token khác có thể dùng số chữ số thập phân khác. Ví dụ, USDC trên Ethereum dùng 6 chữ số. Hãy kiểm tra số chữ số thập phân của token trước khi quy đổi giá trị gốc."
+			"Ethereum ghi số dư bằng Wei, đơn vị nhỏ nhất của ETH. Giá gas thường được tính bằng Gwei. Dùng công cụ này để đối chiếu số dư, giá gas và giá trị thô trong hợp đồng.",
+			"Các token khác có thể dùng số chữ số thập phân khác. Ví dụ, USDC trên Ethereum dùng 6 chữ số. Hãy kiểm tra số chữ số thập phân của token trước khi quy đổi giá trị thô."
 		],
 		"bitcoin-fee": [
 			"Phí phụ thuộc vào kích thước giao dịch tính bằng byte ảo (vB), không phụ thuộc vào số tiền gửi. Một số ví hiển thị kích thước trước khi gửi, còn sau khi gửi bạn có thể xem trên trình khám phá khối. Giao dịch càng nhiều đầu vào thì càng lớn.",
-			"Mức phí thay đổi theo nhu cầu về chỗ trong khối. Hãy xem mức phí hiện tại ngay trước khi gửi. Nếu mức phí quá thấp, giao dịch có thể phải chờ rất lâu."
+			"Mức phí thay đổi theo nhu cầu về chỗ trong khối. Hãy xem mức phí hiện tại ngay trước khi gửi. Nếu mức phí quá thấp, giao dịch có thể phải chờ rất lâu. Ký hiệu ⌈ ⌉ nghĩa là làm tròn lên đến satoshi nguyên."
 		],
 		"ethereum-gas": [
-			"Gas đo khối lượng công việc mà giao dịch cần. Giá thực tế bằng phí cơ bản cộng phí ưu tiên (tiền tip). Với giao dịch đã hoàn tất, hãy lấy cả hai giá trị từ trình khám phá khối. Trước khi gửi, hãy dùng ước tính của ví.",
+			"Gas đo khối lượng công việc mà giao dịch cần. Giá thực tế bằng phí cơ bản cộng phí ưu tiên (tiền tip). Với giao dịch đã hoàn tất, hãy lấy lượng gas đã dùng và giá gas thực tế từ trình khám phá khối. Trước khi gửi, hãy dùng ước tính của ví.",
 			"Giới hạn gas chỉ là mức tối đa, vì vậy hãy nhập lượng gas thực sự đã dùng. Giao dịch thất bại vẫn tốn gas. Mạng lớp 2 có thể thu thêm phí dữ liệu."
 		],
 		"profit": [
 			"Phí mua được cộng vào tổng chi phí, còn phí bán được trừ vào số tiền thu được. Nếu sàn thu phí theo phần trăm, hãy nhân tỷ lệ đó với giá trị giao dịch rồi nhập kết quả bằng USD.",
-			"Kết quả chưa gồm phí rút tiền, chênh lệch giá mua bán và thuế. Hãy cộng các chi phí bạn biết vào phần phí để kết quả sát thực tế hơn."
+			"Kết quả chưa gồm phí rút tiền, chênh lệch giá chào mua và chào bán (spread) và thuế. Hãy cộng các chi phí bạn biết vào phần phí để kết quả sát thực tế hơn."
 		],
 		"dca": [
 			"Nhập số tiền của mỗi lần mua và mỗi dòng một mức giá. Mỗi khoản tiền được chia cho giá tương ứng rồi cộng số đồng lại. Tổng chi phí bằng số tiền mỗi lần mua cộng phí, nhân với số lần mua.",
@@ -516,15 +516,15 @@
 		],
 		"bitcoin-fee": [
 			"Opłata zależy od rozmiaru transakcji w wirtualnych bajtach (vB), a nie od wysyłanej kwoty. Niektóre portfele pokazują rozmiar przed wysłaniem, a po wysłaniu znajdziesz go w eksploratorze bloków. Im więcej wejść, tym większa transakcja.",
-			"Stawki zmieniają się wraz z popytem na miejsce w blokach. Sprawdź bieżącą stawkę tuż przed wysłaniem. Przy zbyt niskiej stawce transakcja może długo czekać."
+			"Stawki zmieniają się wraz z popytem na miejsce w blokach. Sprawdź bieżącą stawkę tuż przed wysłaniem. Przy zbyt niskiej stawce transakcja może długo czekać. Znaki ⌈ ⌉ oznaczają zaokrąglenie w górę do pełnego satoshi."
 		],
 		"ethereum-gas": [
-			"Gaz mierzy pracę potrzebną do wykonania transakcji. Cena efektywna to opłata podstawowa plus opłata priorytetowa (napiwek). Dla zakończonej transakcji odczytaj obie wartości w eksploratorze bloków. Przed wysłaniem skorzystaj z szacunku portfela.",
+			"Gaz mierzy pracę potrzebną do wykonania transakcji. Cena efektywna to opłata podstawowa plus opłata priorytetowa (napiwek). Dla zakończonej transakcji odczytaj zużyty gaz i efektywną cenę gazu w eksploratorze bloków. Przed wysłaniem skorzystaj z oszacowania podanego przez portfel.",
 			"Limit gazu to górna granica, dlatego wpisz faktycznie zużyty gaz. Nieudana transakcja także zużywa gaz. Sieci warstwy 2 mogą pobierać osobną opłatę za dane."
 		],
 		"profit": [
 			"Opłata za zakup powiększa koszt całkowity, a opłata za sprzedaż pomniejsza przychód. Jeśli giełda pobiera procent, pomnóż go przez wartość transakcji i wpisz wynik w USD.",
-			"Wynik nie obejmuje opłat za wypłatę, różnicy między ceną kupna i sprzedaży ani podatków. Dodaj znane koszty do opłat, aby zbliżyć się do rzeczywistego wyniku."
+			"Wynik nie obejmuje opłat za wypłatę, spreadu (różnicy między ofertami kupna i sprzedaży) ani podatków. Dodaj znane koszty do opłat, aby zbliżyć się do rzeczywistego wyniku."
 		],
 		"dca": [
 			"Wpisz kwotę jednego zakupu i po jednej cenie w wierszu. Każda kwota jest dzielona przez swoją cenę, a uzyskane monety są sumowane. Koszt całkowity to kwota zakupu z opłatą pomnożona przez liczbę zakupów.",
@@ -552,15 +552,15 @@
 		],
 		"bitcoin-fee": [
 			"تعتمد الرسوم على حجم المعاملة بالبايت الافتراضي (vB)، وليس على المبلغ المرسل. تعرض بعض المحافظ الحجم قبل الإرسال، ويعرضه مستكشف الكتل بعده. كلما زاد عدد المدخلات كبر حجم المعاملة.",
-			"يتغير معدل الرسوم حسب الطلب على مساحة الكتل. راجع المعدل الحالي قبل الإرسال مباشرة. إذا كان منخفضًا جدًا فقد تنتظر المعاملة وقتًا طويلًا."
+			"يتغير معدل الرسوم حسب الطلب على مساحة الكتل. راجع المعدل الحالي قبل الإرسال مباشرة. إذا كان منخفضًا جدًا فقد تنتظر المعاملة وقتًا طويلًا. يعني الرمزان ⌈ ⌉ التقريب لأعلى إلى ساتوشي كامل."
 		],
 		"ethereum-gas": [
-			"يقيس الغاز مقدار العمل الذي تحتاجه المعاملة. السعر الفعلي هو الرسوم الأساسية مضافًا إليها رسوم الأولوية (الإكرامية). للمعاملة المكتملة، انسخ القيمتين من مستكشف الكتل. وقبل الإرسال، استخدم تقدير محفظتك.",
+			"يقيس الغاز مقدار العمل الذي تحتاجه المعاملة. السعر الفعلي هو الرسوم الأساسية مضافًا إليها رسوم الأولوية (الإكرامية). للمعاملة المكتملة، انسخ الغاز المستخدم وسعر الغاز الفعلي من مستكشف الكتل. وقبل الإرسال، استخدم تقدير محفظتك.",
 			"حد الغاز هو سقف أعلى، لذلك أدخل كمية الغاز المستخدمة فعليًا. المعاملة الفاشلة تستهلك الغاز أيضًا. وقد تضيف شبكات الطبقة الثانية رسوم بيانات منفصلة."
 		],
 		"profit": [
 			"تُضاف رسوم الشراء إلى التكلفة الإجمالية، وتُخصم رسوم البيع من عائد البيع. إذا كانت المنصة تتقاضى نسبة مئوية، فاضربها في قيمة الصفقة وأدخل الناتج بالدولار.",
-			"لا يشمل الحساب رسوم السحب والفرق بين سعري الشراء والبيع والضرائب. أضف التكاليف التي تعرفها إلى الرسوم لتقترب من النتيجة الفعلية."
+			"لا يشمل الحساب رسوم السحب وفارق السعر بين العرض والطلب (السبريد) والضرائب. أضف التكاليف التي تعرفها إلى الرسوم لتقترب من النتيجة الفعلية."
 		],
 		"dca": [
 			"أدخل مبلغ كل عملية شراء وسعرًا واحدًا في كل سطر. يُقسم كل مبلغ على سعره ثم تُجمع العملات الناتجة. التكلفة الإجمالية هي مبلغ الشراء مع رسومه مضروبًا في عدد عمليات الشراء.",

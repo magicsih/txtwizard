@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { languages, type Language } from '../../i18n/ui';
+import { copy } from './copy';
 import { explain } from './guide';
 import { configs } from './math';
 
@@ -43,6 +44,11 @@ it('explains all eight calculators in every language without gaps or shared text
 			seen.add(guide.how).add(guide.note);
 		}
 		expect(seen.size, lang).toBe(16);
+		// A formula must not use one name for two values.
+		for (const [, { fields }] of Object.entries(configs)) {
+			const names = fields.map(([label]) => copy[lang][label]);
+			expect(new Set([...names, copy[lang].fee]).size, lang).toBe(names.length + 1);
+		}
 	}
 	for (const slug of Object.keys(configs))
 		expect(new Set(codes.map((lang) => explain(slug, lang).how)).size).toBe(16);

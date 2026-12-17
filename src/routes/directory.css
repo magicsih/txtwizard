@@ -51,6 +51,9 @@ main.directory {
 	font-weight: 680;
 	margin: 2rem 0 1rem;
 }
+.directory :is(h1, h2):lang(hi) {
+	letter-spacing: 0;
+}
 main.directory ~ .sticky-footer {
 	position: static;
 }

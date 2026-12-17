@@ -7,7 +7,8 @@
 	import { browser } from '$app/environment';
 	$: currentEdition = edition($page.url.pathname);
 	$: if (browser) active.set(currentEdition?.code ?? preference());
-	$: if (browser) {
+	// Loading a page resets the document language to its message bundle, so set it after each visit.
+	$: if (browser && $page.url) {
 		document.documentElement.lang = $active;
 		document.documentElement.dir = $active === 'ar' ? 'rtl' : 'ltr';
 	}

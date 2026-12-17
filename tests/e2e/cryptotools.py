@@ -69,6 +69,7 @@ def directory(page, fits):
     page.locator('nav select').select_option('ar')
     expect(page.locator('main h1')).to_contain_text(DIRECTORY['ar']['title'])
     expect(page.locator('html')).to_have_attribute('dir', 'rtl')
+    expect(page.locator('html')).to_have_attribute('lang', 'ar')
     fits(page)
     page.locator(f'main a[href$="{path_for("ar", "profit")}"]').click()
     expect(page.locator('main h1')).to_have_text(NAMES['ar']['profit'])
