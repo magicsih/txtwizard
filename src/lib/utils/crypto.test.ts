@@ -75,3 +75,69 @@ describe('encryptText + decryptText', () => {
 		expect(decrypted).toBe('test message');
 	});
 });
+
+// Behaviour described in the decryption page's "What happens if the IV is wrong?" answer.
+describe('decrypting with the wrong IV or a damaged GCM message', () => {
+	const encoding = 'hex' as const;
+	const key = '00'.repeat(16);
+	const text = 'First block here. The rest of this sentence stays readable.';
+
+	async function encrypt(algorithm: 'AES-GCM' | 'AES-CBC', iv: string) {
+		const cryptoKey = await importAesKey(key, algorithm, encoding);
+		const encryptedText = await encryptText({
+			algorithm,
+			encoding,
+			key: cryptoKey,
+			iv,
+			plainText: text
+		});
+		return { cryptoKey, encryptedText };
+	}
+
+	it('CBC changes only the first character when one IV character changes', async () => {
+		const algorithm = 'AES-CBC' as const;
+		const { cryptoKey, encryptedText } = await encrypt(algorithm, '00'.repeat(16));
+		const wrongIv = '1' + '0'.repeat(31);
+		const result = await decryptText({
+			algorithm,
+			encoding,
+			key: cryptoKey,
+			iv: wrongIv,
+			encryptedText
+		});
+		expect(result[0]).not.toBe(text[0]);
+		expect(result.slice(1)).toBe(text.slice(1));
+	});
+
+	it('CBC rejects a short message decrypted with a completely different IV', async () => {
+		const algorithm = 'AES-CBC' as const;
+		const cryptoKey = await importAesKey(key, algorithm, encoding);
+		const encryptedText = await encryptText({
+			algorithm,
+			encoding,
+			key: cryptoKey,
+			iv: '00'.repeat(16),
+			plainText: 'Hello'
+		});
+		await expect(
+			decryptText({ algorithm, encoding, key: cryptoKey, iv: 'ab'.repeat(16), encryptedText })
+		).rejects.toThrow();
+	});
+
+	it('GCM rejects a wrong IV, a missing tag and a changed byte', async () => {
+		const algorithm = 'AES-GCM' as const;
+		const iv = '00'.repeat(12);
+		const { cryptoKey, encryptedText } = await encrypt(algorithm, iv);
+		const flip = (encryptedText[0] === '0' ? '1' : '0') + encryptedText.slice(1);
+		const attempts = [
+			{ iv: '1' + '0'.repeat(23), encryptedText },
+			{ iv, encryptedText: encryptedText.slice(0, -32) },
+			{ iv, encryptedText: flip }
+		];
+		for (const attempt of attempts) {
+			await expect(
+				decryptText({ algorithm, encoding, key: cryptoKey, ...attempt })
+			).rejects.toThrow();
+		}
+	});
+});

@@ -22,6 +22,13 @@
 		getCompressionLabel,
 		type CompressionAlgorithm
 	} from '$lib/utils/compression';
+	import FactTable from '$lib/components/FactTable.svelte';
+	import FaqList from '$lib/components/FaqList.svelte';
+	import { faqStructuredData, type Faq } from '$lib/utils/faq';
+	import { jsonSampleSource, measurements } from './measurements';
+
+	const [hello, json] = measurements;
+	const jsonSaved = Math.round((1 - json.gzip / json.original) * 100);
 
 	let targetPlainText = '';
 	let outHashText = '';
@@ -66,43 +73,27 @@
 	const pageTitle = 'Compress Text Online with GZIP, Deflate or ZIP | TxtWizard';
 	const pageDescription =
 		'Compress text with GZIP, Deflate or ZIP in your browser. Compare byte counts and compression ratios, then copy the compressed data as Base64 or hex.';
-	const faqStructuredData = {
-		'@context': 'https://schema.org',
-		'@type': 'FAQPage',
-		mainEntity: [
-			{
-				'@type': 'Question',
-				name: 'Does this tool upload my text?',
-				acceptedAnswer: {
-					'@type': 'Answer',
-					text: 'No. Compression runs in your browser, so the input stays on your device.'
-				}
-			},
-			{
-				'@type': 'Question',
-				name: 'What is the difference between ZIP and ZIP (Max Compression)?',
-				acceptedAnswer: {
-					'@type': 'Answer',
-					text: 'Both create ZIP output, but the max mode uses stronger compression settings and may be slower.'
-				}
-			},
-			{
-				'@type': 'Question',
-				name: 'Why are both Base64 and Hex shown?',
-				acceptedAnswer: {
-					'@type': 'Answer',
-					text: 'They make binary compressed output easier to inspect, copy, and reuse in other tools.'
-				}
-			}
+	const questions: Faq = [
+		[
+			'Does this tool upload my text?',
+			'No. Compression runs in your browser, so the input stays on your device.'
+		],
+		[
+			'What is the difference between ZIP and ZIP (Max Compression)?',
+			'Both create ZIP output, but the max mode uses stronger compression settings and may be slower.'
+		],
+		[
+			'Why are both Base64 and Hex shown?',
+			'They make binary compressed output easier to inspect, copy, and reuse in other tools.'
 		]
-	};
+	];
 </script>
 
 <SeoHead
 	title={pageTitle}
 	description={pageDescription}
 	path="/compression"
-	structuredData={faqStructuredData}
+	structuredData={faqStructuredData(questions)}
 />
 
 <h1>Compress Text Online with GZIP, Deflate or ZIP</h1>
@@ -195,25 +186,6 @@
 {#if phase === 'below-guide'}<AdUnit placement="toolResult" />{/if}
 
 <div class="description">
-	<h3>Compression Algorithms Supported</h3>
-	<ul>
-		<li>
-			<strong>GZIP:</strong> A widely used compression format, especially on the web, with a good balance
-			between size reduction and speed.
-		</li>
-		<li>
-			<strong>Deflate:</strong> A fast and efficient compression algorithm commonly used in ZIP, PNG,
-			and HTTP payloads.
-		</li>
-		<li>
-			<strong>ZIP:</strong> Standard ZIP archive output containing a single text file.
-		</li>
-		<li>
-			<strong>ZIP (Max Compression):</strong> ZIP output using more aggressive compression settings for
-			smaller files at the cost of speed.
-		</li>
-	</ul>
-
 	<h3>How to Use the Compression Tool</h3>
 	<p>Follow these steps to compress your data:</p>
 	<ol>
@@ -226,35 +198,73 @@
 		<li>You will also see the compression ratio, original size, and compressed size.</li>
 	</ol>
 
-	<h3>Benefits of Data Compression</h3>
-	<ul>
-		<li>
-			<strong>Reduced File Sizes:</strong> Smaller files are faster to upload, download, and transfer.
-		</li>
-		<li>
-			<strong>Efficient Storage:</strong> Compression lets you store more data in less space.
-		</li>
-		<li>
-			<strong>Improved Network Speed:</strong> Less data over the wire improves performance in low-bandwidth
-			environments.
-		</li>
-		<li>
-			<strong>Clear Output Format:</strong> The tool now labels output formats to match the actual generated
-			compression type.
-		</li>
-	</ul>
+	<h3>GZIP or ZIP: what is the difference?</h3>
+	<p>
+		ZIP is an archive. It can hold many files and folders with their names, compresses each file
+		separately, usually with Deflate, and lists them in a central directory at the end. GZIP
+		compresses a single stream of data. To pack several files, tools first join them with tar, which
+		is why you see <code>.tar.gz</code> files. For one text, both use the same Deflate compression,
+		so the difference is the wrapper: ZIP adds {hello.zip - hello.deflate} bytes here and GZIP adds {hello.gzip -
+			hello.deflate}.
+	</p>
 
-	<h3>Frequently Asked Questions</h3>
-	<dl>
-		<dt>Does this tool upload my text?</dt>
-		<dd>No. Compression runs in your browser, so the input stays on your device.</dd>
-		<dt>What is the difference between ZIP and ZIP (Max Compression)?</dt>
-		<dd>
-			Both create ZIP output, but the max mode uses stronger compression settings and may be slower.
-		</dd>
-		<dt>Why are both Base64 and Hex shown?</dt>
-		<dd>They make binary compressed output easier to inspect, copy, and reuse in other tools.</dd>
-	</dl>
+	<h3>What is the difference between GZIP, Deflate and zlib?</h3>
+	<p>
+		All three carry the same Deflate data. GZIP adds a 10-byte header and an 8-byte trailer with a
+		CRC-32 checksum and the original size. zlib normally adds a 2-byte header and a 4-byte Adler-32
+		checksum. This tool's Deflate option returns raw Deflate with no header or checksum.
+		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- fixed external reference page -->
+		<a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-8.4.1.2" rel="noreferrer"
+			>RFC 9110</a
+		>
+		defines <code>Content-Encoding: deflate</code> as the zlib format, but some servers have sent raw
+		Deflate under that name. That mix-up is one reason GZIP is the safer choice for HTTP.
+	</p>
+
+	<h3>Is Brotli smaller than GZIP?</h3>
+	<p>
+		Usually, for text. Brotli ships with a built-in dictionary of about 120 KB of common words and
+		phrases, so it can shorten text that GZIP has to store in full the first time it appears. In the
+		measurement below it made the JSON sample
+		{json.gzip - json.brotli} bytes smaller than GZIP. Brotli is mainly used for web traffic, where it
+		appears as
+		<code>Content-Encoding: br</code>. This tool does not create Brotli, and a Brotli stream is not
+		GZIP data, so a GZIP decoder cannot read it.
+	</p>
+
+	<h3>Why did my compressed text get bigger?</h3>
+	<p>
+		Every format adds headers and a checksum, and a short text has too little repetition to make up
+		for them. In the table, <code>Hello</code> grows from {hello.original} bytes to {hello.gzip} bytes
+		as GZIP. Compression pays off once the text repeats words or structure. The JSON sample shrinks from
+		{json.original} bytes to {json.gzip} bytes with GZIP, {jsonSaved}% smaller.
+	</p>
+	<FactTable
+		caption="Measured sizes in bytes"
+		head={['Format', hello.name, json.name]}
+		rows={[
+			['Original', hello.original, json.original],
+			['GZIP', hello.gzip, json.gzip],
+			['Deflate', hello.deflate, json.deflate],
+			['zlib', hello.zlib, json.zlib],
+			['ZIP', hello.zip, json.zip],
+			['Brotli', hello.brotli, json.brotli]
+		]}
+	/>
+	<p>
+		GZIP, Deflate, zlib and ZIP use compression level 6, as this tool does. Brotli was measured with
+		Node.js at its default quality 11. The JSON sample is <code>{jsonSampleSource}</code>.
+	</p>
+
+	<h3>Is GZIP compression lossless?</h3>
+	<p>
+		Yes. GZIP, Deflate, zlib, ZIP and Brotli all restore the exact original bytes. GZIP and ZIP also
+		store a CRC-32 checksum, so a damaged file is detected when it is decompressed. Test a result in
+		the <a href={resolve('/smart-decoder', {})}>Smart Decoder</a>, which reads GZIP in Base64 or
+		Hex.
+	</p>
+
+	<FaqList {questions} />
 </div>
 
 <style>
