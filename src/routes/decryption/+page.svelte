@@ -1,41 +1,23 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import AesTool from '../encryption/AesTool.svelte';
 	import RelatedTools from '$lib/components/RelatedTools.svelte';
 	import AffiliateBox from '$lib/components/AffiliateBox.svelte';
+	import FaqList from '$lib/components/FaqList.svelte';
 	import { amazonSearch } from '$lib/affiliate';
-	const faqStructuredData = {
-		'@context': 'https://schema.org',
-		'@type': 'FAQPage',
-		mainEntity: [
-			{
-				'@type': 'Question',
-				name: 'Which AES modes are supported?',
-				acceptedAnswer: {
-					'@type': 'Answer',
-					text: 'This page supports AES-GCM and AES-CBC.'
-				}
-			},
-			{
-				'@type': 'Question',
-				name: 'Do I need the same encoding used during encryption?',
-				acceptedAnswer: {
-					'@type': 'Answer',
-					text: 'Yes. The key, IV, and ciphertext encoding must match the original Base64 or Hex format.'
-				}
-			},
-			{
-				'@type': 'Question',
-				name: 'Is the decrypted text sent anywhere?',
-				acceptedAnswer: {
-					'@type': 'Answer',
-					text: 'No. Decryption runs locally in the browser.'
-				}
-			}
-		]
-	};
+	import { faqStructuredData, type Faq } from '$lib/utils/faq';
+
+	const questions: Faq = [
+		['Which AES modes are supported?', 'This page supports AES-GCM and AES-CBC.'],
+		[
+			'Do I need the same encoding used during encryption?',
+			'Yes. The key, IV, and ciphertext encoding must match the original Base64 or Hex format.'
+		],
+		['Is the decrypted text sent anywhere?', 'No. Decryption runs locally in the browser.']
+	];
 </script>
 
-<AesTool code="en" decrypt structuredData={faqStructuredData} />
+<AesTool code="en" decrypt structuredData={faqStructuredData(questions)} />
 <AffiliateBox
 	heading="Learning how encryption works?"
 	intro="This tool decrypts AES ciphertext in your browser. To go from experimenting with crypto to securing real data, these are a solid next step:"
@@ -56,14 +38,6 @@
 <RelatedTools tool="decryption" heading="Next steps with your plaintext" />
 
 <div class="description">
-	<h3>What is Decryption?</h3>
-	<p>
-		Decryption is the process of converting encrypted or encoded data back into its original form so
-		it can be understood. Using cryptographic keys, decryption tools ensure that only authorized
-		users can access the original message. This decryption tool allows you to decrypt AES-encrypted
-		data back into plain text using AES-GCM or AES-CBC algorithms.
-	</p>
-
 	<h3>How to Use the Decryption Tool</h3>
 	<ol>
 		<li>
@@ -80,21 +54,67 @@
 		</li>
 	</ol>
 
-	<h3>Why Use AES Decryption?</h3>
+	<h3>Can AES be decrypted without the key?</h3>
 	<p>
-		Decryption ensures that encrypted data is accessible only to authorized individuals who possess
-		the correct key and IV. AES decryption is widely trusted in industries like finance, healthcare,
-		and government to securely decode sensitive information. This tool allows you to quickly decrypt
-		AES-encrypted messages back to their original form.
+		No. Without the exact key there is no practical way to recover the text. A 128-bit key has 2<sup
+			>128</sup
+		>, about 3.4 × 10<sup>38</sup>, possible values, and trying them all is far beyond any computer.
+		Recovery is possible only when the key itself leaks or was made from a weak password that can be
+		guessed. If you lost the key, look where the encrypting app keeps it, such as its settings,
+		environment variables or a key file. Nothing on this page can recover it.
 	</p>
 
-	<h3>Frequently Asked Questions</h3>
-	<dl>
-		<dt>Which AES modes are supported?</dt>
-		<dd>This page supports AES-GCM and AES-CBC.</dd>
-		<dt>Do I need the same encoding used during encryption?</dt>
-		<dd>Yes. The key, IV, and ciphertext encoding must match the original Base64 or Hex format.</dd>
-		<dt>Is the decrypted text sent anywhere?</dt>
-		<dd>No. Decryption runs locally in the browser.</dd>
-	</dl>
+	<h3>Why does AES-GCM decryption fail?</h3>
+	<p>
+		GCM checks the authentication tag before it returns any text. One wrong byte anywhere makes the
+		whole decryption fail instead of returning garbled text. Check these in order:
+	</p>
+	<ol>
+		<li>
+			<strong>The tag is included.</strong> This tool expects the 16-byte tag at the end of the ciphertext.
+			Some libraries return the tag separately. Append it, 32 Hex characters, to the ciphertext.
+		</li>
+		<li>
+			<strong>The encoding matches.</strong> A Hex string read as Base64, or the reverse, turns into different
+			bytes.
+		</li>
+		<li>
+			<strong>The key and IV are the exact values used for encryption.</strong> A GCM IV here is 12 bytes.
+		</li>
+		<li>
+			<strong>The ciphertext is complete.</strong> Copying can drop the last characters or split a line.
+		</li>
+		<li>
+			<strong>No additional authenticated data (AAD) was used.</strong> This tool does not take AAD, so
+			data encrypted with it will not decrypt here.
+		</li>
+	</ol>
+
+	<h3>What happens if the IV is wrong?</h3>
+	<p>
+		It depends on the mode. With AES-CBC, a wrong IV changes only the first 16 bytes of the result,
+		and only in the bits where the two IVs differ. The rest of the text decrypts correctly, because
+		CBC combines each decrypted block with the previous ciphertext block and only the first block
+		uses the IV. A message shorter than 16 bytes keeps its padding in that first block, so a
+		completely different IV usually makes decryption fail instead. With AES-GCM, any wrong IV makes
+		decryption fail, because the tag check covers the IV.
+	</p>
+	<p>
+		To see it, encrypt a sentence longer than 16 characters with AES-CBC on the
+		<a href={resolve('/encryption', {})}>encryption page</a>. Decrypt it here, then change the first
+		character of the IV and decrypt again. Only the first character of the text changes, and the
+		rest stays the same. Do the same with AES-GCM and decryption fails.
+	</p>
+
+	<h3>Is my ciphertext Base64 or Hex, and which mode was used?</h3>
+	<p>
+		Hex uses only 0–9 and a–f and always has an even number of characters. Base64 also uses other
+		letters, + and /, and often ends with =. The mode cannot be read from the ciphertext itself, but
+		the length gives a clue. CBC output is always a multiple of 16 bytes, and GCM output is 16 bytes
+		longer than the original text. When in doubt, ask the sender or check the code that encrypted
+		it. If the <a href={resolve('/smart-decoder', {})}>Smart Decoder</a> turns your string into readable
+		text, it was only encoded, not encrypted.
+	</p>
+
+	<FaqList {questions} />
 </div>

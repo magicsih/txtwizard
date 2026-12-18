@@ -18,6 +18,18 @@ def click(page, name):
     page.get_by_role('button', name=name, exact=True).click()
 
 
+def answers(page):
+    """The FAQPage data must match the visible FAQ, and the answer sections must be in the page."""
+    data = [json.loads(x) for x in page.locator('script[type="application/ld+json"]').all_text_contents()]
+    faqs = [item for item in data if item.get('@type') == 'FAQPage']
+    assert len(faqs) == 1, len(faqs)
+    expected = [[q['name'], q['acceptedAnswer']['text']] for q in faqs[0]['mainEntity']]
+    shown = page.evaluate("""() => [...document.querySelectorAll('.description dt')]
+        .map(dt => [dt.textContent.trim(), dt.nextElementSibling.textContent.trim()])""")
+    assert shown == expected, shown
+    assert page.locator('.description h3').filter(has_text='?').count() >= 4
+
+
 def original(page, path):
     def fill(key, value='abc'):
         page.locator('#' + key).fill(value)
@@ -83,6 +95,15 @@ def original(page, path):
     elif path == '/key-generation':
         page.locator('button').filter(has_text='Generate').first.click()
         page.wait_for_function(r"() => /^0x[a-f0-9]{40}$/i.test(document.querySelector('#ethAddress')?.value)")
+        # The published example for key 1 must equal what the tool derives from 1.
+        page.locator('#privateKeyNumeric').fill('1')
+        page.locator('#privateKeyNumeric').press('Enter')
+        expect(page.locator('#btcAddress')).to_have_value('1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH')
+        example = page.locator('.description .example').inner_text()
+        for field in ('#btcPrivateKey', '#ethPrivateKey'):
+            assert page.locator(field).input_value() in example, field
+        for field in ('#btcAddress', '#ethAddress'):
+            assert page.locator(field).input_value() in page.locator('.description').inner_text(), field
     elif path == '/minifier':
         source = '<p>abc</p>    <i>def</i>'
         fill('inputCode', source)
@@ -106,6 +127,8 @@ def original(page, path):
         expect(page.locator('body')).to_contain_text('2020-05-20')
     else:
         raise AssertionError(path)
+    if path in ('/compression', '/encryption', '/decryption', '/key-generation'):
+        answers(page)
 
 
 def developer(page, tool):

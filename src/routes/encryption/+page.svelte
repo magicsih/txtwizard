@@ -1,41 +1,25 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import AesTool from '../encryption/AesTool.svelte';
 	import RelatedTools from '$lib/components/RelatedTools.svelte';
 	import AffiliateBox from '$lib/components/AffiliateBox.svelte';
+	import FactTable from '$lib/components/FactTable.svelte';
+	import FaqList from '$lib/components/FaqList.svelte';
 	import { amazonSearch } from '$lib/affiliate';
-	const faqStructuredData = {
-		'@context': 'https://schema.org',
-		'@type': 'FAQPage',
-		mainEntity: [
-			{
-				'@type': 'Question',
-				name: 'Which AES modes are supported?',
-				acceptedAnswer: {
-					'@type': 'Answer',
-					text: 'This page supports AES-GCM and AES-CBC.'
-				}
-			},
-			{
-				'@type': 'Question',
-				name: 'Can I generate a random key and IV here?',
-				acceptedAnswer: {
-					'@type': 'Answer',
-					text: 'Yes. You can generate random AES keys and IVs directly in the browser.'
-				}
-			},
-			{
-				'@type': 'Question',
-				name: 'Is the plaintext uploaded anywhere?',
-				acceptedAnswer: {
-					'@type': 'Answer',
-					text: 'No. Encryption runs locally in the browser.'
-				}
-			}
-		]
-	};
+	import { faqStructuredData, type Faq } from '$lib/utils/faq';
+	import { exampleLengths, keyLengths } from './lengths';
+
+	const questions: Faq = [
+		['Which AES modes are supported?', 'This page supports AES-GCM and AES-CBC.'],
+		[
+			'Can I generate a random key and IV here?',
+			'Yes. You can generate random AES keys and IVs directly in the browser.'
+		],
+		['Is the plaintext uploaded anywhere?', 'No. Encryption runs locally in the browser.']
+	];
 </script>
 
-<AesTool code="en" structuredData={faqStructuredData} />
+<AesTool code="en" structuredData={faqStructuredData(questions)} />
 <AffiliateBox
 	heading="Serious about protecting real data?"
 	intro="This tool encrypts text locally in your browser — perfect for learning AES. To secure actual accounts and secrets, a hardware security key adds phishing-resistant protection:"
@@ -68,14 +52,6 @@
 		key.
 	</p>
 
-	<h3>What is Encryption?</h3>
-	<p>
-		Encryption is a process of converting plain text into a coded format that can only be deciphered
-		by authorized parties. It ensures the confidentiality and security of your data by using
-		cryptographic algorithms such as AES-GCM and AES-CBC. This tool allows you to easily encrypt
-		sensitive information using various encryption methods, ensuring that your data remains secure.
-	</p>
-
 	<h3>How to Use the Encryption Tool</h3>
 	<ol>
 		<li>Select an encryption algorithm (AES-GCM or AES-CBC) from the dropdown menu.</li>
@@ -88,21 +64,79 @@
 		<li>Copy the encrypted text and use it in your secure applications or communications.</li>
 	</ol>
 
-	<h3>Why Use AES Encryption?</h3>
+	<h3>AES-GCM or AES-CBC: which should I use?</h3>
 	<p>
-		AES (Advanced Encryption Standard) is one of the most secure encryption standards available
-		today. It is widely used across industries, including banking and government, to protect
-		sensitive data. With options like AES-GCM and AES-CBC, this tool provides flexibility in
-		choosing the best encryption mode for your needs.
+		Use AES-GCM for new work. GCM encrypts the text and adds a 16-byte authentication tag, so
+		decryption fails if anyone changes the ciphertext, the key or the IV. CBC only hides the text.
+		It cannot tell you whether the data was modified, so it needs a separate message authentication
+		code (MAC) such as HMAC. Choose CBC when another system already requires it.
+	</p>
+	<p>
+		You can see the difference by encrypting <code>Hello</code> with each mode. GCM returns 21 bytes:
+		5 bytes of ciphertext followed by the tag. CBC returns 16 bytes because it pads the text to one full
+		block.
 	</p>
 
-	<h3>Frequently Asked Questions</h3>
-	<dl>
-		<dt>Which AES modes are supported?</dt>
-		<dd>This page supports AES-GCM and AES-CBC.</dd>
-		<dt>Can I generate a random key and IV here?</dt>
-		<dd>Yes. You can generate random AES keys and IVs directly in the browser.</dd>
-		<dt>Is the plaintext uploaded anywhere?</dt>
-		<dd>No. Encryption runs locally in the browser.</dd>
-	</dl>
+	<h3>What is the IV, and does it need to be secret?</h3>
+	<p>
+		The initialization vector (IV) makes the same text encrypt to a different result each time. It
+		is not secret. Store or send it with the ciphertext, because decryption needs the same IV. What
+		matters is that you never reuse an IV with the same key. With GCM, a repeated IV exposes
+		information about both messages and lets an attacker forge valid tags. This tool uses a 12-byte
+		IV for GCM, the length that
+		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- fixed external reference page -->
+		<a
+			href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf"
+			rel="noreferrer">NIST SP 800-38D</a
+		>
+		recommends, and a 16-byte IV for CBC, which must be unpredictable. Press Generate for a new IV before
+		each encryption.
+	</p>
+
+	<h3>AES-128 or AES-256: what is the difference?</h3>
+	<p>
+		Both encrypt 16-byte blocks with the same algorithm. AES-128 uses a 16-byte key and 10 rounds,
+		and AES-256 uses a 32-byte key and 14 rounds. Both are considered secure today. Pick AES-256
+		when a policy requires it or when you want a larger margin. This tool accepts both, and the key
+		must be exactly that many bytes. Check the length in the format you paste:
+	</p>
+	<FactTable
+		caption="Lengths this tool expects"
+		head={['Value', 'Bytes', 'Base64', 'Hex']}
+		rows={keyLengths.map((item) => [item.name, item.bytes, item.base64, item.hex])}
+	/>
+
+	<h3>Is AES-256 safe against quantum computers?</h3>
+	<p>
+		Yes, according to NIST. The known quantum attack on AES, Grover's algorithm, needs quadratically
+		fewer steps than a classical key search, but those steps must run one after another and do not
+		spread well across many machines. The
+		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- fixed external reference page -->
+		<a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs" rel="noreferrer"
+			>NIST post-quantum FAQ</a
+		>
+		concludes that Grover's algorithm "will provide little or no advantage in attacking AES, and AES 128
+		will remain secure for decades to come". AES-256 keeps an even larger margin. Quantum computers threaten
+		public-key algorithms instead, such as RSA and the elliptic-curve keys used by Bitcoin and Ethereum.
+		The
+		<a href={resolve('/crypto/quantum-security-guide', {})}>Quantum Security Guide</a> explains that risk.
+	</p>
+
+	<h3>Why is the encrypted text longer than the original?</h3>
+	<p>
+		Three things add length. GCM appends a 16-byte tag. CBC pads the text to the next multiple of 16
+		bytes and adds a full block when the text already fills one exactly. Writing the bytes as text
+		adds more: Base64 uses 4 characters for every 3 bytes, and Hex uses 2 characters per byte.
+		Lengths count UTF-8 bytes, so a character such as é or 한 takes 2 or 3 bytes.
+	</p>
+	<FactTable
+		caption="Encrypted length of a 5, 16 and 100-byte text"
+		head={['Text', 'Mode', 'Bytes', 'Base64', 'Hex']}
+		rows={exampleLengths.flatMap((item) => [
+			[item.text, 'GCM', item.gcm.bytes, item.gcm.base64, item.gcm.hex],
+			[item.text, 'CBC', item.cbc.bytes, item.cbc.base64, item.cbc.hex]
+		])}
+	/>
+
+	<FaqList {questions} />
 </div>
