@@ -40,6 +40,11 @@ export const categories = [
 			]),
 			group('Text & encoding', [
 				legacy('compression', 'compression', 'Compress text with GZIP.'),
+				legacy(
+					'compress-text-file',
+					'compress-text-file',
+					'Save a smaller ZIP or GZIP copy of a .txt, .csv or .log file.'
+				),
 				legacy('encoding-decoding', 'encoding', 'Encode and decode Base64 and URLs.'),
 				legacy('smart-decoder', 'smart-decoder', 'Identify encoded text.'),
 				legacy('comparison', 'comparison', 'Find differences between texts.'),

@@ -205,7 +205,8 @@
 		compresses a single stream of data. To pack several files, tools first join them with tar, which
 		is why you see <code>.tar.gz</code> files. For one text, both use the same Deflate compression,
 		so the difference is the wrapper: ZIP adds {hello.zip - hello.deflate} bytes here and GZIP adds {hello.gzip -
-			hello.deflate}.
+			hello.deflate}. To turn a .txt, .csv or .log file into a file you can download, use
+		<a href={resolve('/compress-text-file', {})}>Compress Text File</a>.
 	</p>
 
 	<h3>What is the difference between GZIP, Deflate and zlib?</h3>

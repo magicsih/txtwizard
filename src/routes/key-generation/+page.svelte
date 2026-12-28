@@ -103,6 +103,21 @@
 		happens.
 	</p>
 
+	<h3>Can I convert a wallet address to a private key?</h3>
+	<p>
+		No. An address is the result of one-way hash functions, so no calculation turns it back into a
+		private key. A site that offers this conversion, or asks for a fee to recover a key from an
+		address, cannot do what it promises. This tool only works in the other direction: it starts from
+		a private key and shows its addresses.
+	</p>
+
+	<h3>Is there a private key generator that finds wallets with a balance?</h3>
+	<p>
+		Not in practice. Trying a trillion keys every second since the beginning of the universe would
+		cover about 1 in 10<sup>47</sup> of the valid keys. Programs advertised this way cannot work as promised
+		and may contain malware. This tool does not check balances.
+	</p>
+
 	<h3>Can two people generate the same private key?</h3>
 	<p>
 		Not by chance. There are about 1.16 × 10<sup>77</sup> valid keys, and this tool draws each key from

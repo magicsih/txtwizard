@@ -18,7 +18,7 @@ def click(page, name):
     page.get_by_role('button', name=name, exact=True).click()
 
 
-def answers(page):
+def answers(page, sections=4):
     """The FAQPage data must match the visible FAQ, and the answer sections must be in the page."""
     data = [json.loads(x) for x in page.locator('script[type="application/ld+json"]').all_text_contents()]
     faqs = [item for item in data if item.get('@type') == 'FAQPage']
@@ -27,7 +27,7 @@ def answers(page):
     shown = page.evaluate("""() => [...document.querySelectorAll('.description dt')]
         .map(dt => [dt.textContent.trim(), dt.nextElementSibling.textContent.trim()])""")
     assert shown == expected, shown
-    assert page.locator('.description h3').filter(has_text='?').count() >= 4
+    assert page.locator('.description h3').filter(has_text='?').count() >= sections
 
 
 def original(page, path):
@@ -43,6 +43,28 @@ def original(page, path):
         fill('plainText', '안녕🌍')
         click(page, 'Compress')
         assert gzip.decompress(base64.b64decode(value('#hashBase64'))).decode() == '안녕🌍'
+    elif path == '/compress-text-file':
+        text = ('안녕🌍,1\r\n' * 200).encode()
+        for kind, suffix in (('zip', '.zip'), ('gzip', '.gz')):
+            page.set_input_files('#file', {'name': '메모.txt', 'mimeType': 'text/plain', 'buffer': text})
+            page.select_option('#format', kind)
+            click(page, 'Compress file')
+            with page.expect_download() as download:
+                page.locator('a.download').click()
+            assert download.value.suggested_filename == '메모.txt' + suffix
+            data = Path(download.value.path()).read_bytes()
+            if kind == 'zip':
+                with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                    assert archive.namelist() == ['메모.txt'] and archive.read('메모.txt') == text
+            else:
+                assert gzip.decompress(data) == text
+        expect(page.locator('[role=status]')).to_contain_text('% smaller')
+        page.set_input_files('#file', {'name': 'a.txt', 'mimeType': 'text/plain', 'buffer': b'a'})
+        expect(page.locator('a.download')).to_have_count(0)
+        click(page, 'Compress file')
+        expect(page.locator('[role=status]')).to_contain_text('did not get smaller')
+        click(page, 'Clear')
+        expect(page.get_by_role('button', name='Compress file', exact=True)).to_be_disabled()
     elif path == '/smart-decoder':
         click(page, 'Try example')
         click(page, 'Decode')
@@ -127,7 +149,7 @@ def original(page, path):
         expect(page.locator('body')).to_contain_text('2020-05-20')
     else:
         raise AssertionError(path)
-    if path in ('/compression', '/encryption', '/decryption', '/key-generation'):
+    if path in ('/compression', '/compress-text-file', '/encryption', '/decryption', '/key-generation'):
         answers(page)
 
 

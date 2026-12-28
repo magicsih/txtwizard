@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"level": "L1",
+	"baseline": "679046fd5db573fd966864d0af8e547649d11915",
+	"changedFeatures": ["text-file-compression", "content", "structured-data"],
+	"environments": ["dev"],
+	"redesign": false,
+	"foundationRerun": false,
+	"floorOverrides": [],
+	"release": {
+		"markets": ["web"],
+		"until": "public",
+		"rollout": 1
+	}
+}
