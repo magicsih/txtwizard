@@ -23,6 +23,9 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
 
     steps:
       - name: Checkout repository
@@ -63,6 +66,21 @@ jobs:
           path: changed-urls.json
           retention-days: 7
           overwrite: true
+
+      # Google and browsers can open a page they saved before this deployment. If its scripts
+      # are gone, SvelteKit replaces the page with "500 Internal Error".
+      - name: Save the scripts for later deployments
+        uses: actions/upload-artifact@v7
+        with:
+          name: page-scripts
+          path: build/_app/immutable
+          retention-days: 60
+          overwrite: true
+
+      - name: Add the scripts of earlier deployments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/keep-scripts.sh build/_app/immutable
 
       - name: Prepare GitHub Pages artifact
         run: touch build/.nojekyll
