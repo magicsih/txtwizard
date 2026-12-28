@@ -27,6 +27,11 @@ const TOOL: Record<string, RelatedTool> = {
 		labelKey: 'analyzer',
 		blurb: 'count characters, words, and byte size'
 	},
+	compressFile: {
+		href: '/compress-text-file',
+		labelKey: 'compress-text-file',
+		blurb: 'turn a .txt, .csv or .log file into a ZIP or GZIP'
+	},
 	comparison: {
 		href: '/comparison',
 		labelKey: 'comparison',
@@ -83,7 +88,8 @@ const TOOL: Record<string, RelatedTool> = {
 const RELATED: Record<string, RelatedTool[]> = {
 	analyzer: [TOOL.comparison, TOOL.minifier, TOOL.encoding],
 	comparison: [TOOL.analyzer, TOOL.json, TOOL.minifier],
-	compression: [TOOL.decoder, TOOL.encoding, TOOL.hashing],
+	'compress-text-file': [TOOL.compression, TOOL.analyzer, TOOL.comparison],
+	compression: [TOOL.decoder, TOOL.compressFile, TOOL.encoding, TOOL.hashing],
 	'smart-decoder': [TOOL.compression, TOOL.json, TOOL.encoding],
 	'date-calculator': [TOOL.timestamp, TOOL.analyzer, TOOL.comparison],
 	decryption: [TOOL.encryption, TOOL.encoding, TOOL.hashing],

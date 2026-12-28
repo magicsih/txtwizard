@@ -223,6 +223,9 @@ def editions(page, mobile, full):
                   return val.length>10 && !JSON.stringify(window.dataLayer).includes(val)
                     && !document.querySelector('a[href*="'+val+'"]')
                 })""")
+                if lang=='ru':
+                    import legacy
+                    legacy.answers(page, sections=0)
             else:
                 page.select_option('#encoding',value='hex')
                 page.fill('#key','0'*32)
@@ -250,7 +253,7 @@ if __name__ == '__main__':
     parser.add_argument('suite',choices=['desktop','mobile','editions','full'],nargs='?',default='full')
     parser.add_argument('--port',type=int,default=5191)
     opts=parser.parse_args()
-    TOTAL=327
+    TOTAL=328
     origin='http://127.0.0.1:'+str(opts.port)
     mobile=opts.suite=='mobile'
     errors=[]
